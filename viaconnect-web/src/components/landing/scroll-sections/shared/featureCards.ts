@@ -75,6 +75,11 @@ export const featureCards: FeatureCard[] = [
         teaser: 'Right supplement, right delivery, right for you',
         body: 'Stop guessing what to take Our AI matches every supplement to your biology and picks the delivery method your body actually absorbs, so the right molecules reach the right targets',
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['ai-protocols'],
+        videoMp4Src: '/videos/features/protocols.mp4',
+        videoWebmSrc: '/videos/features/protocols.webm',
+        videoPosterSrc: '/images/features/protocols-poster.webp',
+        videoObjectPosition: 'center 40%',
+        videoObjectFit: 'cover',
     },
     {
         id: 'daily-logging',

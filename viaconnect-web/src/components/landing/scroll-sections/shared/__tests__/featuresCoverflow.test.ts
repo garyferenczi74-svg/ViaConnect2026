@@ -498,6 +498,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(peptide?.body.toLowerCase()).not.toMatch(/semaglutide|retatrutide/);
         const withVideo = coverflowFeatureCards.filter((card) => card.videoMp4Src);
         expect(withVideo.map((card) => card.id)).toEqual([
+            'ai-protocols',
             'daily-logging',
             'peptide-protocols',
             'three-portal',
@@ -546,7 +547,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html).toContain('preload="metadata"');
         expect(html).not.toContain('preload="auto"');
         const videoTags = html.match(/<video\b[^>]*>/g) ?? [];
-        expect(videoTags).toHaveLength(4);
+        expect(videoTags).toHaveLength(5);
         for (const videoTag of videoTags) {
             expect(videoTag).not.toMatch(/\scontrols[\s=]/);
         }
@@ -687,6 +688,45 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html).toContain('interactions-poster.webp');
         expect(html.indexOf('features-coverflow-orbs-interaction-engine')).toBeGreaterThan(
             html.indexOf('features-coverflow-video-interaction-engine'),
+        );
+    });
+
+    it('loops a muted AI protocols clip with the bottle and face in cover', () => {
+        const card = coverflowFeatureCards.find((entry) => entry.id === 'ai-protocols');
+        expect(card?.headline).toBe('AI-Driven Supplement Protocols');
+        expect(card?.videoMp4Src).toBe('/videos/features/protocols.mp4');
+        expect(card?.videoWebmSrc).toBe('/videos/features/protocols.webm');
+        expect(card?.videoPosterSrc).toBe('/images/features/protocols-poster.webp');
+        expect(card?.videoObjectPosition).toBe('center 40%');
+        expect(card?.videoObjectFit).toBe('cover');
+        expect(card?.videoPhoneFrame).toBeUndefined();
+
+        const mp4 = readFileSync(path.join(root, 'public/videos/features/protocols.mp4'));
+        const webm = readFileSync(path.join(root, 'public/videos/features/protocols.webm'));
+        const poster = readFileSync(path.join(root, 'public/images/features/protocols-poster.webp'));
+        expect(mp4.subarray(4, 8).toString('ascii')).toBe('ftyp');
+        expect([...webm.subarray(0, 4)]).toEqual([0x1a, 0x45, 0xdf, 0xa3]);
+        expect(poster.subarray(0, 4).toString('ascii')).toBe('RIFF');
+        expect(poster.subarray(8, 12).toString('ascii')).toBe('WEBP');
+        for (const bytes of [mp4, webm, poster]) {
+            expect(bytes.length).toBeGreaterThan(8_000);
+            expect(bytes.length).toBeLessThan(3_000_000);
+        }
+
+        const html = renderToStaticMarkup(
+            createElement(CoverFlowCarousel, {
+                items: coverflowFeatureCards.map(toCoverFlowFeatureItem),
+            }),
+        );
+        const video = html.match(/data-testid="features-coverflow-video-ai-protocols"[^>]*>/)?.[0] ?? '';
+        expect(video).toContain('object-cover');
+        expect(video).not.toContain('object-contain');
+        expect(video).toContain('object-position:center 40%');
+        expect(video).not.toContain('features-phone-frame');
+        expect(html).not.toContain('protocols.mp4');
+        expect(html).toContain('protocols-poster.webp');
+        expect(html.indexOf('features-coverflow-orbs-ai-protocols')).toBeGreaterThan(
+            html.indexOf('features-coverflow-video-ai-protocols'),
         );
     });
 });
