@@ -517,9 +517,11 @@ describe('CoverFlowCarousel Features integration', () => {
         }
 
         expect(CAROUSEL).toContain('playsInline');
-        expect(CAROUSEL).toContain('preload="metadata"');
+        expect(CAROUSEL).toContain("playVideo ? 'auto' : 'metadata'");
         expect(CAROUSEL).toContain('controls={false}');
         expect(CAROUSEL).toContain('node.pause()');
+        expect(CAROUSEL).toContain('node.load()');
+        expect(CAROUSEL).toContain('pending.catch');
         expect(CAROUSEL).toContain("objectPosition: item.videoObjectPosition ?? 'center 45%'");
         expect(CAROUSEL).toContain('features-coverflow-orbs-${item.id}');
         expect(CAROUSEL).toContain('z-10 h-full w-full');
@@ -537,10 +539,12 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html.indexOf('features-coverflow-orbs-peptide-protocols')).toBeGreaterThan(
             html.indexOf('features-coverflow-video-peptide-protocols'),
         );
-        expect(html).toContain('peptide-education.mp4');
-        expect(html).toContain('peptide-education.webm');
+        expect(html).not.toContain('peptide-education.mp4');
+        expect(html).not.toContain('peptide-education.webm');
+        expect(CAROUSEL.indexOf('type="video/webm"')).toBeLessThan(CAROUSEL.indexOf('type="video/mp4"'));
         expect(html).toContain('playsInline');
         expect(html).toContain('preload="metadata"');
+        expect(html).not.toContain('preload="auto"');
         const videoTags = html.match(/<video\b[^>]*>/g) ?? [];
         expect(videoTags).toHaveLength(4);
         for (const videoTag of videoTags) {
@@ -551,11 +555,10 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html.indexOf('features-coverflow-orbs-daily-logging')).toBeGreaterThan(
             html.indexOf('features-coverflow-video-daily-logging'),
         );
-        expect(html).toContain('daily-logging.mp4');
-        expect(html).toContain('daily-logging.webm');
         expect(html).toContain('daily-logging-poster.webp');
         expect(html).toContain('features-coverflow-video-three-portal');
-        expect(html).toContain('biology-tracking.mp4');
+        expect(html).toContain('biology-tracking-poster.webp');
+        expect(html).not.toContain('biology-tracking.mp4');
         expect(html).not.toContain('features-coverflow-video-wellness-analytics');
         expect(html).not.toContain('features-coverflow-video-genomic-testing');
     });
@@ -680,8 +683,8 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(video).not.toContain('object-contain');
         expect(video).toContain('object-position:center 31%');
         expect(video).not.toContain('features-phone-frame');
-        const sources = html.slice(html.indexOf('features-coverflow-video-interaction-engine'));
-        expect(sources.indexOf('interactions.webm')).toBeLessThan(sources.indexOf('interactions.mp4'));
+        expect(html).not.toContain('interactions.mp4');
+        expect(html).toContain('interactions-poster.webp');
         expect(html.indexOf('features-coverflow-orbs-interaction-engine')).toBeGreaterThan(
             html.indexOf('features-coverflow-video-interaction-engine'),
         );

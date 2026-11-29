@@ -610,12 +610,27 @@ function CoverFlowCard({
         const node = videoRef.current
         if (!node || !item.videoMp4Src) return
         if (playVideo) {
+            node.preload = 'auto'
             node.muted = true
-            const pending = node.play()
-            if (pending) void pending.catch(() => {})
-            return
+            const start = () => {
+                const pending = node.play()
+                if (pending) void pending.catch(() => {})
+            }
+            if (node.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+                start()
+            } else {
+                node.addEventListener('canplay', start, { once: true })
+                node.load()
+            }
+            return () => {
+                node.removeEventListener('canplay', start)
+                node.pause()
+            }
         }
         node.pause()
+        node.preload = 'metadata'
+        // Drop the buffered clip so a paused neighbor does not keep a decoder.
+        node.load()
     }, [item.videoMp4Src, playVideo])
     const cssTransform = coverflowCssTransform(transform)
     const hidden = transform.opacity === 0
@@ -687,7 +702,7 @@ function CoverFlowCard({
                                         loop
                                         playsInline
                                         autoPlay={playVideo}
-                                        preload="metadata"
+                                        preload={playVideo ? 'auto' : 'metadata'}
                                         poster={item.videoPosterSrc}
                                         controls={false}
                                         tabIndex={-1}
@@ -701,10 +716,14 @@ function CoverFlowCard({
                                         style={{ objectPosition: item.videoObjectPosition ?? 'center 45%' }}
                                         onDragStart={(event) => event.preventDefault()}
                                     >
-                                        {item.videoWebmSrc ? (
-                                            <source src={item.videoWebmSrc} type="video/webm" />
+                                        {playVideo ? (
+                                            <>
+                                                {item.videoWebmSrc ? (
+                                                    <source src={item.videoWebmSrc} type="video/webm" />
+                                                ) : null}
+                                                <source src={item.videoMp4Src} type="video/mp4" />
+                                            </>
                                         ) : null}
-                                        <source src={item.videoMp4Src} type="video/mp4" />
                                     </video>
                                 )}
                                 <span
