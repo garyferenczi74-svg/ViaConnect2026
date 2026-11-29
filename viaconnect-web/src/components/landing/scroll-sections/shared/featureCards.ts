@@ -131,6 +131,11 @@ export const featureCards: FeatureCard[] = [
         teaser: 'Catches what humans miss',
         body: 'Built to catch what humans miss Every supplement, peptide, and herb cross-checked against your medications, allergies, and conditions before it reaches your protocol Practitioner override available when clinical judgment calls for it',
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['interaction-engine'],
+        videoMp4Src: '/videos/features/interactions.mp4',
+        videoWebmSrc: '/videos/features/interactions.webm',
+        videoPosterSrc: '/images/features/interactions-poster.webp',
+        videoObjectPosition: 'center 31%',
+        videoObjectFit: 'cover',
     },
     {
         id: 'helix-rewards',
