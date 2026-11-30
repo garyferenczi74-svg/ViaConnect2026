@@ -496,23 +496,31 @@ export function CoverFlowCarousel({
         >
             <style>{`
               .features-detail-panel { container-type: size; }
-              @container (min-height: 180px) {
-                .features-detail-hook { font-size: 13px !important; line-height: 1.2 !important; }
-                .features-detail-body { margin-top: 4px !important; font-size: 11px !important; line-height: 1.28 !important; }
-                .features-detail-highlights { margin-top: 6px !important; gap: 3px !important; font-size: 11px !important; line-height: 1.25 !important; }
+              /* Content box tracks the card. <=560px cards land under 480px here. */
+              @container (max-height: 479px) {
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 8px !important; gap: 4px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
-              @container (max-height: 175px) {
-                .features-detail-hook { font-size: 11px !important; line-height: 1.15 !important; }
-                .features-detail-body { margin-top: 2px !important; font-size: 10px !important; line-height: 1.2 !important; }
-                .features-detail-highlights { margin-top: 3px !important; gap: 1px !important; font-size: 10px !important; line-height: 1.15 !important; }
-                .features-detail-highlights svg { width: 11px !important; height: 11px !important; }
+              @container (min-height: 480px) {
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 20px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 22px !important; gap: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
+                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
-              @container (min-height: 400px) {
-                .features-detail-hook { font-size: 26px !important; line-height: 1.2 !important; }
-                .features-detail-body { margin-top: 10px !important; font-size: 18px !important; line-height: 1.45 !important; }
-                .features-detail-highlights { margin-top: 14px !important; gap: 10px !important; font-size: 17px !important; line-height: 1.35 !important; }
-                .features-detail-highlights svg { width: 20px !important; height: 20px !important; }
+              @media (max-width: 639px) {
+                [data-testid^="features-coverflow-card-"][data-active="true"] {
+                  width: min(82vw, 320px) !important;
+                }
+                .features-detail-panel { padding-top: 14px !important; }
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
+                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
@@ -609,27 +617,25 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
         <>
             <div>
                 {copy.hook ? (
-                    <p className="features-detail-hook text-[13px] font-semibold leading-tight text-white sm:text-base md:text-lg">
+                    <p className="features-detail-hook text-[16px] font-semibold leading-tight text-white">
                         {copy.hook}
                     </p>
                 ) : null}
-                <p className="features-detail-body mt-1 text-[12px] leading-snug text-white/85 sm:mt-2 sm:text-sm sm:leading-relaxed md:text-[15px]">
+                <p className="features-detail-body mt-2 text-[13px] leading-[1.4] text-white/85">
                     {copy.body}
                 </p>
-            </div>
-            <div className="min-h-1 flex-1" aria-hidden="true" />
             {highlights.length > 0 ? (
-                <ul className="features-detail-highlights mt-1 flex flex-col gap-1 sm:mt-2 sm:gap-1.5">
+                <ul className="features-detail-highlights mt-2 flex flex-col gap-1">
                     {highlights.map((highlight) => {
                         const Icon = highlight.icon
                         return (
                             <li
                                 key={highlight.text}
-                                className="flex items-start gap-1.5 text-[10.5px] leading-snug text-white/90 sm:text-xs md:text-sm lg:text-base"
+                                className="flex items-center gap-1.5 text-[12.5px] leading-snug text-white/90"
                             >
                                 <Icon
                                     aria-hidden="true"
-                                    className="mt-0.5 h-3 w-3 shrink-0 text-[#2DA5A0] sm:h-3.5 sm:w-3.5 md:h-4 md:w-4"
+                                    className="h-3.5 w-3.5 shrink-0 text-[#2DA5A0]"
                                     strokeWidth={1.5}
                                 />
                                 <span>{highlight.text}</span>
@@ -638,6 +644,7 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
                     })}
                 </ul>
             ) : null}
+            </div>
         </>
     )
 }
@@ -892,6 +899,43 @@ function CoverFlowCard({
                         )}
                     </button>
                 </div>
+
+                <div
+                    className={cn(
+                        'features-card-title-bar z-30 min-h-11 px-3 py-2',
+                        isOpen
+                            ? 'pointer-events-none absolute inset-x-0 bottom-0 border-t border-transparent bg-transparent'
+                            : 'relative border-t border-white/10 bg-[#111827]/70',
+                    )}
+                >
+                    <h3
+                        id={headingId}
+                        className={cn(
+                            'features-card-title pr-10 text-sm font-medium leading-snug text-white sm:text-base md:text-lg lg:text-xl',
+                            isOpen && 'sr-only',
+                        )}
+                    >
+                        {item.title}
+                    </h3>
+                    <button
+                        type="button"
+                        tabIndex={isActive && !hidden ? 0 : -1}
+                        disabled={!isActive}
+                        aria-expanded={isOpen}
+                        aria-controls={bodyId}
+                        onClick={(event) => {
+                            event.stopPropagation()
+                            if (isActive) onToggleDescription()
+                        }}
+                        className="pointer-events-auto absolute right-1 top-1/2 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
+                        aria-label={isOpen ? `Hide ${item.title} details` : `Show ${item.title} details`}
+                    >
+                        <ChevronDown
+                            className={cn('h-5 w-5 transition-transform', isOpen && 'rotate-180')}
+                            strokeWidth={1.5}
+                        />
+                    </button>
+                </div>
                 <AnimatePresence initial={false}>
                     {isOpen && isActive ? (
                         <motion.div
@@ -914,49 +958,18 @@ function CoverFlowCard({
                                     : { duration: 0.18, ease: [0.4, 0, 1, 1] },
                             }}
                             data-testid={`features-detail-panel-${item.id}`}
-                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-hidden bg-[#111827]/90 px-2.5 pb-12 pt-2 backdrop-blur-sm sm:px-3.5 sm:pt-3"
+                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-y-auto bg-[#111827]/95 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
                         >
-                            <FeatureDetailCopy item={item} />
+                            <div className="features-detail-copy my-auto w-full">
+                                <FeatureDetailCopy item={item} />
+                            </div>
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#111827] to-transparent"
+                            />
                         </motion.div>
                     ) : null}
                 </AnimatePresence>
-
-                <div
-                    className={cn(
-                        'features-card-title-bar relative z-30 min-h-11 px-3 py-2',
-                        isOpen
-                            ? 'border-t border-transparent bg-transparent'
-                            : 'border-t border-white/10 bg-[#111827]/70',
-                    )}
-                >
-                    <h3
-                        id={headingId}
-                        className={cn(
-                            'features-card-title pr-10 text-sm font-medium leading-snug text-white sm:text-base md:text-lg lg:text-xl',
-                            isOpen && 'sr-only',
-                        )}
-                    >
-                        {item.title}
-                    </h3>
-                    <button
-                        type="button"
-                        tabIndex={isActive && !hidden ? 0 : -1}
-                        disabled={!isActive}
-                        aria-expanded={isOpen}
-                        aria-controls={bodyId}
-                        onClick={(event) => {
-                            event.stopPropagation()
-                            if (isActive) onToggleDescription()
-                        }}
-                        className="absolute right-1 top-1/2 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
-                        aria-label={isOpen ? `Hide ${item.title} details` : `Show ${item.title} details`}
-                    >
-                        <ChevronDown
-                            className={cn('h-5 w-5 transition-transform', isOpen && 'rotate-180')}
-                            strokeWidth={1.5}
-                        />
-                    </button>
-                </div>
             </div>
         </article>
     )

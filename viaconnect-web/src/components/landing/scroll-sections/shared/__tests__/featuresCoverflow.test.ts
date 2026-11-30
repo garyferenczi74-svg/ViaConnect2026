@@ -65,7 +65,7 @@ const LOCKED_BODIES = [
     'Read what a peptide is for, then choose the delivery form that fits: liposomal, micellar, injectable, or nasal. PeptideIQ lines that choice up with your variant profile. You bring it to a conversation with a clinician instead of guessing a route. This is education, not a dose and not a prescription.',
     'Scan your body, then log composition and measurements as the weeks go by. Compare this month with the last so you can see what is changing. You do that in the consumer portal, which is live today. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
     'Before a supplement, peptide, or herb joins your protocol, it is checked against your medications, allergies, and conditions. You see the flag while the plan is still being built. A practitioner can override it. This is a check, not a diagnosis.',
-    'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+    'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol. Missing data stays UNKNOWN, never guessed.',
 ] as const;
 
 describe('landing Features coverflow data', () => {
@@ -331,9 +331,10 @@ describe('CoverFlowCarousel Features integration', () => {
 
     it('fills the open panel with a hook, body, and icon bullets', () => {
         expect(CAROUSEL).toContain('features-detail-panel');
+        expect(CAROUSEL).toContain('my-auto');
         expect(CAROUSEL).toContain('features-detail-hook');
         expect(CAROUSEL).toContain('absolute inset-0');
-        expect(CAROUSEL).toContain('bg-[#111827]/90');
+        expect(CAROUSEL).toContain('bg-[#111827]/95');
         expect(CAROUSEL).toContain('backdrop-blur-sm');
         expect(CAROUSEL).toContain('features-detail-highlights');
         for (const card of coverflowFeatureCards) {
@@ -769,7 +770,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(card?.headline).toBe('Wearables Data');
         expect(card?.teaser).toBe('Your wearables, feeding your protocol');
         expect(card?.body).toBe(
-            'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+            'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol. Missing data stays UNKNOWN, never guessed.',
         );
         expect(card?.videoMp4Src).toBe('/videos/features/wearables.mp4');
         expect(card?.videoWebmSrc).toBe('/videos/features/wearables.webm');
