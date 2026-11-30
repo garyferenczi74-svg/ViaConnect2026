@@ -498,18 +498,18 @@ export function CoverFlowCarousel({
               .features-detail-panel { container-type: size; }
               /* Content box tracks the card. <=560px cards land under 480px here. */
               @container (max-height: 479px) {
-                .features-detail-hook { font-size: 15px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
                 .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
                 .features-detail-highlights { margin-top: 8px !important; gap: 4px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
                 .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @container (min-height: 480px) {
-                .features-detail-hook { font-size: 36px !important; font-weight: 700 !important; line-height: 1.15 !important; }
-                .features-detail-body { margin-top: 20px !important; font-size: 18px !important; line-height: 1.45 !important; }
-                .features-detail-highlights { margin-top: 22px !important; gap: 10px !important; font-size: 17px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 8px !important; }
-                .features-detail-highlights svg { width: 20px !important; height: 20px !important; }
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 20px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 22px !important; gap: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
+                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @media (max-width: 639px) {
                 [data-testid^="features-coverflow-card-"][data-active="true"] {
@@ -518,7 +518,7 @@ export function CoverFlowCarousel({
                 .features-detail-panel { padding-top: 14px !important; }
                 .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
                 .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 8px !important; font-size: 13px !important; line-height: 1.35 !important; }
+                .features-detail-highlights { margin-top: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
                 .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
@@ -617,7 +617,7 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
         <>
             <div>
                 {copy.hook ? (
-                    <p className="features-detail-hook text-[15px] font-semibold leading-tight text-white">
+                    <p className="features-detail-hook text-[16px] font-semibold leading-tight text-white">
                         {copy.hook}
                     </p>
                 ) : null}
@@ -958,7 +958,7 @@ function CoverFlowCard({
                                     : { duration: 0.18, ease: [0.4, 0, 1, 1] },
                             }}
                             data-testid={`features-detail-panel-${item.id}`}
-                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-y-auto bg-[#111827]/90 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
+                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-y-auto bg-[#111827]/95 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
                         >
                             <div className="features-detail-copy my-auto w-full">
                                 <FeatureDetailCopy item={item} />

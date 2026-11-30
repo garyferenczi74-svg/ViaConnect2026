@@ -213,7 +213,7 @@ export const featureCards: FeatureCard[] = [
         headline: 'Wearables Data',
         teaser: 'Your wearables, feeding your protocol',
         hook: 'Your devices, working for your protocol',
-        body: 'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+        body: 'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol. Missing data stays UNKNOWN, never guessed.',
         highlights: [
             { icon: Watch, text: 'Apple Health and Hume today' },
             { icon: Activity, text: 'Sleep, recovery, HRV, activity' },
