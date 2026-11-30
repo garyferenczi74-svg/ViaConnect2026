@@ -502,7 +502,7 @@ export function CoverFlowCarousel({
                 .features-detail-highlights { margin-top: 2px !important; gap: 2px !important; font-size: 11px !important; line-height: 1.2 !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
-              @container (max-height: 175px) {
+              @container (max-height: 179px) {
                 .features-detail-hook { font-size: 14px !important; font-weight: 700 !important; line-height: 1.05 !important; }
                 .features-detail-body { margin-top: 4px !important; font-size: 10px !important; line-height: 1.05 !important; }
                 .features-detail-highlights { margin-top: 1px !important; gap: 1px !important; font-size: 10px !important; line-height: 1.1 !important; }
