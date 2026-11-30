@@ -497,20 +497,20 @@ export function CoverFlowCarousel({
             <style>{`
               .features-detail-panel { container-type: size; }
               @container (min-height: 180px) {
-                .features-detail-hook { font-size: 13px !important; line-height: 1.2 !important; }
-                .features-detail-body { margin-top: 4px !important; font-size: 11px !important; line-height: 1.28 !important; }
-                .features-detail-highlights { margin-top: 6px !important; gap: 3px !important; font-size: 11px !important; line-height: 1.25 !important; }
+                .features-detail-hook { font-size: 17px !important; font-weight: 700 !important; line-height: 1.15 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 11px !important; line-height: 1.15 !important; }
+                .features-detail-highlights { margin-top: 2px !important; gap: 2px !important; font-size: 11px !important; line-height: 1.2 !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @container (max-height: 175px) {
-                .features-detail-hook { font-size: 11px !important; line-height: 1.15 !important; }
-                .features-detail-body { margin-top: 2px !important; font-size: 10px !important; line-height: 1.2 !important; }
-                .features-detail-highlights { margin-top: 3px !important; gap: 1px !important; font-size: 10px !important; line-height: 1.15 !important; }
+                .features-detail-hook { font-size: 14px !important; font-weight: 700 !important; line-height: 1.05 !important; }
+                .features-detail-body { margin-top: 4px !important; font-size: 10px !important; line-height: 1.05 !important; }
+                .features-detail-highlights { margin-top: 1px !important; gap: 1px !important; font-size: 10px !important; line-height: 1.1 !important; }
                 .features-detail-highlights svg { width: 11px !important; height: 11px !important; }
               }
               @container (min-height: 400px) {
-                .features-detail-hook { font-size: 26px !important; line-height: 1.2 !important; }
-                .features-detail-body { margin-top: 10px !important; font-size: 18px !important; line-height: 1.45 !important; }
+                .features-detail-hook { font-size: 36px !important; font-weight: 700 !important; line-height: 1.15 !important; }
+                .features-detail-body { margin-top: 20px !important; font-size: 18px !important; line-height: 1.45 !important; }
                 .features-detail-highlights { margin-top: 14px !important; gap: 10px !important; font-size: 17px !important; line-height: 1.35 !important; }
                 .features-detail-highlights svg { width: 20px !important; height: 20px !important; }
               }
@@ -609,11 +609,11 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
         <>
             <div>
                 {copy.hook ? (
-                    <p className="features-detail-hook text-[13px] font-semibold leading-tight text-white sm:text-base md:text-lg">
+                    <p className="features-detail-hook text-[18px] font-bold leading-tight text-white sm:text-[22px] md:text-[26px]">
                         {copy.hook}
                     </p>
                 ) : null}
-                <p className="features-detail-body mt-1 text-[12px] leading-snug text-white/85 sm:mt-2 sm:text-sm sm:leading-relaxed md:text-[15px]">
+                <p className="features-detail-body mt-2 text-[12px] leading-snug text-white/85 sm:mt-4 sm:text-sm sm:leading-relaxed md:text-[15px]">
                     {copy.body}
                 </p>
             {highlights.length > 0 ? (
