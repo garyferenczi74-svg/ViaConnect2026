@@ -7,7 +7,7 @@ import {
     FlaskConical,
     Users,
     Stethoscope,
-    Trophy,
+    Watch,
 } from 'lucide-react'
 import { THREE_PORTAL_COPY } from '@/lib/practitioner/waitlist-honesty'
 
@@ -41,7 +41,7 @@ export const COVERFLOW_FEATURE_IDS = [
     'peptide-protocols',
     'three-portal',
     'interaction-engine',
-    'helix-rewards',
+    'wearables-data',
 ] as const
 
 export type CoverflowFeatureId = (typeof COVERFLOW_FEATURE_IDS)[number]
@@ -54,7 +54,7 @@ export const FEATURE_PLACEHOLDER_IMAGES: Record<CoverflowFeatureId, string> = {
     'peptide-protocols': '/images/features/placeholder-peptide-protocols.svg',
     'three-portal': '/images/features/placeholder-three-portal-ecosystem.svg',
     'interaction-engine': '/images/features/placeholder-medical-herbal-interaction-engine.svg',
-    'helix-rewards': '/images/features/placeholder-helix-rewards.svg',
+    'wearables-data': '/images/features/placeholder-helix-rewards.svg',
 }
 
 export const featureCards: FeatureCard[] = [
@@ -143,12 +143,17 @@ export const featureCards: FeatureCard[] = [
         videoObjectFit: 'cover',
     },
     {
-        id: 'helix-rewards',
-        icon: Trophy,
-        headline: 'Helix Rewards',
-        teaser: 'Earn, compete, and level up',
-        body: 'Stick with it, get rewarded Earn points as you log, learn, and progress Bronze, Silver, Gold, and Platinum tiers turn the daily discipline of your protocol into something worth showing up for',
-        placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['helix-rewards'],
+        id: 'wearables-data',
+        icon: Watch,
+        headline: 'Wearables Data',
+        teaser: 'Your wearables, feeding your protocol',
+        body: 'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+        placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['wearables-data'],
+        videoMp4Src: '/videos/features/wearables.mp4',
+        videoWebmSrc: '/videos/features/wearables.webm',
+        videoPosterSrc: '/images/features/wearables-poster.webp',
+        videoObjectPosition: 'center 45%',
+        videoObjectFit: 'cover',
     },
 ]
 

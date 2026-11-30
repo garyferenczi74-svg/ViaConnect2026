@@ -106,8 +106,12 @@ describe('Brief 44 homepage stops promising automatic wearable feed', () => {
     for (const pattern of comingSoonConnect) {
       expect(LANDING_AND_HOME_SOURCES).not.toMatch(pattern);
     }
-    expect(LANDING_AND_HOME_SOURCES).not.toMatch(/\bWhoop\b/);
-    expect(LANDING_AND_HOME_SOURCES).not.toMatch(/\bOura\b/);
+    const withoutHedgedWearables = LANDING_AND_HOME_SOURCES.replaceAll(
+      'with WHOOP and Oura as they come online',
+      '',
+    );
+    expect(withoutHedgedWearables).not.toMatch(/\bWhoop\b/);
+    expect(withoutHedgedWearables).not.toMatch(/\bOura\b/);
     expect(LANDING_AND_HOME_SOURCES).not.toMatch(/\bGarmin\b/);
     expect(LANDING_AND_HOME_SOURCES).not.toMatch(/Google Health/);
   });

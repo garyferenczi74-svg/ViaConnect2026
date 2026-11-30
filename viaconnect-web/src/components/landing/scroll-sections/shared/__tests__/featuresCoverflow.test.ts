@@ -54,7 +54,7 @@ const LOCKED_HEADLINES = [
     'Peptide Education',
     'Biology Tracking',
     'Medical and Herbal Interaction Engine',
-    'Helix Rewards',
+    'Wearables Data',
 ] as const;
 
 const LOCKED_BODIES = [
@@ -65,7 +65,7 @@ const LOCKED_BODIES = [
     'Peptide therapy, finally personalized Clinician-developed protocols across liposomal, micellar, injectable, and nasal delivery, matched to your variant profile so the right peptide reaches the right system',
     THREE_PORTAL_COPY.body,
     'Built to catch what humans miss Every supplement, peptide, and herb cross-checked against your medications, allergies, and conditions before it reaches your protocol Practitioner override available when clinical judgment calls for it',
-    'Stick with it, get rewarded Earn points as you log, learn, and progress Bronze, Silver, Gold, and Platinum tiers turn the daily discipline of your protocol into something worth showing up for',
+    'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
 ] as const;
 
 describe('landing Features coverflow data', () => {
@@ -78,7 +78,7 @@ describe('landing Features coverflow data', () => {
             'peptide-protocols',
             'three-portal',
             'interaction-engine',
-            'helix-rewards',
+            'wearables-data',
         ]);
         expect(coverflowFeatureCards).toHaveLength(8);
         expect(coverflowFeatureCards.map((card) => card.id)).toEqual([...COVERFLOW_FEATURE_IDS]);
@@ -219,7 +219,7 @@ describe('coverflow math', () => {
             'peptide-protocols',
             'three-portal',
             'interaction-engine',
-            'helix-rewards',
+            'wearables-data',
             'genomic-testing',
         ]);
         expect(nextClockwiseIndex(7, 8)).toBe(0);
@@ -503,6 +503,7 @@ describe('CoverFlowCarousel Features integration', () => {
             'peptide-protocols',
             'three-portal',
             'interaction-engine',
+            'wearables-data',
         ]);
 
         const mp4 = readFileSync(path.join(root, 'public/videos/features/peptide-education.mp4'));
@@ -547,7 +548,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html).toContain('preload="metadata"');
         expect(html).not.toContain('preload="auto"');
         const videoTags = html.match(/<video\b[^>]*>/g) ?? [];
-        expect(videoTags).toHaveLength(5);
+        expect(videoTags).toHaveLength(6);
         for (const videoTag of videoTags) {
             expect(videoTag).not.toMatch(/\scontrols[\s=]/);
         }
@@ -728,5 +729,40 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html.indexOf('features-coverflow-orbs-ai-protocols')).toBeGreaterThan(
             html.indexOf('features-coverflow-video-ai-protocols'),
         );
+    });
+
+    it('replaces Helix Rewards with a centered Wearables Data clip', () => {
+        const card = coverflowFeatureCards.find((entry) => entry.id === 'wearables-data');
+        expect(card?.headline).toBe('Wearables Data');
+        expect(card?.teaser).toBe('Your wearables, feeding your protocol');
+        expect(card?.body).toBe(
+            'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+        );
+        expect(card?.videoMp4Src).toBe('/videos/features/wearables.mp4');
+        expect(card?.videoWebmSrc).toBe('/videos/features/wearables.webm');
+        expect(card?.videoPosterSrc).toBe('/images/features/wearables-poster.webp');
+        expect(card?.videoObjectPosition).toBe('center 45%');
+        expect(card?.videoObjectFit).toBe('cover');
+        expect(card?.videoPhoneFrame).toBeUndefined();
+        expect(coverflowFeatureCards.some((entry) => entry.id === 'helix-rewards')).toBe(false);
+
+        const mp4 = readFileSync(path.join(root, 'public/videos/features/wearables.mp4'));
+        const webm = readFileSync(path.join(root, 'public/videos/features/wearables.webm'));
+        const poster = readFileSync(path.join(root, 'public/images/features/wearables-poster.webp'));
+        expect(mp4.subarray(4, 8).toString('ascii')).toBe('ftyp');
+        expect([...webm.subarray(0, 4)]).toEqual([0x1a, 0x45, 0xdf, 0xa3]);
+        expect(poster.subarray(0, 4).toString('ascii')).toBe('RIFF');
+        expect(poster.subarray(8, 12).toString('ascii')).toBe('WEBP');
+
+        const html = renderToStaticMarkup(
+            createElement(CoverFlowCarousel, {
+                items: coverflowFeatureCards.map(toCoverFlowFeatureItem),
+            }),
+        );
+        const video = html.match(/data-testid="features-coverflow-video-wearables-data"[^>]*>/)?.[0] ?? '';
+        expect(video).toContain('object-cover');
+        expect(video).toContain('object-position:center 45%');
+        expect(html).toContain('Wearables Data');
+        expect(html).not.toContain('>Helix Rewards<');
     });
 });
