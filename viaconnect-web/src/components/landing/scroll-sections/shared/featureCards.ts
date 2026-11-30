@@ -152,7 +152,7 @@ export const featureCards: FeatureCard[] = [
         videoMp4Src: '/videos/features/wearables.mp4',
         videoWebmSrc: '/videos/features/wearables.webm',
         videoPosterSrc: '/images/features/wearables-poster.webp',
-        videoObjectPosition: 'center center',
+        videoObjectPosition: 'center 45%',
         videoObjectFit: 'cover',
     },
 ]

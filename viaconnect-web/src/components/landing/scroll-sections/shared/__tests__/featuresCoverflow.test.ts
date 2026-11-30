@@ -741,7 +741,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(card?.videoMp4Src).toBe('/videos/features/wearables.mp4');
         expect(card?.videoWebmSrc).toBe('/videos/features/wearables.webm');
         expect(card?.videoPosterSrc).toBe('/images/features/wearables-poster.webp');
-        expect(card?.videoObjectPosition).toBe('center center');
+        expect(card?.videoObjectPosition).toBe('center 45%');
         expect(card?.videoObjectFit).toBe('cover');
         expect(card?.videoPhoneFrame).toBeUndefined();
         expect(coverflowFeatureCards.some((entry) => entry.id === 'helix-rewards')).toBe(false);
@@ -761,7 +761,7 @@ describe('CoverFlowCarousel Features integration', () => {
         );
         const video = html.match(/data-testid="features-coverflow-video-wearables-data"[^>]*>/)?.[0] ?? '';
         expect(video).toContain('object-cover');
-        expect(video).toContain('object-position:center center');
+        expect(video).toContain('object-position:center 45%');
         expect(html).toContain('Wearables Data');
         expect(html).not.toContain('>Helix Rewards<');
     });
