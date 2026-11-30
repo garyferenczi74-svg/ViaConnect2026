@@ -496,23 +496,31 @@ export function CoverFlowCarousel({
         >
             <style>{`
               .features-detail-panel { container-type: size; }
-              @container (min-height: 180px) {
-                .features-detail-hook { font-size: 17px !important; font-weight: 700 !important; line-height: 1.15 !important; }
-                .features-detail-body { margin-top: 8px !important; font-size: 11px !important; line-height: 1.15 !important; }
-                .features-detail-highlights { margin-top: 2px !important; gap: 2px !important; font-size: 11px !important; line-height: 1.2 !important; }
+              /* Content box tracks the card. <=560px cards land under 480px here. */
+              @container (max-height: 479px) {
+                .features-detail-hook { font-size: 15px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 8px !important; gap: 4px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
                 .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
-              @container (max-height: 179px) {
-                .features-detail-hook { font-size: 14px !important; font-weight: 700 !important; line-height: 1.05 !important; }
-                .features-detail-body { margin-top: 4px !important; font-size: 10px !important; line-height: 1.05 !important; }
-                .features-detail-highlights { margin-top: 1px !important; gap: 1px !important; font-size: 10px !important; line-height: 1.1 !important; }
-                .features-detail-highlights svg { width: 11px !important; height: 11px !important; }
-              }
-              @container (min-height: 400px) {
+              @container (min-height: 480px) {
                 .features-detail-hook { font-size: 36px !important; font-weight: 700 !important; line-height: 1.15 !important; }
                 .features-detail-body { margin-top: 20px !important; font-size: 18px !important; line-height: 1.45 !important; }
-                .features-detail-highlights { margin-top: 14px !important; gap: 10px !important; font-size: 17px !important; line-height: 1.35 !important; }
+                .features-detail-highlights { margin-top: 22px !important; gap: 10px !important; font-size: 17px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 8px !important; }
                 .features-detail-highlights svg { width: 20px !important; height: 20px !important; }
+              }
+              @media (max-width: 639px) {
+                [data-testid^="features-coverflow-card-"][data-active="true"] {
+                  width: min(82vw, 320px) !important;
+                }
+                .features-detail-panel { padding-top: 14px !important; }
+                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
+                .features-detail-highlights { margin-top: 8px !important; font-size: 13px !important; line-height: 1.35 !important; }
+                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
+                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
@@ -609,25 +617,25 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
         <>
             <div>
                 {copy.hook ? (
-                    <p className="features-detail-hook text-[18px] font-bold leading-tight text-white sm:text-[22px] md:text-[26px]">
+                    <p className="features-detail-hook text-[15px] font-semibold leading-tight text-white">
                         {copy.hook}
                     </p>
                 ) : null}
-                <p className="features-detail-body mt-2 text-[12px] leading-snug text-white/85 sm:mt-4 sm:text-sm sm:leading-relaxed md:text-[15px]">
+                <p className="features-detail-body mt-2 text-[13px] leading-[1.4] text-white/85">
                     {copy.body}
                 </p>
             {highlights.length > 0 ? (
-                <ul className="features-detail-highlights mt-1 flex flex-col gap-1 sm:mt-2 sm:gap-1.5">
+                <ul className="features-detail-highlights mt-2 flex flex-col gap-1">
                     {highlights.map((highlight) => {
                         const Icon = highlight.icon
                         return (
                             <li
                                 key={highlight.text}
-                                className="flex items-start gap-1.5 text-[10.5px] leading-snug text-white/90 sm:text-xs md:text-sm lg:text-base"
+                                className="flex items-center gap-1.5 text-[12.5px] leading-snug text-white/90"
                             >
                                 <Icon
                                     aria-hidden="true"
-                                    className="mt-0.5 h-3 w-3 shrink-0 text-[#2DA5A0] sm:h-3.5 sm:w-3.5 md:h-4 md:w-4"
+                                    className="h-3.5 w-3.5 shrink-0 text-[#2DA5A0]"
                                     strokeWidth={1.5}
                                 />
                                 <span>{highlight.text}</span>
@@ -890,42 +898,14 @@ function CoverFlowCard({
                             </>
                         )}
                     </button>
-                    <AnimatePresence initial={false}>
-                        {isOpen && isActive ? (
-                            <motion.div
-                                id={bodyId}
-                                role="region"
-                                aria-labelledby={headingId}
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                    transition: reduceMotion
-                                        ? { duration: 0 }
-                                        : { duration: 0.24, ease: [0.16, 1, 0.3, 1] },
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    y: 8,
-                                    transition: reduceMotion
-                                        ? { duration: 0 }
-                                        : { duration: 0.18, ease: [0.4, 0, 1, 1] },
-                                }}
-                                data-testid={`features-detail-panel-${item.id}`}
-                                className="features-detail-panel col-start-1 row-start-1 z-20 flex min-h-0 w-full flex-col justify-center self-stretch overflow-hidden bg-[#111827]/90 px-2.5 py-2 backdrop-blur-sm sm:px-3.5 sm:py-3"
-                            >
-                                <FeatureDetailCopy item={item} />
-                            </motion.div>
-                        ) : null}
-                    </AnimatePresence>
                 </div>
 
                 <div
                     className={cn(
-                        'features-card-title-bar relative z-30 min-h-11 px-3 py-2',
+                        'features-card-title-bar z-30 min-h-11 px-3 py-2',
                         isOpen
-                            ? 'border-t border-transparent bg-transparent'
-                            : 'border-t border-white/10 bg-[#111827]/70',
+                            ? 'pointer-events-none absolute inset-x-0 bottom-0 border-t border-transparent bg-transparent'
+                            : 'relative border-t border-white/10 bg-[#111827]/70',
                     )}
                 >
                     <h3
@@ -947,7 +927,7 @@ function CoverFlowCard({
                             event.stopPropagation()
                             if (isActive) onToggleDescription()
                         }}
-                        className="absolute right-1 top-1/2 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
+                        className="pointer-events-auto absolute right-1 top-1/2 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
                         aria-label={isOpen ? `Hide ${item.title} details` : `Show ${item.title} details`}
                     >
                         <ChevronDown
@@ -956,6 +936,40 @@ function CoverFlowCard({
                         />
                     </button>
                 </div>
+                <AnimatePresence initial={false}>
+                    {isOpen && isActive ? (
+                        <motion.div
+                            id={bodyId}
+                            role="region"
+                            aria-labelledby={headingId}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{
+                                opacity: 1,
+                                y: 0,
+                                transition: reduceMotion
+                                    ? { duration: 0 }
+                                    : { duration: 0.24, ease: [0.16, 1, 0.3, 1] },
+                            }}
+                            exit={{
+                                opacity: 0,
+                                y: 8,
+                                transition: reduceMotion
+                                    ? { duration: 0 }
+                                    : { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                            }}
+                            data-testid={`features-detail-panel-${item.id}`}
+                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-y-auto bg-[#111827]/90 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
+                        >
+                            <div className="features-detail-copy my-auto w-full">
+                                <FeatureDetailCopy item={item} />
+                            </div>
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#111827] to-transparent"
+                            />
+                        </motion.div>
+                    ) : null}
+                </AnimatePresence>
             </div>
         </article>
     )

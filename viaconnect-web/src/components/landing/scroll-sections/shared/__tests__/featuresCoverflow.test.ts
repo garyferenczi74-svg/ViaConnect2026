@@ -331,7 +331,7 @@ describe('CoverFlowCarousel Features integration', () => {
 
     it('fills the open panel with a hook, body, and icon bullets', () => {
         expect(CAROUSEL).toContain('features-detail-panel');
-        expect(CAROUSEL).toContain('justify-center');
+        expect(CAROUSEL).toContain('my-auto');
         expect(CAROUSEL).toContain('features-detail-hook');
         expect(CAROUSEL).toContain('absolute inset-0');
         expect(CAROUSEL).toContain('bg-[#111827]/90');

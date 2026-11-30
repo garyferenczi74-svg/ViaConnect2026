@@ -167,7 +167,7 @@ export function coverflowTransform(
             translateZ: 0,
             scale: 1,
             opacity: isActive ? 1 : 0,
-            zIndex: isActive ? 20 : 0,
+            zIndex: isActive ? 40 : 0,
         }
     }
 
@@ -182,7 +182,7 @@ export function coverflowTransform(
         translateZ: -abs * 130,
         scale: Math.max(0.72, 1 - abs * 0.14),
         opacity,
-        zIndex: 20 - abs * 4,
+        zIndex: Math.round(40 - Math.min(abs, 2.5) * 10),
     }
 }
 
