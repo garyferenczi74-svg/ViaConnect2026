@@ -496,31 +496,39 @@ export function CoverFlowCarousel({
         >
             <style>{`
               .features-detail-panel { container-type: size; }
-              /* Content box tracks the card. <=560px cards land under 480px here. */
-              @container (max-height: 479px) {
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 8px !important; gap: 4px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
+              .features-detail-hook {
+                padding-top: 4px !important;
+                margin-bottom: 14px !important;
+                font-size: 20px !important;
+                font-weight: 600 !important;
+                line-height: 1.25 !important;
               }
-              @container (min-height: 480px) {
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 20px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 22px !important; gap: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
+              .features-detail-body {
+                margin-top: 0 !important;
+                font-size: 13px !important;
+                line-height: 1.4 !important;
+              }
+              .features-detail-highlights {
+                margin-top: 14px !important;
+                gap: 6px !important;
+              }
+              .features-detail-highlights li {
+                font-size: 12px !important;
+                align-items: center !important;
+                gap: 6px !important;
+              }
+              .features-detail-highlights svg {
+                width: 13px !important;
+                height: 13px !important;
+              }
+              @media (max-height: 560px), (max-width: 639px) {
+                .features-detail-hook { font-size: 18px !important; }
               }
               @media (max-width: 639px) {
                 [data-testid^="features-coverflow-card-"][data-active="true"] {
                   width: min(82vw, 320px) !important;
                 }
                 .features-detail-panel { padding-top: 14px !important; }
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
