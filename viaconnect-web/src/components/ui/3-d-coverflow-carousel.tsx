@@ -93,6 +93,7 @@ export function CoverFlowCarousel({
     )
     const reactId = useId()
     const rootRef = useRef<HTMLDivElement>(null)
+    const stageRef = useRef<HTMLDivElement>(null)
     const dragStartX = useRef<number | null>(null)
     const dragStartY = useRef<number | null>(null)
     const suppressClick = useRef(false)
@@ -149,6 +150,44 @@ export function CoverFlowCarousel({
         media.addEventListener('change', sync)
         return () => media.removeEventListener('change', sync)
     }, [])
+
+    useEffect(() => {
+        const root = rootRef.current
+        const stage = stageRef.current
+        if (!root || !stage) return
+        const fold = root.closest('.features-fold')
+        const measure = () => {
+            const shell = stage.querySelector<HTMLElement>('[data-open="true"] .features-card-shell')
+            if (!shell) {
+                if (fold instanceof HTMLElement) {
+                    fold.dataset.closedHeight = String(Math.round(fold.getBoundingClientRect().height))
+                    fold.style.minHeight = ''
+                }
+                root.style.paddingBottom = ''
+                return
+            }
+            const extra = shell.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom
+            const pad = extra > 4 ? Math.ceil(extra) : 0
+            root.style.paddingBottom = pad > 0 ? `${pad}px` : ''
+            if (fold instanceof HTMLElement && fold.dataset.closedHeight) {
+                fold.style.minHeight = pad > 0 ? `${Number(fold.dataset.closedHeight) + pad}px` : ''
+            }
+        }
+        measure()
+        const frame = window.requestAnimationFrame(measure)
+        const observer = new ResizeObserver(measure)
+        observer.observe(stage)
+        const shell = stage.querySelector('[data-open="true"] .features-card-shell')
+        if (shell) observer.observe(shell)
+        window.addEventListener('resize', measure)
+        return () => {
+            window.cancelAnimationFrame(frame)
+            observer.disconnect()
+            window.removeEventListener('resize', measure)
+            root.style.paddingBottom = ''
+            if (fold instanceof HTMLElement) fold.style.minHeight = ''
+        }
+    }, [openId, activeIndex])
 
     const publish = useCallback((value: number) => {
         const root = rootRef.current
@@ -529,44 +568,13 @@ export function CoverFlowCarousel({
                 }
                 .features-detail-panel { padding-top: 14px !important; }
               }
-              [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] {
-                height: max-content !important;
-                min-height: 220px !important;
+              [data-open="true"] .features-card-shell {
+                max-height: 85svh;
+              }
+              [data-open="true"] .features-detail-panel {
+                height: auto !important;
+                min-height: 100% !important;
                 max-height: 85svh !important;
-              }
-              [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                height: max-content !important;
-                min-height: 220px !important;
-                max-height: 85svh !important;
-              }
-              @media (min-width: 640px) {
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"],
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                  min-height: 340px !important;
-                }
-              }
-              @media (min-width: 768px) {
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"],
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                  min-height: 440px !important;
-                }
-              }
-              @media (min-width: 1024px) {
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"],
-                [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                  min-height: 520px !important;
-                }
-              }
-              @media (min-width: 1000px) {
-                #features [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"],
-                #features [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                  min-height: var(--features-card-h) !important;
-                }
-                #features [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"],
-                #features [data-testid^="features-coverflow-card-"][data-active="true"][data-open="true"] .features-detail-panel {
-                  height: max-content !important;
-                  max-height: 85svh !important;
-                }
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
@@ -583,6 +591,7 @@ export function CoverFlowCarousel({
               }
             `}</style>
             <div
+                ref={stageRef}
                 role="region"
                 aria-roledescription="carousel"
                 aria-label="ViaConnect features"
@@ -805,8 +814,10 @@ function CoverFlowCard({
         >
             <div
                 className={cn(
-                    'relative w-full overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-sm',
-                    openActive ? 'block h-auto' : 'flex h-full flex-col',
+                    'features-card-shell w-full overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-sm',
+                    openActive
+                        ? 'absolute inset-x-0 top-0 h-auto min-h-full'
+                        : 'relative flex h-full flex-col',
                     isActive
                         ? 'border-[#2DA5A0]/50 shadow-[0_0_24px_rgba(45,165,160,0.18)]'
                         : 'border-white/10',
