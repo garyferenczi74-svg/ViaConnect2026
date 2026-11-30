@@ -8,15 +8,34 @@ import {
     Users,
     Stethoscope,
     Watch,
+    Upload,
+    Beaker,
+    ShoppingBag,
+    Camera,
+    Utensils,
+    CircleOff,
+    Droplets,
+    BookOpen,
+    ScanLine,
+    ShieldAlert,
+    HeartPulse,
 } from 'lucide-react'
 import { THREE_PORTAL_COPY } from '@/lib/practitioner/waitlist-honesty'
+
+export interface FeatureHighlight {
+    icon: LucideIcon
+    text: string
+}
 
 export interface FeatureCard {
     id: string
     icon: LucideIcon
     headline: string
     teaser: string
+    /** Heavier first line in the open panel. */
+    hook: string
     body: string
+    highlights: readonly FeatureHighlight[]
     /** Labeled still Gary can replace one-by-one. Landing coverflow only. */
     placeholderImageSrc?: string
     /** Decorative photo drawn under the card gradient. Landing coverflow only. */
@@ -63,7 +82,12 @@ export const featureCards: FeatureCard[] = [
         icon: Dna,
         headline: 'Precision Genomic Testing',
         teaser: 'Your DNA decoded into a clear roadmap',
-        body: 'Your DNA, decoded into a roadmap Six clinical panels translate your genetics into clear actions, not raw data dumps you have to interpret on your own',
+        hook: 'Your DNA, in plain language',
+        body: 'GeneX360 reads GeneXM, NutrigenDX, HormoneIQ, EpigenHQ, PeptideIQ, and CannabisIQ. Order a kit or upload raw data, then use those variants in your protocol. Education, not a diagnosis.',
+        highlights: [
+            { icon: Dna, text: 'Six clinical panels' },
+            { icon: Upload, text: 'Kit or raw-data upload' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['genomic-testing'],
         underlayImageSrc: '/images/features/genex360-kit.webp',
         underlayObjectPosition: 'center center',
@@ -73,7 +97,12 @@ export const featureCards: FeatureCard[] = [
         icon: Pill,
         headline: 'AI-Driven Supplement Protocols',
         teaser: 'Right supplement, right delivery, right for you',
-        body: 'Stop guessing what to take Our AI matches every supplement to your biology and picks the delivery method your body actually absorbs, so the right molecules reach the right targets',
+        hook: 'Supplements chosen for you',
+        body: 'Your assessment and genetics pick the supplements and a form you can absorb, including liposomal and micellar. You review the list, then reorder. Guidance, not a prescription.',
+        highlights: [
+            { icon: Beaker, text: 'Liposomal and micellar forms' },
+            { icon: ShoppingBag, text: 'Review it, then reorder' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['ai-protocols'],
         videoMp4Src: '/videos/features/protocols.mp4',
         videoWebmSrc: '/videos/features/protocols.webm',
@@ -86,7 +115,12 @@ export const featureCards: FeatureCard[] = [
         icon: ClipboardList,
         headline: 'Daily Logging',
         teaser: 'Log meals and body changes in seconds',
-        body: 'Log meals, track your body, see the connection Snap photos for instant macros and micronutrients, track weight, composition, measurements, and progress photos, all plotted against your protocol so you see exactly what is working',
+        hook: 'Log a meal in seconds',
+        body: 'Snap a photo, speak, or type what you ate. You get macros and micronutrients beside your weight, measurements, and progress photos.',
+        highlights: [
+            { icon: Camera, text: 'Photo, voice, or text' },
+            { icon: Utensils, text: 'Macros and micronutrients' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['daily-logging'],
         videoMp4Src: '/videos/features/daily-logging.mp4',
         videoWebmSrc: '/videos/features/daily-logging.webm',
@@ -99,7 +133,12 @@ export const featureCards: FeatureCard[] = [
         icon: Gauge,
         headline: 'Wellness Analytics and Bio Optimization Score',
         teaser: "Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN",
-        body: "One score across eight dimensions Your daily Bio Optimization Score tracks recovery, sleep, strain, and regimen, alongside intelligence across nutrients, symptoms, metabolic, and immune signals Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN Five tiers from foundational to optimized",
+        hook: 'Only what you have today',
+        body: "Eight signals count only when you have them. Missing pieces stay out, not zero. Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN",
+        highlights: [
+            { icon: Gauge, text: 'Only signals you have' },
+            { icon: CircleOff, text: 'Missing stays out, not zero' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['wellness-analytics'],
         underlayImageSrc: '/images/features/wellness-analytics-bio-score.webp',
         underlayObjectPosition: 'center center',
@@ -109,7 +148,12 @@ export const featureCards: FeatureCard[] = [
         icon: FlaskConical,
         headline: 'Peptide Education',
         teaser: 'Personalized peptides across four delivery forms',
-        body: 'Peptide therapy, finally personalized Clinician-developed protocols across liposomal, micellar, injectable, and nasal delivery, matched to your variant profile so the right peptide reaches the right system',
+        hook: 'Learn it, then the form',
+        body: 'Liposomal, micellar, injectable, or nasal. PeptideIQ lines the form up with your variants. Education for a clinician conversation, not a dose or a prescription.',
+        highlights: [
+            { icon: Droplets, text: 'Four delivery forms' },
+            { icon: BookOpen, text: 'Education, not a prescription' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['peptide-protocols'],
         videoMp4Src: '/videos/features/peptide-education.mp4',
         videoWebmSrc: '/videos/features/peptide-education.webm',
@@ -121,7 +165,12 @@ export const featureCards: FeatureCard[] = [
         icon: Users,
         headline: 'Biology Tracking',
         teaser: THREE_PORTAL_COPY.teaser,
-        body: THREE_PORTAL_COPY.body,
+        hook: 'Watch your body change',
+        body: 'Scan, log composition and measurements, and compare this month with the last. The consumer portal is live. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
+        highlights: [
+            { icon: ScanLine, text: 'Scan, measure, compare' },
+            { icon: Users, text: 'Clinician portals open Q1 2027' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['three-portal'],
         videoMp4Src: '/videos/features/biology-tracking.mp4',
         videoWebmSrc: '/videos/features/biology-tracking.webm',
@@ -134,7 +183,12 @@ export const featureCards: FeatureCard[] = [
         icon: Stethoscope,
         headline: 'Medical and Herbal Interaction Engine',
         teaser: 'Catches what humans miss',
-        body: 'Built to catch what humans miss Every supplement, peptide, and herb cross-checked against your medications, allergies, and conditions before it reaches your protocol Practitioner override available when clinical judgment calls for it',
+        hook: 'A conflict, caught early',
+        body: 'Supplements, peptides, and herbs are checked against your medications, allergies, and conditions before they join your protocol. A practitioner can override when judgment calls for it.',
+        highlights: [
+            { icon: ShieldAlert, text: 'Meds, allergies, conditions' },
+            { icon: Stethoscope, text: 'Practitioner can override' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['interaction-engine'],
         videoMp4Src: '/videos/features/interactions.mp4',
         videoWebmSrc: '/videos/features/interactions.webm',
@@ -147,7 +201,12 @@ export const featureCards: FeatureCard[] = [
         icon: Watch,
         headline: 'Wearables Data',
         teaser: 'Your wearables, feeding your protocol',
+        hook: 'Your devices, working for your protocol',
         body: 'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+        highlights: [
+            { icon: Watch, text: 'Apple Health and Hume today' },
+            { icon: HeartPulse, text: 'Missing stays UNKNOWN' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['wearables-data'],
         videoMp4Src: '/videos/features/wearables.mp4',
         videoWebmSrc: '/videos/features/wearables.webm',
@@ -171,6 +230,8 @@ export function toCoverFlowFeatureItem(card: FeatureCard) {
         id: card.id,
         title: card.headline,
         description: card.body,
+        hook: card.hook,
+        highlights: card.highlights,
         imageSrc: underlay ?? card.placeholderImageSrc ?? '',
         imageAlt: underlay ? '' : card.headline,
         imageUnderGradient: Boolean(underlay),

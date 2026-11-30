@@ -14,6 +14,7 @@ import {
     useCallback,
     useEffect,
     useId,
+    useLayoutEffect,
     useRef,
     useState,
     type KeyboardEvent,
@@ -21,7 +22,7 @@ import {
     type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
     COVERFLOW_AUTOPLAY_MS_PER_CARD,
@@ -43,10 +44,18 @@ import {
     type CoverflowInteractionFlags,
 } from '@/components/ui/coverflow-math'
 
+export interface CoverFlowHighlight {
+    icon: LucideIcon
+    text: string
+}
+
 export interface CoverFlowCarouselItem {
     id: string
     title: string
     description: string
+    /** Heavier first line. When description starts with it, the rest follows once. */
+    hook?: string
+    highlights?: readonly CoverFlowHighlight[]
     imageSrc: string
     imageAlt: string
     /** Decorative photo painted under the brand gradient. */
@@ -487,6 +496,28 @@ export function CoverFlowCarousel({
             onPointerCancel={() => setPointerActive(false)}
         >
             <style>{`
+              .features-detail-panel { container-type: size; }
+              @container (max-height: 280px) {
+                .features-detail-panel { padding: 6px 8px !important; }
+                .features-detail-hook { font-size: 12px !important; line-height: 1.2 !important; }
+                .features-detail-body { margin-top: 2px !important; font-size: 11px !important; line-height: 1.25 !important; }
+                .features-detail-highlights { margin-top: 4px !important; gap: 2px !important; font-size: 11px !important; line-height: 1.2 !important; }
+                .features-detail-highlights svg { width: 12px !important; height: 12px !important; }
+              }
+              @container (max-height: 180px) {
+                .features-detail-panel { padding: 4px 6px !important; }
+                .features-detail-hook { font-size: 11px !important; line-height: 1.15 !important; }
+                .features-detail-body { margin-top: 1px !important; font-size: 10.5px !important; line-height: 1.15 !important; }
+                .features-detail-highlights { margin-top: 3px !important; gap: 1px !important; font-size: 10.5px !important; line-height: 1.15 !important; }
+                .features-detail-highlights svg { width: 11px !important; height: 11px !important; }
+              }
+              @container (min-height: 300px) {
+                .features-detail-panel { padding: 16px 18px !important; }
+                .features-detail-hook { font-size: 22px !important; line-height: 1.25 !important; }
+                .features-detail-body { margin-top: 8px !important; font-size: 16px !important; line-height: 1.45 !important; }
+                .features-detail-highlights { margin-top: 12px !important; gap: 8px !important; font-size: 16px !important; line-height: 1.35 !important; }
+                .features-detail-highlights svg { width: 18px !important; height: 18px !important; }
+              }
               @media (max-width: 639px) {
                 .features-phone-frame {
                   inset: auto !important;
@@ -575,6 +606,54 @@ export function CoverFlowCarousel({
     )
 }
 
+function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
+    const copy = detailCopy(item)
+    const highlights = item.highlights ?? []
+    return (
+        <>
+            <div>
+                {copy.hook ? (
+                    <p className="features-detail-hook text-[13px] font-semibold leading-tight text-white sm:text-base md:text-lg">
+                        {copy.hook}
+                    </p>
+                ) : null}
+                <p className="features-detail-body mt-1 text-[12px] leading-snug text-white/85 sm:mt-2 sm:text-sm sm:leading-relaxed md:text-[15px]">
+                    {copy.body}
+                </p>
+            </div>
+            <div className="min-h-1 flex-1" aria-hidden="true" />
+            {highlights.length > 0 ? (
+                <ul className="features-detail-highlights mt-1 flex flex-col gap-1 sm:mt-2 sm:gap-1.5">
+                    {highlights.map((highlight) => {
+                        const Icon = highlight.icon
+                        return (
+                            <li
+                                key={highlight.text}
+                                className="flex items-start gap-1.5 text-[10.5px] leading-snug text-white/90 sm:text-xs md:text-sm lg:text-base"
+                            >
+                                <Icon
+                                    aria-hidden="true"
+                                    className="mt-0.5 h-3 w-3 shrink-0 text-[#2DA5A0] sm:h-3.5 sm:w-3.5 md:h-4 md:w-4"
+                                    strokeWidth={1.5}
+                                />
+                                <span>{highlight.text}</span>
+                            </li>
+                        )
+                    })}
+                </ul>
+            ) : null}
+        </>
+    )
+}
+
+function detailCopy(item: CoverFlowCarouselItem): { hook: string | null; body: string } {
+    const hook = item.hook?.trim() ?? ''
+    if (hook && item.description.startsWith(hook)) {
+        return { hook, body: item.description.slice(hook.length).trimStart() }
+    }
+    return { hook: hook || null, body: item.description }
+}
+
 function CoverFlowCard({
     item,
     isActive,
@@ -605,6 +684,18 @@ function CoverFlowCard({
     bodyId: string
 }) {
     const videoRef = useRef<HTMLVideoElement>(null)
+    const mediaRef = useRef<HTMLDivElement>(null)
+    const [mediaHeight, setMediaHeight] = useState(0)
+
+    useLayoutEffect(() => {
+        const node = mediaRef.current
+        if (!node) return
+        const apply = () => setMediaHeight(node.clientHeight)
+        apply()
+        const observer = new ResizeObserver(apply)
+        observer.observe(node)
+        return () => observer.disconnect()
+    }, [])
 
     useEffect(() => {
         const node = videoRef.current
@@ -661,7 +752,10 @@ function CoverFlowCard({
                         : 'border-white/10',
                 )}
             >
-                <div className="relative min-h-0 flex-1">
+                <div
+                    ref={mediaRef}
+                    className="relative grid min-h-0 flex-1 grid-cols-1 grid-rows-1 overflow-hidden"
+                >
                     <button
                         type="button"
                         tabIndex={hidden ? -1 : 0}
@@ -670,7 +764,7 @@ function CoverFlowCard({
                         }}
                         draggable={false}
                         onDragStart={(event) => event.preventDefault()}
-                        className="absolute inset-0 block overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2DA5A0]"
+                        className="relative col-start-1 row-start-1 block h-full min-h-0 w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2DA5A0]"
                         aria-label={isActive ? item.title : `Show ${item.title}`}
                     >
                         {item.videoMp4Src ? (
@@ -837,17 +931,17 @@ function CoverFlowCard({
                                         ? { duration: 0 }
                                         : { duration: 0.18, ease: [0.4, 0, 1, 1] },
                                 }}
-                                className="absolute inset-x-0 bottom-0 max-h-full overflow-y-auto bg-[#111827]/90 px-3 py-2 backdrop-blur-sm"
+                                data-testid={`features-detail-panel-${item.id}`}
+                                style={mediaHeight > 0 ? { height: mediaHeight, maxHeight: mediaHeight } : undefined}
+                                className="features-detail-panel col-start-1 row-start-1 z-20 flex min-h-0 w-full flex-col self-start overflow-hidden bg-[#111827]/90 px-2.5 py-2 backdrop-blur-sm sm:px-3.5 sm:py-3"
                             >
-                                <p className="text-sm leading-relaxed text-white/80">
-                                    {item.description}
-                                </p>
+                                <FeatureDetailCopy item={item} />
                             </motion.div>
                         ) : null}
                     </AnimatePresence>
                 </div>
 
-                <div className="features-card-title-bar relative min-h-11 border-t border-white/10 bg-[#111827]/70 px-3 py-2">
+                <div className="features-card-title-bar relative z-30 min-h-11 border-t border-white/10 bg-[#111827]/70 px-3 py-2">
                     <h3
                         id={headingId}
                         className="features-card-title pr-10 text-sm font-medium leading-snug text-white sm:text-base md:text-lg lg:text-xl"

@@ -58,13 +58,13 @@ const LOCKED_HEADLINES = [
 ] as const;
 
 const LOCKED_BODIES = [
-    'Your DNA, decoded into a roadmap Six clinical panels translate your genetics into clear actions, not raw data dumps you have to interpret on your own',
-    'Stop guessing what to take Our AI matches every supplement to your biology and picks the delivery method your body actually absorbs, so the right molecules reach the right targets',
-    'Log meals, track your body, see the connection Snap photos for instant macros and micronutrients, track weight, composition, measurements, and progress photos, all plotted against your protocol so you see exactly what is working',
-    "One score across eight dimensions Your daily Bio Optimization Score tracks recovery, sleep, strain, and regimen, alongside intelligence across nutrients, symptoms, metabolic, and immune signals Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN Five tiers from foundational to optimized",
-    'Peptide therapy, finally personalized Clinician-developed protocols across liposomal, micellar, injectable, and nasal delivery, matched to your variant profile so the right peptide reaches the right system',
-    THREE_PORTAL_COPY.body,
-    'Built to catch what humans miss Every supplement, peptide, and herb cross-checked against your medications, allergies, and conditions before it reaches your protocol Practitioner override available when clinical judgment calls for it',
+    'GeneX360 reads GeneXM, NutrigenDX, HormoneIQ, EpigenHQ, PeptideIQ, and CannabisIQ. Order a kit or upload raw data, then use those variants in your protocol. Education, not a diagnosis.',
+    'Your assessment and genetics pick the supplements and a form you can absorb, including liposomal and micellar. You review the list, then reorder. Guidance, not a prescription.',
+    'Snap a photo, speak, or type what you ate. You get macros and micronutrients beside your weight, measurements, and progress photos.',
+    "Eight signals count only when you have them. Missing pieces stay out, not zero. Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN",
+    'Liposomal, micellar, injectable, or nasal. PeptideIQ lines the form up with your variants. Education for a clinician conversation, not a dose or a prescription.',
+    'Scan, log composition and measurements, and compare this month with the last. The consumer portal is live. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
+    'Supplements, peptides, and herbs are checked against your medications, allergies, and conditions before they join your protocol. A practitioner can override when judgment calls for it.',
     'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
 ] as const;
 
@@ -92,9 +92,9 @@ describe('landing Features coverflow data', () => {
         expect(threePortal?.headline).toBe('Biology Tracking');
         expect(threePortal?.headline).not.toBe(THREE_PORTAL_COPY.headline);
         expect(threePortal?.teaser).toBe(THREE_PORTAL_COPY.teaser);
-        expect(threePortal?.body).toBe(THREE_PORTAL_COPY.body);
         expect(threePortal?.body).toMatch(/Q1 2027/);
         expect(threePortal?.body.toLowerCase()).not.toMatch(/in one tap/);
+        expect(threePortal?.body.toLowerCase()).not.toMatch(/message them/);
     });
 
     it('maps headline to title and body to dropdown description', () => {
@@ -323,6 +323,29 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(CAROUSEL).toContain('openId === item.id');
         expect(DESKTOP).toContain('card.body');
         expect(MOBILE).toContain('feature.body');
+        expect(DESKTOP).toContain('card.hook');
+        expect(DESKTOP).toContain('card.highlights');
+        expect(MOBILE).toContain('feature.hook');
+        expect(MOBILE).toContain('feature.highlights');
+    });
+
+    it('fills the open panel with a hook, body, and icon bullets', () => {
+        expect(CAROUSEL).toContain('features-detail-panel');
+        expect(CAROUSEL).toContain('features-detail-hook');
+        expect(CAROUSEL).toContain('absolute inset-0');
+        expect(CAROUSEL).toContain('bg-[#111827]/90');
+        expect(CAROUSEL).toContain('backdrop-blur-sm');
+        expect(CAROUSEL).toContain('features-detail-highlights');
+        for (const card of coverflowFeatureCards) {
+            expect(card.hook.trim().length).toBeGreaterThan(0);
+            expect(card.highlights.length).toBeGreaterThanOrEqual(2);
+            expect(card.highlights.length).toBeLessThanOrEqual(3);
+            const joined = `${card.hook} ${card.body} ${card.highlights.map((item) => item.text).join(' ')}`;
+            expect(joined).not.toMatch(/semaglutide|tesofensine|bpc-157|vitality score|clinically proven|hipaa|fhir/i);
+        }
+        const wearables = coverflowFeatureCards.find((card) => card.id === 'wearables-data');
+        expect(wearables?.body).toBe(LOCKED_BODIES[7]);
+        expect(wearables?.body.startsWith(wearables.hook)).toBe(true);
     });
 
     it('steps between settled cards with rAF and does not freeze mid-transition', () => {
@@ -622,7 +645,8 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(biology?.videoObjectPosition).toBe('center center');
         expect(biology?.videoObjectFit).toBe('cover');
         expect(biology?.videoPhoneFrame).toBeUndefined();
-        expect(biology?.body).toBe(THREE_PORTAL_COPY.body);
+        expect(biology?.body).toMatch(/Q1 2027/);
+        expect(biology?.body.toLowerCase()).not.toMatch(/in one tap/);
 
         const mp4 = readFileSync(path.join(root, 'public/videos/features/biology-tracking.mp4'));
         const webm = readFileSync(path.join(root, 'public/videos/features/biology-tracking.webm'));
