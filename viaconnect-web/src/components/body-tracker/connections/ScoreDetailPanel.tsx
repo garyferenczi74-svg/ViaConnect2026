@@ -115,7 +115,7 @@ export function ScoreDetailPanel({
       </div>
 
       <ConnectionsBosDial composite={composite} />
-      <div className="flex justify-center pt-2">
+      <div className="w-full min-w-0 pt-2">
         <BosExplainChip
           score={connectionsBosNumericScore(composite)}
           chips={chips}

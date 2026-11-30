@@ -58,7 +58,10 @@ describe('Brief 66 BOS / protocol App Intents glance', () => {
   it('Explain chip is glass + Lucide 1.5, omitted when UNKNOWN, not a second hero score', () => {
     const chip = src('src/components/dashboard/morning-card/BosExplainChip.tsx');
     expect(chip).toContain('strokeWidth={1.5}');
-    expect(chip).toContain('CONSUMER_HANNAH_CHIP');
+    expect(chip).toContain('rounded-xl');
+    expect(chip).toContain('w-full max-w-full');
+    expect(chip).not.toContain('rounded-full');
+    expect(chip).not.toContain('CONSUMER_HANNAH_CHIP');
     expect(chip).toContain('Info');
     expect(chip).not.toMatch(/text-5xl|text-6xl/);
     expect(chip).not.toMatch(/\bmd:/);
