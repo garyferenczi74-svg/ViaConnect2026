@@ -48,7 +48,7 @@ export function FeaturesFoldStyle() {
             #features .features-subtitle {
               font-size: clamp(0.875rem, 2.2vh, 1.125rem) !important;
             }
-            #features [data-testid="features-coverflow"] [role="region"] {
+            #features [data-testid="features-coverflow"] [aria-roledescription="carousel"] {
               height: var(--features-card-h) !important;
             }
             #features [data-testid^="features-coverflow-card-"] {

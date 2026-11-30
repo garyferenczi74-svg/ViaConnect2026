@@ -616,8 +616,6 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
                 <p className="features-detail-body mt-1 text-[12px] leading-snug text-white/85 sm:mt-2 sm:text-sm sm:leading-relaxed md:text-[15px]">
                     {copy.body}
                 </p>
-            </div>
-            <div className="min-h-1 flex-1" aria-hidden="true" />
             {highlights.length > 0 ? (
                 <ul className="features-detail-highlights mt-1 flex flex-col gap-1 sm:mt-2 sm:gap-1.5">
                     {highlights.map((highlight) => {
@@ -638,6 +636,7 @@ function FeatureDetailCopy({ item }: { item: CoverFlowCarouselItem }) {
                     })}
                 </ul>
             ) : null}
+            </div>
         </>
     )
 }
@@ -891,35 +890,35 @@ function CoverFlowCard({
                             </>
                         )}
                     </button>
+                    <AnimatePresence initial={false}>
+                        {isOpen && isActive ? (
+                            <motion.div
+                                id={bodyId}
+                                role="region"
+                                aria-labelledby={headingId}
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                    transition: reduceMotion
+                                        ? { duration: 0 }
+                                        : { duration: 0.24, ease: [0.16, 1, 0.3, 1] },
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                    y: 8,
+                                    transition: reduceMotion
+                                        ? { duration: 0 }
+                                        : { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                                }}
+                                data-testid={`features-detail-panel-${item.id}`}
+                                className="features-detail-panel col-start-1 row-start-1 z-20 flex min-h-0 w-full flex-col justify-center self-stretch overflow-hidden bg-[#111827]/90 px-2.5 py-2 backdrop-blur-sm sm:px-3.5 sm:py-3"
+                            >
+                                <FeatureDetailCopy item={item} />
+                            </motion.div>
+                        ) : null}
+                    </AnimatePresence>
                 </div>
-                <AnimatePresence initial={false}>
-                    {isOpen && isActive ? (
-                        <motion.div
-                            id={bodyId}
-                            role="region"
-                            aria-labelledby={headingId}
-                            initial={{ opacity: 0, y: 12 }}
-                            animate={{
-                                opacity: 1,
-                                y: 0,
-                                transition: reduceMotion
-                                    ? { duration: 0 }
-                                    : { duration: 0.24, ease: [0.16, 1, 0.3, 1] },
-                            }}
-                            exit={{
-                                opacity: 0,
-                                y: 8,
-                                transition: reduceMotion
-                                    ? { duration: 0 }
-                                    : { duration: 0.18, ease: [0.4, 0, 1, 1] },
-                            }}
-                            data-testid={`features-detail-panel-${item.id}`}
-                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-hidden bg-[#111827]/90 px-2.5 pb-12 pt-2 backdrop-blur-sm sm:px-3.5 sm:pt-3"
-                        >
-                            <FeatureDetailCopy item={item} />
-                        </motion.div>
-                    ) : null}
-                </AnimatePresence>
 
                 <div
                     className={cn(
