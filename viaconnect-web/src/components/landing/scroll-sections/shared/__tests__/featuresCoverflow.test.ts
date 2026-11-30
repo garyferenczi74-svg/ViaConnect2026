@@ -58,13 +58,13 @@ const LOCKED_HEADLINES = [
 ] as const;
 
 const LOCKED_BODIES = [
-    'GeneX360 reads GeneXM, NutrigenDX, HormoneIQ, EpigenHQ, PeptideIQ, and CannabisIQ. Order a kit or upload raw data, then use those variants in your protocol. Education, not a diagnosis.',
-    'Your assessment and genetics pick the supplements and a form you can absorb, including liposomal and micellar. You review the list, then reorder. Guidance, not a prescription.',
-    'Snap a photo, speak, or type what you ate. You get macros and micronutrients beside your weight, measurements, and progress photos.',
-    "Eight signals count only when you have them. Missing pieces stay out, not zero. Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN",
-    'Liposomal, micellar, injectable, or nasal. PeptideIQ lines the form up with your variants. Education for a clinician conversation, not a dose or a prescription.',
-    'Scan, log composition and measurements, and compare this month with the last. The consumer portal is live. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
-    'Supplements, peptides, and herbs are checked against your medications, allergies, and conditions before they join your protocol. A practitioner can override when judgment calls for it.',
+    'Order a GeneX360 kit, or upload raw data you already have. Six panels come back: GeneXM, NutrigenDX, HormoneIQ, EpigenHQ, PeptideIQ, and CannabisIQ. Those variants shape your protocol. This is education, not a diagnosis.',
+    'Your assessment and your genetics pick the supplements, then a delivery form you can absorb, including liposomal and micellar. You read every item before it becomes your routine. When you want more, you reorder it from the shop. This is guidance, not a prescription.',
+    'Snap a photo, speak, or type what you ate. ViaConnect estimates the macros and micronutrients and keeps that day beside your weight, measurements, and progress photos. You can see what you took in next to the protocol you are following.',
+    'Your Bio Optimization Score reads recovery, sleep, strain, regimen, nutrients, symptoms, metabolic, and immune. Five tiers run from foundational to optimized. Missing data stays UNKNOWN and is never guessed.',
+    'Read what a peptide is for, then choose the delivery form that fits: liposomal, micellar, injectable, or nasal. PeptideIQ lines that choice up with your variant profile. You bring it to a conversation with a clinician instead of guessing a route. This is education, not a dose and not a prescription.',
+    'Scan your body, then log composition and measurements as the weeks go by. Compare this month with the last so you can see what is changing. You do that in the consumer portal, which is live today. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
+    'Before a supplement, peptide, or herb joins your protocol, it is checked against your medications, allergies, and conditions. You see the flag while the plan is still being built. A practitioner can override it. This is a check, not a diagnosis.',
     'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
 ] as const;
 
@@ -337,9 +337,18 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(CAROUSEL).toContain('backdrop-blur-sm');
         expect(CAROUSEL).toContain('features-detail-highlights');
         for (const card of coverflowFeatureCards) {
-            expect(card.hook.trim().length).toBeGreaterThan(0);
-            expect(card.highlights.length).toBeGreaterThanOrEqual(2);
-            expect(card.highlights.length).toBeLessThanOrEqual(3);
+            const hookWords = card.hook.trim().split(/\s+/);
+            expect(hookWords.length).toBeGreaterThanOrEqual(4);
+            expect(hookWords.length).toBeLessThanOrEqual(8);
+            expect(card.highlights).toHaveLength(3);
+            for (const highlight of card.highlights) {
+                const words = highlight.text.trim().split(/\s+/);
+                expect(words.length).toBeGreaterThanOrEqual(2);
+                expect(words.length).toBeLessThanOrEqual(5);
+            }
+            expect((card.body.match(/[.!?]/g) ?? []).length).toBeGreaterThanOrEqual(
+                card.id === 'wearables-data' ? 0 : 3,
+            );
             const joined = `${card.hook} ${card.body} ${card.highlights.map((item) => item.text).join(' ')}`;
             expect(joined).not.toMatch(/semaglutide|tesofensine|bpc-157|vitality score|clinically proven|hipaa|fhir/i);
         }

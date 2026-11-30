@@ -79,15 +79,19 @@ describe('Brief 44 homepage stops promising automatic wearable feed', () => {
     expect(LANDING_AND_HOME_SOURCES).not.toMatch(/fed by every device/i);
   });
 
-  it("includes Hannah's locked device-honesty line on teaser and body", () => {
+  it("keeps Hannah's device-honesty on the teaser and in real Wellness sentences", () => {
     expect(FEATURE_CARDS).toContain(HANNAH_LINE);
     const wellnessBlock = FEATURE_CARDS.slice(
       FEATURE_CARDS.indexOf("id: 'wellness-analytics'"),
       FEATURE_CARDS.indexOf("id: 'peptide-protocols'"),
     );
     expect(wellnessBlock).toContain(`teaser: "${HANNAH_LINE}"`);
-    expect(wellnessBlock).toContain(`"${HANNAH_LINE}"`);
-    expect(wellnessBlock.split(HANNAH_LINE).length - 1).toBeGreaterThanOrEqual(2);
+    const bodyStart = wellnessBlock.indexOf('body:');
+    const body = wellnessBlock.slice(bodyStart);
+    expect(body).not.toContain(HANNAH_LINE);
+    expect(body).toMatch(/UNKNOWN/);
+    expect(body).toMatch(/never guessed/);
+    expect(body).toMatch(/foundational to optimized/);
     expect(FEATURES_DESKTOP).toContain('card.body');
     expect(FEATURES_MOBILE).toContain('feature.body');
   });
