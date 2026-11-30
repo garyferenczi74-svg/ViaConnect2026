@@ -572,8 +572,9 @@ export function CoverFlowCarousel({
                 max-height: 85svh;
               }
               [data-open="true"] .features-detail-panel {
+                flex: 1 1 auto !important;
                 height: auto !important;
-                min-height: 100% !important;
+                min-height: 0 !important;
                 max-height: 85svh !important;
               }
               @media (max-width: 639px) {
@@ -816,7 +817,7 @@ function CoverFlowCard({
                 className={cn(
                     'features-card-shell w-full overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-sm',
                     openActive
-                        ? 'absolute inset-x-0 top-0 h-auto min-h-full'
+                        ? 'absolute inset-x-0 top-0 flex h-auto min-h-full flex-col'
                         : 'relative flex h-full flex-col',
                     isActive
                         ? 'border-[#2DA5A0]/50 shadow-[0_0_24px_rgba(45,165,160,0.18)]'
