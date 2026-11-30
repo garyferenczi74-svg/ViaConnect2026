@@ -50,6 +50,8 @@ export function FeaturesSectionDesktop() {
                         id: card.id,
                         title: card.headline,
                         description: card.body,
+                        hook: card.hook,
+                        highlights: card.highlights,
                         imageSrc: card.underlayImageSrc ?? card.placeholderImageSrc ?? '',
                         imageAlt: card.underlayImageSrc ? '' : card.headline,
                         imageUnderGradient: Boolean(card.underlayImageSrc),

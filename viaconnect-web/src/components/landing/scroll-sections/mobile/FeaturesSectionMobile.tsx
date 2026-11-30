@@ -38,6 +38,8 @@ export function FeaturesSectionMobile() {
                         id: feature.id,
                         title: feature.headline,
                         description: feature.body,
+                        hook: feature.hook,
+                        highlights: feature.highlights,
                         imageSrc: feature.underlayImageSrc ?? feature.placeholderImageSrc ?? '',
                         imageAlt: feature.underlayImageSrc ? '' : feature.headline,
                         imageUnderGradient: Boolean(feature.underlayImageSrc),

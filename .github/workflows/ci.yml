@@ -69,11 +69,14 @@ jobs:
         # The default ~2GB heap OOMs this project (exit 134) on some runners.
         # That is a crash, not a type error, so the gate fails closed. 4GB
         # lets tsc finish and the allowlist decide.
+        # tsc --noEmit exits 1 when it skips emit, and 2 when incremental
+        # still writes a tsbuildinfo. Both mean type errors. Only a higher
+        # code (OOM is 134) is a crash.
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
           npx tsc --noEmit > tsc-out.txt 2>&1 && rc=0 || rc=$?
-          if [ "$rc" -gt 1 ]; then echo "tsc crashed with exit code $rc (not a type-error exit); failing the gate"; tail -20 tsc-out.txt; exit 1; fi
+          if [ "$rc" -gt 2 ]; then echo "tsc crashed with exit code $rc (not a type-error exit); failing the gate"; tail -20 tsc-out.txt; exit 1; fi
           node scripts/schema/check-schema-type-errors.mjs --allowlist scripts/schema/tsc-allowlist.json --tsc-output tsc-out.txt
 
       - name: Next.js build

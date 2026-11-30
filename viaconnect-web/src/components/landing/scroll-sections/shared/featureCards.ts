@@ -8,15 +8,38 @@ import {
     Users,
     Stethoscope,
     Watch,
+    Upload,
+    Beaker,
+    ShoppingBag,
+    Camera,
+    Utensils,
+    CircleOff,
+    Droplets,
+    BookOpen,
+    ScanLine,
+    Ruler,
+    ListChecks,
+    ShieldAlert,
+    HeartPulse,
+    Activity,
+    Layers,
 } from 'lucide-react'
 import { THREE_PORTAL_COPY } from '@/lib/practitioner/waitlist-honesty'
+
+export interface FeatureHighlight {
+    icon: LucideIcon
+    text: string
+}
 
 export interface FeatureCard {
     id: string
     icon: LucideIcon
     headline: string
     teaser: string
+    /** Heavier first line in the open panel. */
+    hook: string
     body: string
+    highlights: readonly FeatureHighlight[]
     /** Labeled still Gary can replace one-by-one. Landing coverflow only. */
     placeholderImageSrc?: string
     /** Decorative photo drawn under the card gradient. Landing coverflow only. */
@@ -63,7 +86,13 @@ export const featureCards: FeatureCard[] = [
         icon: Dna,
         headline: 'Precision Genomic Testing',
         teaser: 'Your DNA decoded into a clear roadmap',
-        body: 'Your DNA, decoded into a roadmap Six clinical panels translate your genetics into clear actions, not raw data dumps you have to interpret on your own',
+        hook: 'Your DNA, decoded into a roadmap',
+        body: 'Order a GeneX360 kit, or upload raw data you already have. Six panels come back: GeneXM, NutrigenDX, HormoneIQ, EpigenHQ, PeptideIQ, and CannabisIQ. Those variants shape your protocol. This is education, not a diagnosis.',
+        highlights: [
+            { icon: Dna, text: 'Six clinical panels' },
+            { icon: Upload, text: 'Kit or raw upload' },
+            { icon: Layers, text: 'Variants shape your protocol' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['genomic-testing'],
         underlayImageSrc: '/images/features/genex360-kit.webp',
         underlayObjectPosition: 'center center',
@@ -73,7 +102,13 @@ export const featureCards: FeatureCard[] = [
         icon: Pill,
         headline: 'AI-Driven Supplement Protocols',
         teaser: 'Right supplement, right delivery, right for you',
-        body: 'Stop guessing what to take Our AI matches every supplement to your biology and picks the delivery method your body actually absorbs, so the right molecules reach the right targets',
+        hook: 'Stop guessing what to take',
+        body: 'Your assessment and your genetics pick the supplements, then a delivery form you can absorb, including liposomal and micellar. You read every item before it becomes your routine. When you want more, you reorder it from the shop. This is guidance, not a prescription.',
+        highlights: [
+            { icon: Pill, text: 'Matched to your assessment' },
+            { icon: Beaker, text: 'Liposomal and micellar forms' },
+            { icon: ShoppingBag, text: 'Review it, then reorder' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['ai-protocols'],
         videoMp4Src: '/videos/features/protocols.mp4',
         videoWebmSrc: '/videos/features/protocols.webm',
@@ -86,7 +121,13 @@ export const featureCards: FeatureCard[] = [
         icon: ClipboardList,
         headline: 'Daily Logging',
         teaser: 'Log meals and body changes in seconds',
-        body: 'Log meals, track your body, see the connection Snap photos for instant macros and micronutrients, track weight, composition, measurements, and progress photos, all plotted against your protocol so you see exactly what is working',
+        hook: 'Log the meal, see what connects',
+        body: 'Snap a photo, speak, or type what you ate. ViaConnect estimates the macros and micronutrients and keeps that day beside your weight, measurements, and progress photos. You can see what you took in next to the protocol you are following.',
+        highlights: [
+            { icon: Camera, text: 'Photo, voice, or text' },
+            { icon: Utensils, text: 'Macros and micronutrients' },
+            { icon: ClipboardList, text: 'Meals beside your protocol' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['daily-logging'],
         videoMp4Src: '/videos/features/daily-logging.mp4',
         videoWebmSrc: '/videos/features/daily-logging.webm',
@@ -99,7 +140,13 @@ export const featureCards: FeatureCard[] = [
         icon: Gauge,
         headline: 'Wellness Analytics and Bio Optimization Score',
         teaser: "Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN",
-        body: "One score across eight dimensions Your daily Bio Optimization Score tracks recovery, sleep, strain, and regimen, alongside intelligence across nutrients, symptoms, metabolic, and immune signals Connect a device when it's available Coming soon stays Coming soon Missing stays UNKNOWN Five tiers from foundational to optimized",
+        hook: 'One score from your real day',
+        body: 'Your Bio Optimization Score reads recovery, sleep, strain, regimen, nutrients, symptoms, metabolic, and immune. Five tiers run from foundational to optimized. Missing data stays UNKNOWN and is never guessed.',
+        highlights: [
+            { icon: Gauge, text: 'Eight score dimensions' },
+            { icon: Layers, text: 'Foundational to optimized' },
+            { icon: CircleOff, text: 'Missing stays UNKNOWN' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['wellness-analytics'],
         underlayImageSrc: '/images/features/wellness-analytics-bio-score.webp',
         underlayObjectPosition: 'center center',
@@ -109,7 +156,13 @@ export const featureCards: FeatureCard[] = [
         icon: FlaskConical,
         headline: 'Peptide Education',
         teaser: 'Personalized peptides across four delivery forms',
-        body: 'Peptide therapy, finally personalized Clinician-developed protocols across liposomal, micellar, injectable, and nasal delivery, matched to your variant profile so the right peptide reaches the right system',
+        hook: 'The form your body can use',
+        body: 'Read what a peptide is for, then choose the delivery form that fits: liposomal, micellar, injectable, or nasal. PeptideIQ lines that choice up with your variant profile. You bring it to a conversation with a clinician instead of guessing a route. This is education, not a dose and not a prescription.',
+        highlights: [
+            { icon: Droplets, text: 'Four delivery forms' },
+            { icon: FlaskConical, text: 'Lined up with PeptideIQ' },
+            { icon: BookOpen, text: 'Education, not a prescription' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['peptide-protocols'],
         videoMp4Src: '/videos/features/peptide-education.mp4',
         videoWebmSrc: '/videos/features/peptide-education.webm',
@@ -121,7 +174,13 @@ export const featureCards: FeatureCard[] = [
         icon: Users,
         headline: 'Biology Tracking',
         teaser: THREE_PORTAL_COPY.teaser,
-        body: THREE_PORTAL_COPY.body,
+        hook: 'See your body change over time',
+        body: 'Scan your body, then log composition and measurements as the weeks go by. Compare this month with the last so you can see what is changing. You do that in the consumer portal, which is live today. Practitioner and Naturopath portals (ViaCura) open on the founding waitlist for Q1 2027.',
+        highlights: [
+            { icon: ScanLine, text: 'Scan, measure, compare' },
+            { icon: Ruler, text: 'This month against last' },
+            { icon: Users, text: 'Clinician portals, Q1 2027' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['three-portal'],
         videoMp4Src: '/videos/features/biology-tracking.mp4',
         videoWebmSrc: '/videos/features/biology-tracking.webm',
@@ -134,7 +193,13 @@ export const featureCards: FeatureCard[] = [
         icon: Stethoscope,
         headline: 'Medical and Herbal Interaction Engine',
         teaser: 'Catches what humans miss',
-        body: 'Built to catch what humans miss Every supplement, peptide, and herb cross-checked against your medications, allergies, and conditions before it reaches your protocol Practitioner override available when clinical judgment calls for it',
+        hook: 'Built to catch what humans miss',
+        body: 'Before a supplement, peptide, or herb joins your protocol, it is checked against your medications, allergies, and conditions. You see the flag while the plan is still being built. A practitioner can override it. This is a check, not a diagnosis.',
+        highlights: [
+            { icon: ShieldAlert, text: 'Meds, allergies, conditions' },
+            { icon: ListChecks, text: 'Checked before the protocol' },
+            { icon: Stethoscope, text: 'Practitioner can override' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['interaction-engine'],
         videoMp4Src: '/videos/features/interactions.mp4',
         videoWebmSrc: '/videos/features/interactions.webm',
@@ -147,7 +212,13 @@ export const featureCards: FeatureCard[] = [
         icon: Watch,
         headline: 'Wearables Data',
         teaser: 'Your wearables, feeding your protocol',
+        hook: 'Your devices, working for your protocol',
         body: 'Your devices, working for your protocol Connect Apple Health and Hume body composition today, with WHOOP and Oura as they come online, so sleep, recovery, HRV, and activity feed your Bio Optimization Score and protocol Missing data stays UNKNOWN, never guessed',
+        highlights: [
+            { icon: Watch, text: 'Apple Health and Hume today' },
+            { icon: Activity, text: 'Sleep, recovery, HRV, activity' },
+            { icon: HeartPulse, text: 'Missing stays UNKNOWN' },
+        ],
         placeholderImageSrc: FEATURE_PLACEHOLDER_IMAGES['wearables-data'],
         videoMp4Src: '/videos/features/wearables.mp4',
         videoWebmSrc: '/videos/features/wearables.webm',
@@ -171,6 +242,8 @@ export function toCoverFlowFeatureItem(card: FeatureCard) {
         id: card.id,
         title: card.headline,
         description: card.body,
+        hook: card.hook,
+        highlights: card.highlights,
         imageSrc: underlay ?? card.placeholderImageSrc ?? '',
         imageAlt: underlay ? '' : card.headline,
         imageUnderGradient: Boolean(underlay),
