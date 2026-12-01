@@ -24,7 +24,7 @@ export function PricingSection() {
             ariaLabel="ViaConnect Pricing"
             className="pt-12 pb-20 px-5 md:pt-16 md:pb-32 md:px-12"
         >
-            <div className="max-w-7xl mx-auto">
+            <div className="landing-wide max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
