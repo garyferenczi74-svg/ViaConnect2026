@@ -31,7 +31,7 @@ export const ABOUT_TEAM: readonly AboutTeamMember[] = [
         id: 'fadi-dagher',
         name: 'Dr. Fadi Dagher',
         role: 'Chief Medical Officer',
-        bio: 'Dr. Fadi Dagher is a Buffalo-based former physician, entrepreneur, and real estate developer who dedicated 17 years to organ transplantation and surgical care. He founded Cedarland Development Group in 2015 and Cedargrowth Organic Solutions, which explores emerging therapies and natural compounds through a clinical lens. As a partner, he helps bridge medical integrity with infrastructure readiness, expanding the precision health mission through practitioner alignment and strategic development across New York State and beyond.',
+        bio: 'Dr. Fadi Dagher is a Buffalo-based former liver transplant surgeon, entrepreneur, and real estate developer who dedicated 17 years to organ transplantation and surgical care. He now runs an anti-aging clinic. He founded Cedarland Development Group in 2015 and Cedargrowth Organic Solutions, which explores emerging therapies and natural compounds through a clinical lens. As a partner, he helps bridge medical integrity with infrastructure readiness, expanding the precision health mission through practitioner alignment and strategic development across New York State and beyond.',
         image: '/images/team/fadi-dagher.webp',
         objectPosition: '50% 25%',
     },
