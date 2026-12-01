@@ -270,20 +270,18 @@ export function ProcessFoldStyle() {
               transform: none !important;
             }
           }
-          /* Short screens only. Heights above 600px keep the padding and gaps above. */
-          @media (max-height: 600px) {
+          /* Short desktop only. Phone portrait and landscape stay on the
+             padding above. 768px would still match an 844px-wide landscape
+             phone, so this starts at the 1000px process fold. */
+          @media (min-width: 1000px) and (max-height: 600px) {
             #process {
               padding-top: clamp(24px, 5vh, 112px) !important;
               padding-bottom: clamp(24px, 5vh, 112px) !important;
+              --process-gap: clamp(8px, 1.4vh, 16px);
+              --process-icon: clamp(28px, 5vh, 40px);
             }
             #process .process-heading {
               margin-bottom: clamp(2px, 0.35vh, 6px) !important;
-            }
-          }
-          @media (max-height: 600px) and (min-width: 1000px) {
-            #process {
-              --process-gap: clamp(8px, 1.4vh, 16px);
-              --process-icon: clamp(28px, 5vh, 40px);
             }
             #process .process-eyebrow {
               margin-bottom: clamp(2px, 0.3vh, 4px) !important;
