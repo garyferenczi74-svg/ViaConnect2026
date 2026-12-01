@@ -21,7 +21,7 @@ export function AboutTeamCard({ member }: { member: AboutTeamMember }) {
                         src={member.image}
                         alt={member.name}
                         fill
-                        sizes="(min-width:1000px) 34vw, 96px"
+                        sizes="(min-width:1000px) 34vw, 192px"
                         loading="lazy"
                         className="object-cover"
                         style={{ objectPosition: member.objectPosition }}
