@@ -1,52 +1,17 @@
 'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Dna, Apple, Activity, Layers, FlaskConical, Leaf, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { SectionAnchor } from '../shared/SectionAnchor'
 import { SECTION_IDS, TAGLINES } from '../shared/sectionConstants'
 import { GenomicsFoldStyle } from '../shared/genomicsFoldStyle'
-import { GenomicsPanelCard } from '../shared/GenomicsPanelCard'
-
-const PANELS = [
-    {
-        icon: Dna,
-        name: 'GeneXM',
-        accent: '#2DA5A0',
-        description: 'Methylation, detoxification, and core metabolic pathways The foundational panel',
-    },
-    {
-        icon: Apple,
-        name: 'NutrigenDX',
-        accent: '#7BA85B',
-        description: 'Nutrient absorption, metabolism, and dietary response Personalized macro and micronutrient guidance',
-    },
-    {
-        icon: Activity,
-        name: 'HormoneIQ',
-        accent: '#B75E18',
-        description: 'Estrogen, testosterone, thyroid, and cortisol pathways Hormone-aware protocols for men and women',
-    },
-    {
-        icon: Layers,
-        name: 'EpigenHQ',
-        accent: '#8B5CF6',
-        description: 'Methylation patterns and epigenetic markers Where your genes meet your environment',
-    },
-    {
-        icon: FlaskConical,
-        name: 'PeptideIQ',
-        accent: '#06B6D4',
-        description: 'Peptide receptor sensitivity and response prediction across the metabolic, recovery, and longevity peptide families Personalizes practitioner-guided protocols',
-    },
-    {
-        icon: Leaf,
-        name: 'CannabisIQ',
-        accent: '#22C55E',
-        description: 'CB1 and CB2 receptor variants, endocannabinoid metabolism For patients exploring cannabinoid therapies',
-    },
-]
+import { GenomicsPanelCard, pointerIsFine } from '../shared/GenomicsPanelCard'
+import { GENOMICS_PANELS } from '../shared/genomicsPanels'
 
 export function GenomicsSectionDesktop() {
+    const [openName, setOpenName] = useState<string | null>(null)
+
     return (
         <SectionAnchor
             id={SECTION_IDS.genomics}
@@ -83,20 +48,28 @@ export function GenomicsSectionDesktop() {
                     data-testid="genomics-panels"
                     className="genomics-panels grid grid-cols-1 sm:grid-cols-2 min-[1000px]:grid-cols-3 gap-4 md:gap-6 mb-8"
                 >
-                    {PANELS.map((panel, i) => (
+                    {GENOMICS_PANELS.map((panel, i) => (
                         <motion.div
                             key={panel.name}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.3 }}
                             transition={{ duration: 0.5, delay: i * 0.06 }}
-                            className="genomics-panel-slot h-full"
+                            className="genomics-panel-slot relative h-full overflow-visible"
+                            style={{ zIndex: openName === panel.name ? 30 : 0 }}
+                            onMouseEnter={() => {
+                                if (pointerIsFine()) setOpenName(panel.name)
+                            }}
+                            onMouseLeave={() => {
+                                if (pointerIsFine()) setOpenName((current) => (current === panel.name ? null : current))
+                            }}
                         >
                             <GenomicsPanelCard
-                                icon={panel.icon}
-                                name={panel.name}
-                                accent={panel.accent}
-                                description={panel.description}
+                                panel={panel}
+                                open={openName === panel.name}
+                                onOpen={() => setOpenName(panel.name)}
+                                onClose={() => setOpenName((current) => (current === panel.name ? null : current))}
+                                index={i}
                             />
                         </motion.div>
                     ))}
