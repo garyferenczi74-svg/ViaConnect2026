@@ -1,20 +1,9 @@
 'use client'
 import { motion } from 'framer-motion'
+import { AboutTeamCard } from '../shared/AboutTeamCard'
+import { ABOUT_TEAM } from '../shared/aboutTeam'
 import { SectionAnchor } from '../shared/SectionAnchor'
 import { SECTION_IDS, TAGLINES } from '../shared/sectionConstants'
-
-const TEAM = [
-    {
-        name: 'Dr. Fadi Dagher',
-        role: 'Medical Director',
-        bio: "Clinical oversight, regulatory pathway, practitioner education Brings decades of medical and institutional relationships to FarmCeutica's clinical strategy",
-    },
-    {
-        name: 'Thomas Rosengren',
-        role: 'CTO',
-        bio: 'Architects the unified data ecosystem connecting the assessment, genomics, labs, and analytics layers Drives the engineering roadmap',
-    },
-]
 
 export function AboutSectionMobile() {
     return (
@@ -43,18 +32,15 @@ export function AboutSectionMobile() {
                 </motion.div>
 
                 <div className="space-y-4 mb-10">
-                    {TEAM.map((member, i) => (
+                    {ABOUT_TEAM.map((member, i) => (
                         <motion.div
-                            key={member.name}
+                            key={member.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.3 }}
+                            viewport={{ once: true, amount: 0.1 }}
                             transition={{ duration: 0.4, delay: i * 0.08 }}
-                            className="bg-white/5 border border-white/10 rounded-xl p-6"
                         >
-                            <h3 className="text-white text-lg font-medium mb-1">{member.name}</h3>
-                            <p className="text-[#2DA5A0] text-xs uppercase tracking-wider mb-3">{member.role}</p>
-                            <p className="text-white/70 text-sm leading-relaxed">{member.bio}</p>
+                            <AboutTeamCard member={member} />
                         </motion.div>
                     ))}
                 </div>

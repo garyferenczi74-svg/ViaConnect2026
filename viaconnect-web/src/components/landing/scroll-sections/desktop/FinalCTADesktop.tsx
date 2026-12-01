@@ -12,12 +12,13 @@ export function FinalCTADesktop() {
             ariaLabel="Start Today"
             className="py-16 px-5 md:py-20 md:px-12"
         >
+            <div className="landing-wide max-w-7xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-4xl mx-auto text-center"
+                className="text-center"
             >
                 <p className="text-[#2DA5A0] uppercase tracking-[0.2em] text-xs md:text-sm mb-3 md:mb-4 font-medium">
                     Start Today
@@ -48,6 +49,7 @@ export function FinalCTADesktop() {
                     No subscription required Private and secure Your data, your control
                 </p>
             </motion.div>
+            </div>
         </SectionAnchor>
     )
 }
