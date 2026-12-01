@@ -538,11 +538,11 @@ export function CoverFlowCarousel({
               .features-detail-hook {
                 width: 100%;
                 max-width: 100%;
-                margin: 0 0 22px !important;
-                padding: 0 !important;
+                margin: 0 0 clamp(24px, 8cqi, 32px) !important;
+                padding: clamp(10px, 2.4cqi, 18px) 0 0 !important;
                 font-size: clamp(12px, 15cqi, 80px) !important;
                 font-weight: 600 !important;
-                line-height: 1.12 !important;
+                line-height: 1.18 !important;
                 text-wrap: balance;
               }
               .features-detail-body {
