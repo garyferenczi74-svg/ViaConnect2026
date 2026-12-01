@@ -59,12 +59,12 @@ export function GenomicsFoldStyle() {
               line-height: 1.28 !important;
             }
             #genomics .genomics-panel-hook {
-              font-size: 11px !important;
-              line-height: 1.25 !important;
+              font-size: 10.5px !important;
+              line-height: 1.15 !important;
               margin-top: 0 !important;
               display: -webkit-box;
               -webkit-box-orient: vertical;
-              -webkit-line-clamp: 1;
+              -webkit-line-clamp: 2;
               overflow: hidden;
             }
             #genomics .genomics-panel-face .genomics-panel-chip {
