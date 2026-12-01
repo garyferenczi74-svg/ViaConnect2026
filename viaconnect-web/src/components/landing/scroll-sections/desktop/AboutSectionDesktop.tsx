@@ -29,7 +29,7 @@ export function AboutSectionDesktop() {
                         Built by clinicians, engineers, and operators who refused to settle for generic
                     </h2>
                     <p className="about-lead text-white/80 text-lg leading-relaxed max-w-4xl">
-                        FarmCeutica Wellness LLC was founded by Gary Ferenczi, an entrepreneur with 30+ years of experience in construction and GMP facility development After seeing his own family struggle with generic supplement protocols that ignored individual biology, Gary built ViaConnect to put precision biology into everyday wellness
+                        FarmCeutica Wellness LLC was founded by Gary Ferenczi, an entrepreneur with 30+ years of experience in construction and GMP facility development. After seeing his own family struggle with generic supplement protocols that ignored individual biology, Gary built ViaConnect to put precision biology into everyday wellness.
                     </p>
                 </motion.div>
 
@@ -55,7 +55,7 @@ export function AboutSectionDesktop() {
                     className="about-leadership bg-white/5 border border-white/10 rounded-2xl p-8 mb-16"
                 >
                     <p className="text-white/70 text-sm leading-relaxed">
-                        Beyond our named scientific leadership, ViaConnect is supported by a broader leadership group spanning compliance and regulatory oversight, financial stewardship, and day-to-day operations Each function is led by senior practitioners with multi-decade track records in their respective fields, working alongside the science team to keep the platform private and secure, financially disciplined, and operationally accountable to the people we serve
+                        Beyond our named scientific leadership, ViaConnect is supported by a broader leadership group spanning compliance and regulatory oversight, financial stewardship, and day-to-day operations. Each function is led by senior practitioners with multi-decade track records in their respective fields, working alongside the science team to keep the platform private and secure, financially disciplined, and operationally accountable to the people we serve.
                     </p>
                 </motion.div>
 
