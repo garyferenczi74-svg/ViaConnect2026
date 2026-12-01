@@ -538,7 +538,7 @@ export function CoverFlowCarousel({
               .features-detail-hook {
                 width: 100%;
                 max-width: 100%;
-                margin: 0 0 clamp(24px, 8cqi, 32px) !important;
+                margin: 0 0 clamp(28px, 8cqi, 32px) !important;
                 padding: clamp(10px, 2.4cqi, 18px) 0 0 !important;
                 font-size: clamp(12px, 15cqi, 80px) !important;
                 font-weight: 600 !important;
@@ -575,13 +575,13 @@ export function CoverFlowCarousel({
                 }
               }
               [data-open="true"] .features-card-shell {
-                max-height: 85svh;
+                max-height: 105svh;
               }
               [data-open="true"] .features-detail-panel {
                 flex: 1 1 auto !important;
                 height: auto !important;
                 min-height: 0 !important;
-                max-height: 85svh !important;
+                max-height: 105svh !important;
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
