@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -9,33 +9,15 @@ import type { GenomicsPanel } from './genomicsPanels'
 const DESKTOP_SCRIM =
     'linear-gradient(90deg, rgba(13,21,32,0.94) 0%, rgba(13,21,32,0.72) 45%, rgba(13,21,32,0.18) 100%), linear-gradient(0deg, rgba(13,21,32,0.85) 0%, rgba(13,21,32,0) 60%)'
 
-const MOBILE_SCRIM = 'linear-gradient(0deg, rgba(13,21,32,0.9), transparent 55%)'
+const OPEN_SCRIM = 'rgba(13,21,32,0.86)'
 
-const LAYER_FADE = 'linear-gradient(180deg, rgba(13,21,32,0) 28%, rgba(13,21,32,0.97) 100%)'
+const MOBILE_SCRIM = 'linear-gradient(0deg, rgba(13,21,32,0.9), transparent 55%)'
 
 const IMAGE_SIZES = '(min-width:1200px) 34vw, 33vw'
 
 export function pointerIsFine(): boolean {
     if (typeof window === 'undefined') return false
     return window.matchMedia('(hover: hover) and (pointer: fine)').matches
-}
-
-function useDesktopFold(): boolean {
-    const [desktop, setDesktop] = useState(false)
-    useEffect(() => {
-        const media = window.matchMedia('(min-width: 1000px)')
-        const apply = () => setDesktop(media.matches)
-        apply()
-        media.addEventListener('change', apply)
-        return () => media.removeEventListener('change', apply)
-    }, [])
-    return desktop
-}
-
-function columnOf(index: number): '0' | '1' | '2' {
-    if (index % 3 === 1) return '1'
-    if (index % 3 === 2) return '2'
-    return '0'
 }
 
 function PanelPhoto({
@@ -142,21 +124,16 @@ function RichGenomicsPanelCard({
     open,
     onOpen,
     onClose,
-    index,
 }: {
     panel: GenomicsPanel
     open: boolean
     onOpen: () => void
     onClose: () => void
-    index: number
 }) {
-    const desktop = useDesktopFold()
     const blockFocusOpen = useRef(false)
     const titleId = `genomics-panel-title-${panel.slug}`
     const detailId = `genomics-panel-detail-${panel.slug}`
     const Icon = panel.icon
-    const row = index < 3 ? 'top' : 'bottom'
-    const col = columnOf(index)
 
     return (
         <>
@@ -195,7 +172,7 @@ function RichGenomicsPanelCard({
                         blockFocusOpen.current = false
                     }, 0)
                 }}
-                className="genomics-panel group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-left backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
+                className="genomics-panel group relative flex min-h-0 w-full min-w-0 flex-auto flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-left backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DA5A0]"
                 style={{ borderTopColor: panel.accent, borderTopWidth: '2px' }}
             >
                 <PanelPhoto
@@ -205,8 +182,16 @@ function RichGenomicsPanelCard({
                     scrim={DESKTOP_SCRIM}
                     mobileScrim={MOBILE_SCRIM}
                 />
-                <div className="genomics-panel-copy relative z-10 flex w-full min-w-0 flex-col p-8 min-[1000px]:h-full min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:p-0">
-                    <div className="genomics-panel-face flex w-full min-w-0 flex-col items-start min-[1000px]:min-h-0 min-[1000px]:flex-1">
+                <div
+                    aria-hidden="true"
+                    className={cn(
+                        'genomics-panel-open-scrim pointer-events-none absolute inset-0 hidden transition-opacity duration-300 motion-reduce:transition-none min-[1000px]:block',
+                        open ? 'opacity-100' : 'opacity-0',
+                    )}
+                    style={{ background: OPEN_SCRIM }}
+                />
+                <div className="genomics-panel-copy relative z-10 flex w-full min-w-0 flex-col p-8 min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:justify-center min-[1000px]:p-0">
+                    <div className="genomics-panel-face flex w-full min-w-0 flex-col items-start">
                         <div className="flex w-full min-w-0 items-center gap-3 min-[1000px]:flex-col min-[1000px]:items-start min-[1000px]:gap-0">
                             <Icon
                                 strokeWidth={1.5}
@@ -220,85 +205,39 @@ function RichGenomicsPanelCard({
                         <p className="genomics-panel-hook mt-3 w-full min-w-0 text-[15px] leading-snug text-white/75 min-[1000px]:mt-0">
                             {panel.hook}
                         </p>
-                        <p className="genomics-panel-chip mt-4 inline-flex w-fit max-w-full items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[13px] leading-none text-white/70 min-[1000px]:mt-auto">
+                        <p className="genomics-panel-chip mt-4 inline-flex w-fit max-w-full items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[13px] leading-none text-white/70">
                             {panel.metaChip}
                         </p>
                     </div>
                     <div
+                        id={detailId}
                         data-open={open ? 'true' : 'false'}
-                        aria-hidden={desktop || !open ? true : undefined}
+                        aria-hidden={!open ? true : undefined}
                         className={cn(
                             'genomics-panel-drawer grid w-full min-w-0 transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
                             open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-                            'min-[1000px]:pointer-events-none min-[1000px]:absolute min-[1000px]:left-0 min-[1000px]:top-0 min-[1000px]:w-px min-[1000px]:overflow-hidden min-[1000px]:opacity-0',
                         )}
                     >
                         <div className="min-h-0 overflow-hidden">
-                            <p className="genomics-panel-body text-[15px] leading-[1.45] text-white/80">{panel.body}</p>
-                            <p className="genomics-panel-detail-label mt-3 text-[11px] uppercase tracking-[0.18em] text-white/50">
+                            <p className="genomics-panel-drawer-body mt-3 text-[15px] leading-[1.45] text-white/85 min-[1000px]:text-[12.5px] min-[1000px]:leading-[1.4] min-[1200px]:text-[14px]">
+                                {panel.body}
+                            </p>
+                            <p className="genomics-panel-detail-label mt-3 text-[11px] uppercase tracking-[0.18em] text-white/55 min-[1000px]:mt-2 min-[1000px]:text-[10px]">
                                 What you get
                             </p>
-                            <div className="mt-2">
-                                <BulletList panel={panel} className="text-[14px] leading-[1.45]" />
+                            <div className="mt-2 min-[1000px]:mt-1">
+                                <BulletList
+                                    panel={panel}
+                                    className="text-[14px] leading-[1.45] min-[1000px]:text-[12px] min-[1000px]:leading-[1.35] min-[1200px]:text-[13px]"
+                                />
                             </div>
-                            <p className="genomics-panel-detail-best mt-3 text-[14px] font-normal not-italic leading-[1.45] text-white/60">
+                            <p className="genomics-panel-detail-best mt-3 text-[14px] font-normal not-italic leading-[1.45] text-white/65 min-[1000px]:mt-2 min-[1000px]:text-[12px] min-[1000px]:leading-[1.35] min-[1200px]:text-[13px]">
                                 Best for: {panel.bestFor}
                             </p>
                         </div>
                     </div>
                 </div>
             </button>
-            {open && desktop ? (
-            <div
-                id={detailId}
-                role="region"
-                aria-labelledby={titleId}
-                data-open="true"
-                data-row={row}
-                data-col={col}
-                className="genomics-panel-layer absolute z-20 flex-col overflow-hidden rounded-2xl border border-white/10 text-left backdrop-blur-md"
-                style={{
-                    backgroundColor: 'rgba(13,21,32,0.97)',
-                    borderTopColor: panel.accent,
-                    borderTopWidth: 2,
-                    boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
-                }}
-            >
-                <PanelPhoto
-                    panel={panel}
-                    frameClassName="genomics-panel-layer-photo relative h-[88px] w-full shrink-0"
-                    imageClassName="object-cover"
-                    scrim={`${LAYER_FADE}, ${DESKTOP_SCRIM}`}
-                />
-                <div className="genomics-panel-layer-copy flex min-h-0 flex-col gap-2 px-4 py-3 min-[1200px]:gap-2.5 min-[1200px]:px-5 min-[1200px]:py-4">
-                    <div className="flex items-center gap-2">
-                        <Icon strokeWidth={1.5} className="h-5 w-5 shrink-0" style={{ color: panel.accent }} />
-                        <p className="genomics-panel-detail-name text-base font-medium leading-tight text-white min-[1200px]:text-lg">
-                            {panel.name}
-                        </p>
-                    </div>
-                    <p
-                        className="genomics-panel-detail-hook text-[13px] leading-snug min-[1200px]:text-[15px]"
-                        style={{ color: panel.accent }}
-                    >
-                        {panel.hook}
-                    </p>
-                    <p className="genomics-panel-detail-body text-[13px] leading-[1.45] text-white/80 min-[1200px]:text-[15px]">
-                        {panel.body}
-                    </p>
-                    <p className="genomics-panel-detail-label text-[11px] uppercase tracking-[0.18em] text-white/50">
-                        What you get
-                    </p>
-                    <BulletList panel={panel} className="genomics-panel-detail-bullet text-[12.5px] leading-[1.45] min-[1200px]:text-[14px]" />
-                    <p className="genomics-panel-detail-best text-[13px] font-normal not-italic leading-[1.45] text-white/60 min-[1200px]:text-[14px]">
-                        Best for: {panel.bestFor}
-                    </p>
-                    <p className="genomics-panel-chip inline-flex w-fit max-w-full items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] leading-none text-white/70">
-                        {panel.metaChip}
-                    </p>
-                </div>
-            </div>
-            ) : null}
         </>
     )
 }
@@ -315,7 +254,6 @@ type RichProps = {
     open: boolean
     onOpen: () => void
     onClose: () => void
-    index: number
 }
 
 export function GenomicsPanelCard(props: LegacyProps | RichProps) {

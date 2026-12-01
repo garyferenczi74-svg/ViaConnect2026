@@ -55,7 +55,7 @@ export function GenomicsSectionDesktop() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.3 }}
                             transition={{ duration: 0.5, delay: i * 0.06 }}
-                            className="genomics-panel-slot relative h-full overflow-visible"
+                            className="genomics-panel-slot relative flex flex-col overflow-visible"
                             style={{ zIndex: openName === panel.name ? 30 : 0 }}
                             onMouseEnter={() => {
                                 if (pointerIsFine()) setOpenName(panel.name)
@@ -69,7 +69,6 @@ export function GenomicsSectionDesktop() {
                                 open={openName === panel.name}
                                 onOpen={() => setOpenName(panel.name)}
                                 onClose={() => setOpenName((current) => (current === panel.name ? null : current))}
-                                index={i}
                             />
                         </motion.div>
                     ))}
