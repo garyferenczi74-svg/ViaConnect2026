@@ -58,23 +58,32 @@ function tierGlowCss(): string {
 }
 
 /**
- * Fits the Process fold in one viewport from 1000px up, same idea as the
- * Features fold (#297). Scoped to #process so the hero and Features section
- * stay pixel-identical. Below 1000px the section padding and type scale are
- * the existing mobile/tablet rules.
- *
- * The nav click scrolls #process to the bar height. Padding is only a few
- * pixels, so the eyebrow sits just under the bar. Heading, assessment row,
- * protocol note, and tier cards then share the height that is left.
+ * Centers the onboarding questionnaire in the viewport below the sticky nav.
+ * Scoped to #process so the hero and Features section stay as they are.
+ * When the block is taller than the screen, equal padding keeps the eyebrow
+ * clear of the nav and of the Features cards above.
  */
 export function ProcessFoldStyle() {
     return (
         <style>{`
+          #process {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100svh - var(--landing-nav-h, 78px));
+            scroll-margin-top: var(--landing-nav-h, 78px);
+            padding-top: clamp(56px, 9vh, 112px) !important;
+            padding-bottom: clamp(56px, 9vh, 112px) !important;
+          }
+          #process .process-stack {
+            flex: 0 1 auto;
+            width: 100%;
+            min-height: 0 !important;
+          }
           @media (min-width: 1000px) {
             #process {
               scroll-margin-top: var(--landing-nav-h, 78px);
-              padding-top: 8px !important;
-              padding-bottom: 16px !important;
               /* One gap for the intro, step row, protocol banner, tier row,
                  the spaces between steps, and the spaces between tier cards. */
               --process-gap: clamp(16px, calc(2.2vh + 0.9vw), 40px);
@@ -87,7 +96,7 @@ export function ProcessFoldStyle() {
             #process .process-stack {
               display: flex;
               flex-direction: column;
-              min-height: calc(100dvh - var(--landing-nav-h, 78px) - 8px - 22px);
+              min-height: 0 !important;
             }
             #process .process-gap {
               flex: 0 0 var(--process-gap);
@@ -259,6 +268,23 @@ export function ProcessFoldStyle() {
             }
             #process .pillar-numeral {
               transform: none !important;
+            }
+          }
+          /* Short desktop only. Phone portrait and landscape stay on the
+             padding above. 768px would still match an 844px-wide landscape
+             phone, so this starts at the 1000px process fold. */
+          @media (min-width: 1000px) and (max-height: 600px) {
+            #process {
+              padding-top: clamp(24px, 5vh, 112px) !important;
+              padding-bottom: clamp(24px, 5vh, 112px) !important;
+              --process-gap: clamp(8px, 1.4vh, 16px);
+              --process-icon: clamp(28px, 5vh, 40px);
+            }
+            #process .process-heading {
+              margin-bottom: clamp(2px, 0.35vh, 6px) !important;
+            }
+            #process .process-eyebrow {
+              margin-bottom: clamp(2px, 0.3vh, 4px) !important;
             }
           }
         `}</style>
