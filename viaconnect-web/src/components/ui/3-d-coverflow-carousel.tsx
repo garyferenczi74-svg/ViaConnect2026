@@ -538,16 +538,16 @@ export function CoverFlowCarousel({
               .features-detail-hook {
                 width: 100%;
                 max-width: 100%;
-                margin: 0 0 22px !important;
-                padding: 0 !important;
+                margin: 0 0 clamp(24px, 8cqi, 32px) !important;
+                padding: clamp(10px, 2.4cqi, 18px) 0 0 !important;
                 font-size: clamp(12px, 15cqi, 80px) !important;
                 font-weight: 600 !important;
-                line-height: 1.12 !important;
+                line-height: 1.18 !important;
                 text-wrap: balance;
               }
               .features-detail-body {
                 margin-top: 0 !important;
-                font-size: 12px !important;
+                font-size: clamp(15px, 1.2vw, 17px) !important;
                 line-height: 1.45 !important;
               }
               .features-detail-highlights {
@@ -555,19 +555,24 @@ export function CoverFlowCarousel({
                 gap: 6px !important;
               }
               .features-detail-highlights li {
-                font-size: 12px !important;
+                font-size: clamp(15px, 1.2vw, 17px) !important;
+                line-height: 1.45 !important;
                 align-items: center !important;
                 gap: 6px !important;
               }
               .features-detail-highlights svg {
-                width: 13px !important;
-                height: 13px !important;
+                width: 1em !important;
+                height: 1em !important;
               }
               @media (max-width: 639px) {
                 [data-testid^="features-coverflow-card-"][data-active="true"] {
                   width: min(82vw, 320px) !important;
                 }
                 .features-detail-panel { padding-top: 14px !important; }
+                .features-detail-body,
+                .features-detail-highlights li {
+                  font-size: clamp(14px, 4.5vw, 17px) !important;
+                }
               }
               [data-open="true"] .features-card-shell {
                 max-height: 85svh;
