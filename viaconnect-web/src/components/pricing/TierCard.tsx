@@ -31,10 +31,10 @@ export function TierCard({
   return (
     <div
       className={cn(
-        'relative rounded-2xl border bg-[#1E3054]/75 backdrop-blur-md p-6 sm:p-7',
-        'flex flex-col transition-all',
+        'pricing-tier-card relative rounded-2xl border bg-[#1E3054]/75 backdrop-blur-md p-6 sm:p-7',
+        'flex flex-col',
         plan.isRecommended
-          ? 'border-[#2DA5A0]/60 ring-2 ring-[#2DA5A0]/20 shadow-xl shadow-[#2DA5A0]/10'
+          ? 'pricing-tier-card--recommended border-[#2DA5A0]/60 ring-2 ring-[#2DA5A0]/20 shadow-xl shadow-[#2DA5A0]/10'
           : 'border-white/[0.08]',
         isCurrentTier && 'bg-white/[0.04]',
         className,

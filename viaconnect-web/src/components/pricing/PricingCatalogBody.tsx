@@ -4,6 +4,7 @@ import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { TierCard } from '@/components/pricing/TierCard';
+import { TierCardHoverStyle } from '@/components/pricing/tierCardHoverStyle';
 import { FamilyConfigurator } from '@/components/pricing/FamilyConfigurator';
 import { PractitionerToggleButton } from '@/components/landing/scroll-sections/shared/PractitionerToggleButton';
 import type { PricingPlanCardModel, PricingCatalogLoadState } from '@/lib/pricing/catalog';
@@ -42,6 +43,7 @@ export function PricingCatalogBody({
 
   return (
     <div>
+      <TierCardHoverStyle />
       <div className="text-center mb-10 sm:mb-14">
         <div
           className="inline-flex rounded-xl border border-white/[0.08] bg-white/[0.03] p-1 text-sm"
@@ -230,7 +232,7 @@ function CatalogStatus({
   return (
     <div
       data-testid="pricing-catalog-plans"
-      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6"
+      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 overflow-visible"
     >
       {plans.map((plan) => (
         <TierCard
