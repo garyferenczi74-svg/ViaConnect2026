@@ -93,6 +93,7 @@ export function CoverFlowCarousel({
     )
     const reactId = useId()
     const rootRef = useRef<HTMLDivElement>(null)
+    const stageRef = useRef<HTMLDivElement>(null)
     const dragStartX = useRef<number | null>(null)
     const dragStartY = useRef<number | null>(null)
     const suppressClick = useRef(false)
@@ -149,6 +150,44 @@ export function CoverFlowCarousel({
         media.addEventListener('change', sync)
         return () => media.removeEventListener('change', sync)
     }, [])
+
+    useEffect(() => {
+        const root = rootRef.current
+        const stage = stageRef.current
+        if (!root || !stage) return
+        const fold = root.closest('.features-fold')
+        const measure = () => {
+            const shell = stage.querySelector<HTMLElement>('[data-open="true"] .features-card-shell')
+            if (!shell) {
+                if (fold instanceof HTMLElement) {
+                    fold.dataset.closedHeight = String(Math.round(fold.getBoundingClientRect().height))
+                    fold.style.minHeight = ''
+                }
+                root.style.paddingBottom = ''
+                return
+            }
+            const extra = shell.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom
+            const pad = extra > 4 ? Math.ceil(extra) : 0
+            root.style.paddingBottom = pad > 0 ? `${pad}px` : ''
+            if (fold instanceof HTMLElement && fold.dataset.closedHeight) {
+                fold.style.minHeight = pad > 0 ? `${Number(fold.dataset.closedHeight) + pad}px` : ''
+            }
+        }
+        measure()
+        const frame = window.requestAnimationFrame(measure)
+        const observer = new ResizeObserver(measure)
+        observer.observe(stage)
+        const shell = stage.querySelector('[data-open="true"] .features-card-shell')
+        if (shell) observer.observe(shell)
+        window.addEventListener('resize', measure)
+        return () => {
+            window.cancelAnimationFrame(frame)
+            observer.disconnect()
+            window.removeEventListener('resize', measure)
+            root.style.paddingBottom = ''
+            if (fold instanceof HTMLElement) fold.style.minHeight = ''
+        }
+    }, [openId, activeIndex])
 
     const publish = useCallback((value: number) => {
         const root = rootRef.current
@@ -495,32 +534,48 @@ export function CoverFlowCarousel({
             onPointerCancel={() => setPointerActive(false)}
         >
             <style>{`
-              .features-detail-panel { container-type: size; }
-              /* Content box tracks the card. <=560px cards land under 480px here. */
-              @container (max-height: 479px) {
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 8px !important; gap: 4px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
+              .features-detail-hook {
+                padding-top: 4px !important;
+                margin-bottom: 14px !important;
+                font-size: 20px !important;
+                font-weight: 600 !important;
+                line-height: 1.25 !important;
               }
-              @container (min-height: 480px) {
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 20px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 22px !important; gap: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
+              .features-detail-body {
+                margin-top: 0 !important;
+                font-size: 13px !important;
+                line-height: 1.4 !important;
+              }
+              .features-detail-highlights {
+                margin-top: 14px !important;
+                gap: 6px !important;
+              }
+              .features-detail-highlights li {
+                font-size: 12px !important;
+                align-items: center !important;
+                gap: 6px !important;
+              }
+              .features-detail-highlights svg {
+                width: 13px !important;
+                height: 13px !important;
+              }
+              @media (max-height: 560px), (max-width: 639px) {
+                .features-detail-hook { font-size: 18px !important; }
               }
               @media (max-width: 639px) {
                 [data-testid^="features-coverflow-card-"][data-active="true"] {
                   width: min(82vw, 320px) !important;
                 }
                 .features-detail-panel { padding-top: 14px !important; }
-                .features-detail-hook { font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; }
-                .features-detail-body { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
-                .features-detail-highlights { margin-top: 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
-                .features-detail-highlights li { align-items: center !important; gap: 6px !important; }
-                .features-detail-highlights svg { width: 14px !important; height: 14px !important; }
+              }
+              [data-open="true"] .features-card-shell {
+                max-height: 85svh;
+              }
+              [data-open="true"] .features-detail-panel {
+                flex: 1 1 auto !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: 85svh !important;
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
@@ -537,6 +592,7 @@ export function CoverFlowCarousel({
               }
             `}</style>
             <div
+                ref={stageRef}
                 role="region"
                 aria-roledescription="carousel"
                 aria-label="ViaConnect features"
@@ -687,6 +743,27 @@ function CoverFlowCard({
     bodyId: string
 }) {
     const videoRef = useRef<HTMLVideoElement>(null)
+    const panelRef = useRef<HTMLDivElement>(null)
+    const [panelOverflows, setPanelOverflows] = useState(false)
+    const openActive = isOpen && isActive
+
+    useEffect(() => {
+        if (!openActive) {
+            setPanelOverflows(false)
+            return
+        }
+        const node = panelRef.current
+        if (!node) return
+        const measure = () => {
+            setPanelOverflows(node.scrollHeight > node.clientHeight + 1)
+        }
+        measure()
+        const observer = new ResizeObserver(measure)
+        observer.observe(node)
+        const copy = node.querySelector('.features-detail-copy')
+        if (copy) observer.observe(copy)
+        return () => observer.disconnect()
+    }, [openActive, item.id])
 
     useEffect(() => {
         const node = videoRef.current
@@ -723,6 +800,7 @@ function CoverFlowCard({
             aria-hidden={hidden}
             data-testid={`features-coverflow-card-${item.id}`}
             data-active={isActive ? 'true' : 'false'}
+            data-open={openActive ? 'true' : 'false'}
             className={cn(
                 'absolute left-1/2 top-1/2 origin-center',
                 COVERFLOW_CARD_SIZE_CLASS,
@@ -737,13 +815,21 @@ function CoverFlowCard({
         >
             <div
                 className={cn(
-                    'relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-sm',
+                    'features-card-shell w-full overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-sm',
+                    openActive
+                        ? 'absolute inset-x-0 top-0 flex h-auto min-h-full flex-col'
+                        : 'relative flex h-full flex-col',
                     isActive
                         ? 'border-[#2DA5A0]/50 shadow-[0_0_24px_rgba(45,165,160,0.18)]'
                         : 'border-white/10',
                 )}
             >
-                <div className="relative grid min-h-0 flex-1 grid-cols-1 grid-rows-1 overflow-hidden">
+                <div
+                    className={cn(
+                        'grid grid-cols-1 grid-rows-1 overflow-hidden',
+                        openActive ? 'absolute inset-0' : 'relative min-h-0 flex-1',
+                    )}
+                >
                     <button
                         type="button"
                         tabIndex={hidden ? -1 : 0}
@@ -957,16 +1043,19 @@ function CoverFlowCard({
                                     ? { duration: 0 }
                                     : { duration: 0.18, ease: [0.4, 0, 1, 1] },
                             }}
+                            ref={panelRef}
                             data-testid={`features-detail-panel-${item.id}`}
-                            className="features-detail-panel absolute inset-0 z-20 flex min-h-0 flex-col overflow-y-auto bg-[#111827]/95 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
+                            className="features-detail-panel relative z-20 flex w-full flex-col overflow-y-auto bg-[#111827]/95 px-3 pb-12 pt-3 backdrop-blur-md sm:px-3.5"
                         >
                             <div className="features-detail-copy my-auto w-full">
                                 <FeatureDetailCopy item={item} />
                             </div>
-                            <span
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#111827] to-transparent"
-                            />
+                            {panelOverflows ? (
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#111827] to-transparent"
+                                />
+                            ) : null}
                         </motion.div>
                     ) : null}
                 </AnimatePresence>
