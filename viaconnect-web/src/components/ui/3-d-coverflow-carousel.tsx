@@ -583,6 +583,22 @@ export function CoverFlowCarousel({
                 min-height: 0 !important;
                 max-height: 85svh !important;
               }
+              @media (min-width: 640px) and (max-width: 1100px),
+                     (min-width: 640px) and (max-height: 619px) {
+                .features-detail-hook {
+                  font-size: clamp(12px, 15cqi, 30px) !important;
+                  margin-bottom: 16px !important;
+                }
+                .features-detail-body,
+                .features-detail-highlights li {
+                  font-size: 14px !important;
+                  line-height: 1.45 !important;
+                }
+                [data-open="true"] .features-card-shell,
+                [data-open="true"] .features-detail-panel {
+                  max-height: none !important;
+                }
+              }
               @media (max-width: 639px) {
                 .features-phone-frame {
                   inset: auto !important;
