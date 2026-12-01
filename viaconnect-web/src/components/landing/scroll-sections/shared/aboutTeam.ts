@@ -15,7 +15,7 @@ export const ABOUT_TEAM: readonly AboutTeamMember[] = [
         id: 'gary-ferenczi',
         name: 'Gary Ferenczi',
         role: 'Founder & CEO',
-        bio: 'Gary began his career in finance and went on to build over 30 years of experience in large-scale construction and GMP-compliant facility development across North America and globally. His work designing and executing advanced production and post-processing facilities brings deep operational expertise to health and wellness. As Founder and CEO, he is scaling the mission of bioavailable, science-backed wellness, from achieving Novel Foods authorization in the UK and EU to expanding global manufacturing capabilities.',
+        bio: 'Gary began his career in finance and went on to build over 30 years of experience in large-scale construction and GMP-compliant facility development across North America and globally. His work designing and executing advanced production and post-processing facilities brings deep operational expertise to health and wellness. As Founder and CEO, he is scaling the mission of bioavailable, science-backed wellness, from submitting Novel Foods applications and dossiers in the UK and EU to expanding global manufacturing capabilities.',
         image: '/images/team/gary-ferenczi.webp',
         objectPosition: '50% 30%',
     },
