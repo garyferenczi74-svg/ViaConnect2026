@@ -5,6 +5,9 @@ import type { PricingPlanCardModel } from '@/lib/pricing/catalog';
 import { formatPriceFromCents } from '@/lib/pricing/format';
 import { cn } from '@/lib/utils';
 
+// iOS Safari only applies :active to elements with a touch listener.
+const noopTouchStart = (): void => {};
+
 interface TierCardProps {
   plan: PricingPlanCardModel;
   billingCycle: 'monthly' | 'annual';
@@ -30,6 +33,7 @@ export function TierCard({
 
   return (
     <div
+      onTouchStart={noopTouchStart}
       className={cn(
         'pricing-tier-card relative rounded-2xl border bg-[#1E3054]/75 backdrop-blur-md p-6 sm:p-7',
         'flex flex-col',

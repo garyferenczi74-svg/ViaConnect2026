@@ -13,7 +13,6 @@ export function TierCardHoverStyle() {
           box-shadow 220ms ease-out,
           border-color 220ms ease-out;
         -webkit-tap-highlight-color: transparent;
-        cursor: pointer;
       }
       .pricing-tier-card:focus-within,
       .pricing-tier-card:active {
