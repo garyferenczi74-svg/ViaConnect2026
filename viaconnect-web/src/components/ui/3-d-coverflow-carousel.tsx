@@ -540,7 +540,7 @@ export function CoverFlowCarousel({
                 max-width: 100%;
                 margin: 0 0 clamp(24px, 8cqi, 32px) !important;
                 padding: clamp(10px, 2.4cqi, 18px) 0 0 !important;
-                font-size: clamp(12px, 15cqi, 80px) !important;
+                font-size: clamp(10.2px, 12.75cqi, 68px) !important;
                 font-weight: 600 !important;
                 line-height: 1.18 !important;
                 text-wrap: balance;
@@ -586,7 +586,7 @@ export function CoverFlowCarousel({
               @media (min-width: 640px) and (max-width: 1100px),
                      (min-width: 640px) and (max-height: 619px) {
                 .features-detail-hook {
-                  font-size: clamp(12px, 15cqi, 30px) !important;
+                  font-size: clamp(10.2px, 12.75cqi, 25.5px) !important;
                   margin-bottom: 16px !important;
                 }
                 .features-detail-body,
