@@ -534,20 +534,24 @@ export function CoverFlowCarousel({
             onPointerCancel={() => setPointerActive(false)}
         >
             <style>{`
+              .features-detail-panel { container-type: inline-size; }
               .features-detail-hook {
-                padding-top: 4px !important;
-                margin-bottom: 14px !important;
-                font-size: 20px !important;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 0 22px !important;
+                padding: 0 !important;
+                font-size: clamp(12px, 15cqi, 80px) !important;
                 font-weight: 600 !important;
-                line-height: 1.25 !important;
+                line-height: 1.12 !important;
+                text-wrap: balance;
               }
               .features-detail-body {
                 margin-top: 0 !important;
-                font-size: 13px !important;
-                line-height: 1.4 !important;
+                font-size: 12px !important;
+                line-height: 1.45 !important;
               }
               .features-detail-highlights {
-                margin-top: 14px !important;
+                margin-top: 22px !important;
                 gap: 6px !important;
               }
               .features-detail-highlights li {
@@ -558,9 +562,6 @@ export function CoverFlowCarousel({
               .features-detail-highlights svg {
                 width: 13px !important;
                 height: 13px !important;
-              }
-              @media (max-height: 560px), (max-width: 639px) {
-                .features-detail-hook { font-size: 18px !important; }
               }
               @media (max-width: 639px) {
                 [data-testid^="features-coverflow-card-"][data-active="true"] {
