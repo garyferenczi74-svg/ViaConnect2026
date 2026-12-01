@@ -2,6 +2,9 @@
  * Fits the Genomics heading and both panel rows in one short laptop
  * viewport. Scoped to #genomics so the hero stays unchanged. Below
  * 1000px the stacked and two-column layouts stay as they are.
+ *
+ * An opened card grows in normal flow: the rest of the page moves down
+ * and nothing is laid over the neighbouring cards.
  */
 export function GenomicsFoldStyle() {
     return (
@@ -44,6 +47,10 @@ export function GenomicsFoldStyle() {
               padding: clamp(10px, 1.4vh, 16px) !important;
               overflow: hidden;
             }
+            #genomics .genomics-panel[aria-expanded="true"] {
+              height: auto;
+              min-height: clamp(104px, calc((100dvh - var(--landing-nav-h, 78px) - 230px) / 2), 180px);
+            }
             #genomics .genomics-panel-icon {
               width: clamp(16px, 2.2vh, 22px) !important;
               height: clamp(16px, 2.2vh, 22px) !important;
@@ -70,38 +77,8 @@ export function GenomicsFoldStyle() {
             #genomics .genomics-panel-face .genomics-panel-chip {
               font-size: 10px !important;
               line-height: 1.2 !important;
-              margin-top: auto !important;
+              margin-top: clamp(4px, 0.8vh, 8px) !important;
               padding: 2px 8px !important;
-            }
-            #genomics .genomics-panel-layer[data-open="true"] {
-              display: flex;
-              left: 0;
-              width: calc(200% + var(--genomics-gap, 8px));
-              max-height: min(
-                calc(100dvh - var(--landing-nav-h, 78px) - 24px),
-                calc(200% + var(--genomics-gap, 8px))
-              );
-            }
-            #genomics .genomics-panel-layer[data-row="top"] {
-              top: 0;
-              bottom: auto;
-            }
-            #genomics .genomics-panel-layer[data-row="bottom"] {
-              bottom: 0;
-              top: auto;
-            }
-            #genomics .genomics-panel-layer[data-col="2"] {
-              left: auto;
-              right: 0;
-            }
-            #genomics .genomics-detail-body,
-            #genomics .genomics-panel-detail-body {
-              font-size: 13px !important;
-              line-height: 1.45 !important;
-            }
-            #genomics .genomics-panel-detail-bullet {
-              font-size: 12.5px !important;
-              line-height: 1.45 !important;
             }
             #genomics .genomics-actions {
               gap: 8px !important;
@@ -176,6 +153,10 @@ export function GenomicsFoldStyle() {
               height: clamp(200px, calc((100dvh - var(--landing-nav-h, 78px) - 390px) / 2), 380px);
               padding: clamp(20px, 2.4vh, 32px) !important;
             }
+            #genomics .genomics-panel[aria-expanded="true"] {
+              height: auto;
+              min-height: clamp(200px, calc((100dvh - var(--landing-nav-h, 78px) - 390px) / 2), 380px);
+            }
             #genomics .genomics-panel-icon {
               width: clamp(26px, 3vh, 36px) !important;
               height: clamp(26px, 3vh, 36px) !important;
@@ -197,54 +178,7 @@ export function GenomicsFoldStyle() {
             #genomics .genomics-panel-face .genomics-panel-chip {
               font-size: 12px !important;
               padding: 4px 10px !important;
-            }
-            #genomics .genomics-panel-layer[data-open="true"] {
-              left: 0;
-              right: 0;
-              width: 100%;
-            }
-            #genomics .genomics-panel-layer[data-col="2"] {
-              left: 0;
-              right: 0;
-            }
-            #genomics .genomics-panel-layer-photo {
-              height: 80px !important;
-            }
-            #genomics .genomics-panel-layer-copy {
-              gap: 4px !important;
-              padding: 8px 14px 10px !important;
-            }
-            #genomics .genomics-panel-layer ul {
-              gap: 2px !important;
-            }
-            #genomics .genomics-panel-detail-name {
-              font-size: 15px !important;
-              line-height: 1.15 !important;
-            }
-            #genomics .genomics-panel-detail-hook {
-              font-size: 13px !important;
-              line-height: 1.25 !important;
-            }
-            #genomics .genomics-panel-detail-body {
-              font-size: 13px !important;
-              line-height: 1.28 !important;
-            }
-            #genomics .genomics-panel-detail-bullet {
-              font-size: 12px !important;
-              line-height: 1.25 !important;
-            }
-            #genomics .genomics-panel-detail-label {
-              font-size: 10px !important;
-              line-height: 1.15 !important;
-            }
-            #genomics .genomics-panel-detail-best {
-              font-size: 12.5px !important;
-              line-height: 1.28 !important;
-            }
-            #genomics .genomics-panel-layer .genomics-panel-chip {
-              margin-top: 0 !important;
-              padding: 2px 8px !important;
-              font-size: 11px !important;
+              margin-top: clamp(8px, 1vh, 12px) !important;
             }
             #genomics .genomics-actions {
               gap: 14px !important;
@@ -258,9 +192,6 @@ export function GenomicsFoldStyle() {
               height: 18px !important;
               margin-left: 8px !important;
             }
-          }
-          #genomics .genomics-panel-layer {
-            display: none;
           }
           #genomics .genomics-panel-image {
             opacity: 0.85;
@@ -279,71 +210,12 @@ export function GenomicsFoldStyle() {
               transform: scale(1.03);
             }
           }
-          #genomics .genomics-panel-drawer[data-open="false"] .genomics-panel-body {
+          #genomics .genomics-panel-drawer[data-open="false"] .genomics-panel-drawer-body {
             height: 0 !important;
             min-height: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
             overflow: hidden !important;
-          }
-          @media (min-width: 1000px) and (max-width: 1199px) and (max-height: 640px) {
-            #genomics .genomics-panel-layer-photo {
-              height: 22px !important;
-            }
-            #genomics .genomics-panel-layer-copy {
-              gap: 2px !important;
-              padding: 4px 12px 6px !important;
-            }
-            #genomics .genomics-panel-layer ul {
-              gap: 1px !important;
-            }
-            #genomics .genomics-panel-detail-name {
-              font-size: 14px !important;
-              line-height: 1.15 !important;
-            }
-            #genomics .genomics-panel-detail-hook {
-              font-size: 12px !important;
-              line-height: 1.2 !important;
-            }
-            #genomics .genomics-panel-detail-body {
-              font-size: 12px !important;
-              line-height: 1.25 !important;
-            }
-            #genomics .genomics-panel-detail-bullet {
-              font-size: 11.5px !important;
-              line-height: 1.22 !important;
-            }
-            #genomics .genomics-panel-detail-label {
-              font-size: 10px !important;
-              line-height: 1.15 !important;
-              letter-spacing: 0.18em !important;
-            }
-            #genomics .genomics-panel-detail-best {
-              font-size: 11.5px !important;
-              line-height: 1.22 !important;
-            }
-          }
-          @media (min-width: 1000px) and (max-width: 1199px) and (max-height: 540px) {
-            #genomics .genomics-panel-layer-photo {
-              height: 20px !important;
-            }
-            #genomics .genomics-panel-layer-copy {
-              gap: 1px !important;
-              padding: 3px 10px 4px !important;
-            }
-            #genomics .genomics-panel-detail-body {
-              font-size: 11px !important;
-              line-height: 1.2 !important;
-            }
-            #genomics .genomics-panel-detail-bullet {
-              font-size: 10.5px !important;
-              line-height: 1.18 !important;
-            }
-            #genomics .genomics-panel-detail-hook,
-            #genomics .genomics-panel-detail-best {
-              font-size: 11px !important;
-              line-height: 1.18 !important;
-            }
           }
           @media (prefers-reduced-motion: reduce) {
             #genomics .genomics-panel-image,

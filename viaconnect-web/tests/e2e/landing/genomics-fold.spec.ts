@@ -128,7 +128,7 @@ test.describe('genomics fold', () => {
     await page.setViewportSize({ width: 1007, height: 520 })
     await openGenomics(page)
 
-    const closed = await page.getByTestId('genomics-panel-GeneXM').locator('.genomics-panel-body').evaluate((el) => el.getBoundingClientRect().height)
+    const closed = await page.getByTestId('genomics-panel-GeneXM').locator('.genomics-panel-drawer-body').evaluate((el) => el.getBoundingClientRect().height)
     expect(closed).toBeLessThan(2)
     await page.screenshot({
       path: '/opt/cursor/artifacts/genomics_cards_rest_1007x520.png',
@@ -139,13 +139,93 @@ test.describe('genomics fold', () => {
     await peptide.hover()
     await expect(peptide).toHaveAttribute('aria-expanded', 'true')
     await expect.poll(async () => {
-      return peptide.locator('.genomics-panel-body').evaluate((el) => el.getBoundingClientRect().height)
+      return peptide.locator('.genomics-panel-drawer-body').evaluate((el) => el.getBoundingClientRect().height)
     }).toBeGreaterThan(20)
     await page.screenshot({
       path: '/opt/cursor/artifacts/genomics_cards_hover_1007x520.png',
       fullPage: false,
     })
     await expect(page.getByText('Variants Explorer Preview', { exact: true })).toHaveCount(0)
+  })
+
+  test('an opened card pushes the page down and never covers its neighbours', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openGenomics(page)
+
+    const read = () => page.evaluate(() => {
+      const boxes = [...document.querySelectorAll<HTMLElement>('.genomics-panel')].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { name: el.getAttribute('data-testid'), top: r.top + window.scrollY, bottom: r.bottom + window.scrollY, left: r.left, right: r.right }
+      })
+      const actions = document.querySelector('.genomics-actions')?.getBoundingClientRect()
+      return { boxes, actionsTop: actions ? actions.top + window.scrollY : 0, layers: document.querySelectorAll('.genomics-panel-layer').length }
+    })
+    const overlaps = (boxes: Awaited<ReturnType<typeof read>>['boxes']) =>
+      boxes.some((a, i) => boxes.some((b, j) => i < j && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1))
+
+    const before = await read()
+    expect(before.layers).toBe(0)
+
+    // Top row card: the bottom row and the buttons move down.
+    await page.getByTestId('genomics-panel-GeneXM').hover()
+    await expect(page.getByTestId('genomics-panel-GeneXM')).toHaveAttribute('aria-expanded', 'true')
+    await page.waitForTimeout(600)
+    const openTop = await read()
+    expect(openTop.layers).toBe(0)
+    expect(overlaps(openTop.boxes)).toBe(false)
+    const pos = (data: typeof before, name: string) => data.boxes.find((box) => box.name === `genomics-panel-${name}`)!
+    expect(pos(openTop, 'GeneXM').bottom - pos(openTop, 'GeneXM').top).toBeGreaterThan(pos(before, 'GeneXM').bottom - pos(before, 'GeneXM').top + 80)
+    expect(pos(openTop, 'EpigenHQ').top).toBeGreaterThan(pos(before, 'EpigenHQ').top + 80)
+    expect(pos(openTop, 'EpigenHQ').top).toBeGreaterThanOrEqual(pos(openTop, 'GeneXM').bottom)
+    expect(openTop.actionsTop).toBeGreaterThan(before.actionsTop + 80)
+    // The other cards in the row keep their top edge and stay in the same row.
+    expect(Math.abs(pos(openTop, 'NutrigenDX').top - pos(before, 'NutrigenDX').top)).toBeLessThanOrEqual(1)
+
+    // Bottom row card: only the buttons below it move.
+    await page.mouse.move(2, 2)
+    await page.waitForTimeout(600)
+    await page.getByTestId('genomics-panel-PeptideIQ').hover()
+    await expect(page.getByTestId('genomics-panel-PeptideIQ')).toHaveAttribute('aria-expanded', 'true')
+    await page.waitForTimeout(600)
+    const openBottom = await read()
+    expect(openBottom.layers).toBe(0)
+    expect(overlaps(openBottom.boxes)).toBe(false)
+    expect(Math.abs(pos(openBottom, 'GeneXM').bottom - pos(before, 'GeneXM').bottom)).toBeLessThanOrEqual(1)
+    expect(openBottom.actionsTop).toBeGreaterThan(before.actionsTop + 60)
+    await page.screenshot({ path: '/opt/cursor/artifacts/genomics_pushdown_1440.png', fullPage: false })
+  })
+
+  test('card text sits on the left and is vertically centered, closed and open', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openGenomics(page)
+    const centering = (name: string) => page.getByTestId(`genomics-panel-${name}`).evaluate((card) => {
+      const box = card.getBoundingClientRect()
+      const face = card.querySelector('.genomics-panel-face')!.getBoundingClientRect()
+      const copy = card.querySelector('.genomics-panel-copy')!.getBoundingClientRect()
+      const drawer = card.querySelector('.genomics-panel-drawer')!.getBoundingClientRect()
+      const bottom = Math.max(face.bottom, drawer.bottom > drawer.top + 1 ? drawer.bottom : face.bottom)
+      return {
+        topGap: face.top - box.top,
+        bottomGap: box.bottom - bottom,
+        leftGap: face.left - box.left,
+        copyLeft: copy.left - box.left,
+        faceRightShare: (face.right - box.left) / box.width,
+      }
+    })
+    const closed = await centering('NutrigenDX')
+    expect(Math.abs(closed.topGap - closed.bottomGap)).toBeLessThanOrEqual(4)
+    expect(closed.leftGap).toBeLessThan(60)
+
+    await page.getByTestId('genomics-panel-NutrigenDX').hover()
+    await expect(page.getByTestId('genomics-panel-NutrigenDX')).toHaveAttribute('aria-expanded', 'true')
+    await page.waitForTimeout(600)
+    const open = await centering('NutrigenDX')
+    expect(Math.abs(open.topGap - open.bottomGap)).toBeLessThanOrEqual(6)
+    expect(open.leftGap).toBeLessThan(60)
+
+    // A neighbour that stretched to the opened card's row keeps its text centered.
+    const sibling = await centering('HormoneIQ')
+    expect(Math.abs(sibling.topGap - sibling.bottomGap)).toBeLessThanOrEqual(4)
   })
 
   test('390 keeps a stacked genomics section', async ({ page }) => {
