@@ -134,7 +134,7 @@ describe('Brief 29 morning card IA', () => {
       'Bio Optimization Score blends only what you actually have today. Missing pieces are left out, not counted as zero.',
     );
     expect(card).toContain('hannahBos.sentence');
-    expect(card).toContain('text-white/85');
+    expect(card).toContain('text-white/95');
     expect(card).toContain('CONSUMER_SOURCE_PILL');
     expect(card).toContain('CONSUMER_EYEBROW');
     expect(card).toContain('brightReadout');
@@ -142,7 +142,7 @@ describe('Brief 29 morning card IA', () => {
     expect(card).not.toContain('text-white/70');
     expect(chips).toContain('CONSUMER_EYEBROW');
     expect(chips).toContain('CONSUMER_BOS_CHIP');
-    expect(chips).toContain('text-white/90');
+    expect(chips).toContain('text-white/95');
     expect(chips).not.toContain('text-white/40');
     expect(chips).not.toContain('text-white/70');
     expect(card).not.toMatch(/Vitality|bioavailability|Bio availability/i);
@@ -183,7 +183,9 @@ describe('Brief 29 morning card IA', () => {
     expect(dialColumn).toContain('ConnectionsBosDial');
     expect(dialColumn).not.toContain('BosExplainChip');
     expect(pillsBlock).toContain('BosExplainChip');
-    expect(pillsBlock).toContain('flex justify-center pt-2');
+    expect(pillsBlock).toContain('variant="toggle"');
+    expect(pillsBlock).toContain('flex flex-wrap justify-center gap-1.5');
+    expect(pillsBlock).not.toContain('flex justify-center pt-2');
   });
 
   it('places one In today\'s score row of all seven under the honesty sentence, then source chips', () => {
@@ -199,9 +201,9 @@ describe('Brief 29 morning card IA', () => {
     expect(sentence).toBeGreaterThan(-1);
     expect(grid).toBeGreaterThan(sentence);
     expect(sources).toBeGreaterThan(grid);
-    expect(unknown).toBeGreaterThan(sources);
-    expect(explain).toBeGreaterThan(unknown);
-    expect(habit).toBeGreaterThan(explain);
+    expect(explain).toBeGreaterThan(sources);
+    expect(unknown).toBeGreaterThan(explain);
+    expect(habit).toBeGreaterThan(unknown);
 
     const honestyColumn = card.slice(sentence, sources);
     expect(honestyColumn).toContain('<MorningChipGrid');
@@ -234,8 +236,10 @@ describe('Brief 29 morning card IA', () => {
     );
 
     expect(honesty).toContain('In today&#x27;s score');
-    expect(honesty).toContain('text-white/80');
+    expect(honesty).toContain('text-sm');
     expect(honesty).toContain('text-white/90');
+    expect(honesty).toContain('text-white/95');
+    expect(honesty).not.toContain('text-white/80');
     expect(honesty).not.toContain('text-white/40');
     expect(honesty).not.toContain('text-white/70');
     expect(honesty).toContain('data-morning-chip-slot="honesty"');

@@ -18,7 +18,7 @@ export function MorningContributorList({ chip }: MorningContributorListProps) {
       data-contributor-list={chip.key}
       className="rounded-xl border border-white/10 bg-[#1A2744]/80 p-3 sm:p-4"
     >
-      <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
+      <p className="text-sm font-semibold uppercase tracking-wider text-white/90">
         {chip.label} contributors
       </p>
       <ul className="mt-2 space-y-2">
@@ -48,7 +48,7 @@ export function MorningContributorList({ chip }: MorningContributorListProps) {
         ))}
       </ul>
       {chip.sourceStatus === 'pending' ? (
-        <p className="mt-2 flex items-start gap-1.5 text-xs text-white/50">
+        <p className="mt-2 flex items-start gap-1.5 text-sm text-white/90">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           {MORNING_CONTRIBUTOR_PENDING_NOTE}
         </p>

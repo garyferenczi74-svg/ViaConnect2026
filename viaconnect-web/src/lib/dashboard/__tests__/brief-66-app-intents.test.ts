@@ -116,7 +116,9 @@ describe('Brief 66 BOS / protocol App Intents glance', () => {
     expect(card).toContain('data-bos-explain-eligible=');
     expect(card).toContain('data-bos-explain-chip-count={String(explainChips.length)}');
     expect(card).toContain('shouldShowBosExplainChip');
-    expect(card).toContain('flex justify-center pt-2');
+    expect(card).toContain('variant="toggle"');
+    expect(card).toContain('flex flex-wrap justify-center gap-1.5');
+    expect(card).not.toContain('flex justify-center pt-2');
     expect(card).toContain('md:items-center');
     expect(card).not.toContain('md:items-start');
   });

@@ -30,6 +30,9 @@ import { MorningChipGrid } from './MorningChipGrid';
 import { MorningContributorList } from './MorningContributorList';
 import { CONSUMER_EYEBROW, CONSUMER_SOURCE_PILL } from '@/lib/ui/consumerChrome';
 
+const SCORE_LABEL_CLASS = CONSUMER_EYEBROW.replace(/\btext-white\/80\b/, 'text-white/90');
+const SOURCE_PILL_CLASS = CONSUMER_SOURCE_PILL.replace(/\btext-white\/90\b/, 'text-white');
+
 export function MorningCard() {
   const schedule = useDailyScheduleView();
   const sleepTileSynced = useSleepTileSynced();
@@ -78,7 +81,7 @@ export function MorningCard() {
 
       <div className="relative flex flex-col gap-5 md:gap-6">
         <div className="grid grid-cols-1 justify-items-center gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_auto] md:items-center md:justify-items-stretch md:gap-x-10 md:gap-y-0">
-          <p className={`${CONSUMER_EYEBROW} md:col-start-1 md:row-start-1`}>
+          <p className={`${SCORE_LABEL_CLASS} md:col-start-1 md:row-start-1`}>
             {MORNING_CARD_SCORE_LABEL}
           </p>
           <div className="md:col-start-1 md:row-start-2">
@@ -101,29 +104,33 @@ export function MorningCard() {
                 {hannahBos.result.chips.map((chip) => (
                   <span
                     key={chip}
-                    className={CONSUMER_SOURCE_PILL}
+                    className={SOURCE_PILL_CLASS}
                   >
                     {chip}
                   </span>
                 ))}
+                <BosExplainChip
+                  variant="toggle"
+                  score={explainResult.score}
+                  chips={explainChips}
+                  band={bosGlanceFromScore(explainResult.score).band}
+                  topDriverChip={explainDriver}
+                />
               </div>
             ) : (
-              <p className="text-center text-sm text-white/85">
+              <p className="text-center text-sm text-white/95">
                 {BOS_UNKNOWN_NEVER_ZERO_COPY}
               </p>
             )}
-            <div className="flex justify-center pt-2">
-              <BosExplainChip
-                score={explainResult.score}
-                chips={explainChips}
-                band={bosGlanceFromScore(explainResult.score).band}
-                topDriverChip={explainDriver}
-              />
-            </div>
           </div>
         </div>
 
-        <HabitSleepPair pair={habitSleepPair} />
+        <div
+          data-morning-habit-sleep="true"
+          className="[&_[data-habit-sleep-pair]_p]:text-sm [&_[data-habit-sleep-pair]_p]:text-white/90 [&_[data-habit-sleep-pair]_svg]:text-white/90"
+        >
+          <HabitSleepPair pair={habitSleepPair} />
+        </div>
 
         {selectedChip ? <MorningContributorList chip={selectedChip} /> : null}
       </div>
