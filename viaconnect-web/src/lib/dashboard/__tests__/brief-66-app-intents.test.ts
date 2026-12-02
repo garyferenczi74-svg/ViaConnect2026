@@ -106,18 +106,18 @@ describe('Brief 66 BOS / protocol App Intents glance', () => {
     const honestyCol = card.indexOf('md:col-start-2 md:row-start-2', jsx);
     const pills = card.indexOf('hannahBos.result.chips.length', jsx);
     const explain = card.indexOf('<BosExplainChip', jsx);
-    const habit = card.indexOf('<HabitSleepPair', jsx);
     const dialOnly = card.slice(dialCol, honestyCol);
+    const chip = src('src/components/dashboard/morning-card/BosExplainChip.tsx');
 
     expect(dialOnly).toContain('ConnectionsBosDial');
     expect(dialOnly).not.toContain('BosExplainChip');
     expect(explain).toBeGreaterThan(pills);
-    expect(habit).toBeGreaterThan(explain);
+    expect(card).not.toContain('HabitSleepPair');
     expect(card).toContain('data-bos-explain-eligible=');
     expect(card).toContain('data-bos-explain-chip-count={String(explainChips.length)}');
     expect(card).toContain('shouldShowBosExplainChip');
     expect(card).toContain('variant="toggle"');
-    expect(card).toContain('flex flex-wrap justify-center gap-1.5');
+    expect(chip).toContain('flex flex-wrap justify-center gap-1.5');
     expect(card).not.toContain('flex justify-center pt-2');
     expect(card).toContain('md:items-center');
     expect(card).not.toContain('md:items-start');

@@ -69,7 +69,8 @@ describe('Brief 29 morning card IA', () => {
     expect(card).not.toContain('firstIncompleteProtocolAction');
     expect(card).not.toContain('PROTOCOL_CTA_LOADING_BOUND_MS');
     expect(card).not.toContain('data-home-beat="protocol"');
-    expect(card).toContain('useDailyScheduleView');
+    expect(card).not.toContain('useDailyScheduleView');
+    expect(card).not.toContain('HabitSleepPair');
     expect(dash).toContain('<TodaysProtocol');
     expect(cta).toContain('data-cta-kind="error"');
     expect(cta).toContain('data-cta-retry');
@@ -159,7 +160,7 @@ describe('Brief 29 morning card IA', () => {
     const copyClose = card.indexOf('>', copyOpen);
     const copyClass = card.slice(copyOpen, copyClose);
     const pillsOpen = card.indexOf('hannahBos.result.chips.length', jsx);
-    const pillsBlock = card.slice(pillsOpen, card.indexOf('<HabitSleepPair', jsx));
+    const pillsBlock = card.slice(pillsOpen, card.indexOf('<MorningContributorList', jsx));
     const dialColOpen = card.indexOf('md:col-start-1 md:row-start-2', jsx);
     const honestyColOpen = card.indexOf('md:col-start-2 md:row-start-2', jsx);
     const dialColumn = card.slice(dialColOpen, honestyColOpen);
@@ -177,15 +178,22 @@ describe('Brief 29 morning card IA', () => {
     expect(card).toContain('data-bos-honesty="centered"');
     expect(chips).toContain('text-center');
     expect(chips).toContain('justify-center');
-    expect(pillsBlock).toContain('justify-center');
+    expect(src('src/components/dashboard/morning-card/BosExplainChip.tsx')).toContain(
+      'justify-center',
+    );
     expect(pillsBlock).toContain('text-center');
     expect(pillsBlock).toContain('BOS_UNKNOWN_NEVER_ZERO_COPY');
     expect(dialColumn).toContain('ConnectionsBosDial');
     expect(dialColumn).not.toContain('BosExplainChip');
     expect(pillsBlock).toContain('BosExplainChip');
     expect(pillsBlock).toContain('variant="toggle"');
-    expect(pillsBlock).toContain('flex flex-wrap justify-center gap-1.5');
     expect(pillsBlock).not.toContain('flex justify-center pt-2');
+    expect(copyClass).toContain('gap-3');
+    expect(src(CHIPS)).toContain('flex w-full flex-col items-center gap-3');
+    expect(src(CHIPS)).not.toContain('mb-1');
+    expect(src('src/components/dashboard/morning-card/BosExplainChip.tsx')).toContain(
+      'flex w-full min-w-0 flex-col items-center gap-3',
+    );
   });
 
   it('places one In today\'s score row of all seven under the honesty sentence, then source chips', () => {
@@ -194,7 +202,6 @@ describe('Brief 29 morning card IA', () => {
     const sentence = card.indexOf('hannahBos.sentence', jsx);
     const grid = card.indexOf('<MorningChipGrid', jsx);
     const sources = card.indexOf('hannahBos.result.chips', jsx);
-    const habit = card.indexOf('<HabitSleepPair', jsx);
     const unknown = card.indexOf('{BOS_UNKNOWN_NEVER_ZERO_COPY}', jsx);
     const explain = card.indexOf('<BosExplainChip', jsx);
 
@@ -203,7 +210,8 @@ describe('Brief 29 morning card IA', () => {
     expect(sources).toBeGreaterThan(grid);
     expect(explain).toBeGreaterThan(sources);
     expect(unknown).toBeGreaterThan(explain);
-    expect(habit).toBeGreaterThan(unknown);
+    expect(card).not.toContain('HabitSleepPair');
+    expect(card).not.toContain('data-morning-habit-sleep');
 
     const honestyColumn = card.slice(sentence, sources);
     expect(honestyColumn).toContain('<MorningChipGrid');

@@ -282,8 +282,8 @@ describe('Phase 2 habit next to Sleep', () => {
     expect(ui + panel + morning).not.toMatch(/Stability|Symmetry|Helix|Vitality/);
     expect(ui).not.toContain('Sleep Score');
     expect(panel).toContain('HabitSleepPair');
-    expect(morning).toContain('HabitSleepPair');
-    expect(morning).toContain('useDailyScheduleView');
+    expect(morning).not.toContain('HabitSleepPair');
+    expect(morning).not.toContain('useDailyScheduleView');
     expect(morning).toContain('useSleepTileSynced');
     expect(surface).toContain('useDailyScheduleView');
     expect(chips).toContain('flex flex-wrap');

@@ -44,8 +44,12 @@ export function MorningChipGrid({
   onSelect,
 }: MorningChipGridProps) {
   return (
-    <div data-morning-contributors="inline" data-morning-chip-slot="honesty" className="w-full">
-      <p className={`mb-1 text-center ${TODAYS_SCORE_LABEL_CLASS}`}>
+    <div
+      data-morning-contributors="inline"
+      data-morning-chip-slot="honesty"
+      className="flex w-full flex-col items-center gap-3"
+    >
+      <p className={`text-center ${TODAYS_SCORE_LABEL_CLASS}`}>
         {MORNING_CARD_CONTRIBUTORS_LABEL}
       </p>
       <ul

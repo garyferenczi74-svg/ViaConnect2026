@@ -6,10 +6,7 @@
 // under the honesty sentence. Rewards gamification stays off this card.
 
 import { useMemo, useState } from 'react';
-import { useDailyScheduleView } from '@/hooks/useDailyScheduleView';
 import { useSleepTileSynced } from '@/hooks/useSleepTileSynced';
-import { resolveHabitSleepPair } from '@/lib/body-tracker/habit-sleep-pair';
-import { HabitSleepPair } from '@/components/body-tracker/connections/HabitSleepPair';
 import { ConnectionsBosDial } from '@/components/body-tracker/connections/ConnectionsBosDial';
 import { BOS_UNKNOWN_NEVER_ZERO_COPY } from '@/lib/body-tracker/wearable-tiles';
 import { useHannahBosDisplay } from '@/hooks/useHannahBosDisplay';
@@ -34,14 +31,9 @@ const SCORE_LABEL_CLASS = CONSUMER_EYEBROW.replace(/\btext-white\/80\b/, 'text-w
 const SOURCE_PILL_CLASS = CONSUMER_SOURCE_PILL.replace(/\btext-white\/90\b/, 'text-white');
 
 export function MorningCard() {
-  const schedule = useDailyScheduleView();
   const sleepTileSynced = useSleepTileSynced();
   const wearableSnapshot = useWearableTilesSnapshot();
   const hannahBos = useHannahBosDisplay();
-  const habitSleepPair = resolveHabitSleepPair({
-    sleepTileSynced,
-    schedule: schedule.status === 'ready' ? schedule.view : null,
-  });
   const chips = useMemo(
     () =>
       buildMorningChips({
@@ -79,7 +71,7 @@ export function MorningCard() {
         style={{ backgroundColor: '#2DA5A0' }}
       />
 
-      <div className="relative flex flex-col gap-5 md:gap-6">
+      <div className="relative flex flex-col gap-3">
         <div className="grid grid-cols-1 justify-items-center gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_auto] md:items-center md:justify-items-stretch md:gap-x-10 md:gap-y-0">
           <p className={`${SCORE_LABEL_CLASS} md:col-start-1 md:row-start-1`}>
             {MORNING_CARD_SCORE_LABEL}
@@ -87,7 +79,7 @@ export function MorningCard() {
           <div className="md:col-start-1 md:row-start-2">
             <ConnectionsBosDial composite={composite} brightReadout />
           </div>
-          <div className="flex w-full min-w-0 flex-col items-center justify-center gap-2 text-center md:col-start-2 md:row-start-2 md:self-center md:translate-y-2.5">
+          <div className="flex w-full min-w-0 flex-col items-center justify-center gap-3 text-center md:col-start-2 md:row-start-2 md:self-center md:translate-y-2.5">
             <p
               className="text-center text-sm leading-relaxed text-white"
               data-bos-honesty="centered"
@@ -100,7 +92,13 @@ export function MorningCard() {
               onSelect={toggleChip}
             />
             {hannahBos.result.chips.length > 0 ? (
-              <div className="flex flex-wrap justify-center gap-1.5">
+              <BosExplainChip
+                variant="toggle"
+                score={explainResult.score}
+                chips={explainChips}
+                band={bosGlanceFromScore(explainResult.score).band}
+                topDriverChip={explainDriver}
+              >
                 {hannahBos.result.chips.map((chip) => (
                   <span
                     key={chip}
@@ -109,27 +107,13 @@ export function MorningCard() {
                     {chip}
                   </span>
                 ))}
-                <BosExplainChip
-                  variant="toggle"
-                  score={explainResult.score}
-                  chips={explainChips}
-                  band={bosGlanceFromScore(explainResult.score).band}
-                  topDriverChip={explainDriver}
-                />
-              </div>
+              </BosExplainChip>
             ) : (
               <p className="text-center text-sm text-white/95">
                 {BOS_UNKNOWN_NEVER_ZERO_COPY}
               </p>
             )}
           </div>
-        </div>
-
-        <div
-          data-morning-habit-sleep="true"
-          className="[&_[data-habit-sleep-pair]_p]:text-sm [&_[data-habit-sleep-pair]_p]:text-white/90 [&_[data-habit-sleep-pair]_svg]:text-white/90"
-        >
-          <HabitSleepPair pair={habitSleepPair} />
         </div>
 
         {selectedChip ? <MorningContributorList chip={selectedChip} /> : null}

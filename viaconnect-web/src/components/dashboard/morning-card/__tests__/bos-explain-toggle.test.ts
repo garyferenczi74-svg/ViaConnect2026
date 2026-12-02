@@ -56,8 +56,8 @@ describe('BOS Explain toggle', () => {
     expect(open).toContain('rotate-180');
     expect(open).toContain(HANNAH_APP_INTENT_VOICE.explainDefault);
     expect(open).toContain('Right now the strongest real piece is from CAQ.');
-    expect(open).toContain('basis-full');
     expect(open).toContain('justify-center');
+    expect(open).toContain('gap-3');
     expect(open).toContain('w-fit');
     expect(open).toContain('max-w-[min(100%,36rem)]');
     expect(open).toContain('rounded-2xl');
@@ -65,7 +65,7 @@ describe('BOS Explain toggle', () => {
     expect(open).toContain('py-2');
     expect(open).toContain('text-center');
     expect(open).not.toContain('text-left');
-    expect(open).not.toContain('max-w-full min-w-0 basis-full');
+    expect(open).not.toContain('basis-full');
     expect(open).not.toContain('aria-expanded="false"');
     expect(open).not.toContain("You're in");
     expect(open).not.toContain('Vitality');
@@ -87,13 +87,15 @@ describe('BOS Explain toggle', () => {
     expect(chip).toContain('CONSUMER_SOURCE_PILL');
 
     const pillsOpen = card.indexOf('hannahBos.result.chips.length');
-    const habit = card.indexOf('<HabitSleepPair');
-    const row = card.slice(pillsOpen, habit);
+    const list = card.indexOf('<MorningContributorList');
+    const row = card.slice(pillsOpen, list);
     const explain = row.indexOf('<BosExplainChip');
     const firstChipSpan = row.indexOf('SOURCE_PILL_CLASS');
-    expect(explain).toBeGreaterThan(firstChipSpan);
+    expect(explain).toBeGreaterThan(-1);
+    expect(firstChipSpan).toBeGreaterThan(explain);
     expect(row).toContain('variant="toggle"');
-    expect(row).toContain('flex flex-wrap justify-center gap-1.5');
-    expect(row.indexOf('flex flex-wrap justify-center gap-1.5')).toBeLessThan(explain);
+    expect(chip).toContain('flex flex-wrap justify-center gap-1.5');
+    expect(chip).toContain('flex w-full min-w-0 flex-col items-center gap-3');
+    expect(card).not.toContain('HabitSleepPair');
   });
 });
