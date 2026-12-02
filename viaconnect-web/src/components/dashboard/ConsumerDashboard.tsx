@@ -9,6 +9,7 @@ import { DailyScoresPanel } from '@/components/dashboard/DailyScoresPanel';
 import { EngagementNudge } from '@/components/dashboard/EngagementNudge';
 import type { EngagementNudge as Nudge } from '@/lib/scoring/engagementNudges';
 import { HelixRewardsSummary } from '@/components/dashboard/HelixRewardsSummary';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import { DailyInsightsCard } from '@/components/dashboard/DailyInsightsCard';
 // Prompt 219e: Quick Log removed. Dashboard Log Your Meal is a window into
 // My Nutrition (shared actions, Today's Meals, Daily Macros). Hydration FAB
@@ -179,11 +180,13 @@ export function ConsumerDashboard() {
               href="/analytics"
               cta="Open Your Journey"
             />
-            <HelixRewardsSummary
-              totalPoints={helixPoints}
-              currentStreak={currentStreak}
-              longestStreak={longestStreak}
-            />
+            {HELIX_REWARDS_ENABLED && (
+              <HelixRewardsSummary
+                totalPoints={helixPoints}
+                currentStreak={currentStreak}
+                longestStreak={longestStreak}
+              />
+            )}
             {/* Connect device / app cards, full-width matching tab design */}
             <ConnectCard type="wearable" href="/body-tracker/connections" />
             <ConnectCard type="app" href="/plugins/apps" />

@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import {
   User,
   Pill,
@@ -140,8 +141,10 @@ export function StandardPatientView({ patientId, relationship }: Props) {
         <Section icon={HeartPulse} title="Adherence and Engagement">
           {relationship.consent_share_engagement_score ? (
             <p className="text-sm text-white/55">
-              Aggregate engagement score (0 to 100) surfaces here. Helix Rewards balances and
-              transactions are never shared, regardless of consent.
+              Aggregate engagement score (0 to 100) surfaces here.
+              {HELIX_REWARDS_ENABLED
+                ? ' Helix Rewards balances and transactions are never shared, regardless of consent.'
+                : ''}
             </p>
           ) : (
             <ConsentNotice flag="engagement_score" />

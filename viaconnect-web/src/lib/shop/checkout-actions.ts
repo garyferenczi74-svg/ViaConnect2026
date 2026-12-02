@@ -55,6 +55,7 @@ import { CART_LINE_UNAVAILABLE_BADGE, checkoutUnavailableError } from '@/lib/sho
 import { getReleaseLookupBySkus } from '@/lib/shop/release'
 import { serverCheckRxEligibility } from '@/lib/prescriptions/patient-actions'
 import { reviewerPaymentBlockMessage } from '@/lib/reviewer/payment-block'
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags'
 
 const MAP_MULTIPLIER = 1.72
 
@@ -136,6 +137,7 @@ export async function validateCheckout(
     appliedPromo: AppliedPromoSnapshot | null,
 ): Promise<CheckoutValidationResult> {
     const warnings: string[] = []
+    if (!HELIX_REWARDS_ENABLED) appliedHelix = 0
 
     if (cart.length === 0) {
         return { ok: false, error: 'Your cart is empty.', warnings }
@@ -322,7 +324,8 @@ export async function createCheckoutSession(args: {
     appliedHelix: number
     appliedPromo: AppliedPromoSnapshot | null
 }): Promise<{ ok: boolean; url?: string; error?: string }> {
-    const { cart, form, appliedHelix, appliedPromo } = args
+    const { cart, form, appliedPromo } = args
+    const appliedHelix = HELIX_REWARDS_ENABLED ? args.appliedHelix : 0
 
     const supabase = await createClient()
     let userId: string | null = null

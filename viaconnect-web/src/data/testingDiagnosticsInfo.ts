@@ -8,6 +8,7 @@ import {
   lockedIngredientsVisible,
   redactLockedIngredientText,
 } from '@/lib/shop/lockedIngredientDisplay';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 //
 // `sku` is the canonical lookup key (matches MASTER_SKUS).
 // `slug` is preserved per the prompt spec for any future routing.
@@ -428,7 +429,9 @@ export const TESTING_DIAGNOSTICS_INFO: TestingProductInfo[] = [
           { title: 'Step 1: Complete Your Genetic Test', detail: 'Any GeneX360™ panel (or the Complete Panel) provides the genetic data the AI engine needs. More panels = more precise protocol.' },
           { title: 'Step 2: Hannah AI Builds Your Protocol', detail: `FarmCeutica's AI engine analyzes your SNP data, cross-references with CAQ health questionnaire responses, and generates your personalized daily supplement stack` },
           { title: 'Step 3: Monthly Delivery', detail: 'Your custom 30-day packet arrives at your door. Protocol is recalibrated monthly as your Bio Optimization Score evolves and new health data enters the system.' },
-          { title: 'Step 4: Track & Optimize', detail: 'Monitor your progress through ViaConnect™, Bio Optimization Score, AI Wellness Analytics, and daily protocol adherence tracking through Helix Rewards gamification' },
+          { title: 'Step 4: Track & Optimize', detail: HELIX_REWARDS_ENABLED
+            ? 'Monitor your progress through ViaConnect™, Bio Optimization Score, AI Wellness Analytics, and daily protocol adherence tracking through Helix Rewards gamification'
+            : 'Monitor your progress through ViaConnect™, Bio Optimization Score, AI Wellness Analytics, and daily protocol adherence tracking' },
         ],
       },
       {

@@ -13,6 +13,7 @@ import {
   useCurrentUser,
 } from '..';
 import { createClient } from '@/lib/supabase/client';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 type MilestoneKind = 'weight' | 'body_fat' | 'muscle_mass' | 'waist' | 'body_score' | 'rhr' | 'hrv' | 'custom';
 
@@ -296,7 +297,9 @@ export function MilestoneCreatorForm({ open, onOpenChange, onSaved }: MilestoneC
 
         {!state.goalType && (
           <FormTip>
-            Pick a goal type above to set up tracking. Each goal earns Helix tokens as you hit 25 percent, 50 percent, 75 percent, and 100 percent completion.
+            {HELIX_REWARDS_ENABLED
+              ? "Pick a goal type above to set up tracking. Each goal earns Helix tokens as you hit 25 percent, 50 percent, 75 percent, and 100 percent completion."
+              : "Pick a goal type above to set up tracking."}
           </FormTip>
         )}
       </div>

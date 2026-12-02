@@ -13,6 +13,7 @@
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import type { MealTotals, SaveResponse } from './types';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 interface SaveConfirmationProps {
   totals: MealTotals;
@@ -153,7 +154,7 @@ export function SaveConfirmation({ totals, response, onLogAnother, thumbnailUrl 
             {response.gordon.quality_tier.toUpperCase()} ({response.gordon.quality_score})
           </span>
         </span>
-        {helixCount > 0 && (
+        {HELIX_REWARDS_ENABLED && helixCount > 0 && (
           <span className="text-[#2DA5A0]">
             +{helixCount} Helix {helixCount === 1 ? 'reward' : 'rewards'}
           </span>

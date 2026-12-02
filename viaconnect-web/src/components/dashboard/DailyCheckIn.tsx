@@ -26,6 +26,7 @@ import { CheckInSlider } from './CheckInSlider';
 import { CheckInSubmitButton } from './CheckInSubmitButton';
 import { useCheckinCard } from '@/hooks/useCheckinCard';
 import { useMidnightReset } from '@/hooks/useMidnightReset';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import { detectTimezone, localDateString, syncTimezone } from '@/lib/timezone';
 import {
   mergeScoreSources,
@@ -449,7 +450,7 @@ export function DailyCheckIn({ onScoresUpdate, onSliderChange }: DailyCheckInPro
               {allSubmitted && (
                 <div className="flex items-center gap-2 rounded-lg border border-[#22C55E]/20 bg-[#22C55E]/10 p-3">
                   <Check className="h-4 w-4 text-[#22C55E]" strokeWidth={1.5} />
-                  <span className="text-xs text-[#22C55E]">All check-ins saved for today! +15 Helix Points</span>
+                  <span className="text-xs text-[#22C55E]">All check-ins saved for today!{HELIX_REWARDS_ENABLED ? ' +15 Helix Points' : ''}</span>
                 </div>
               )}
             </div>

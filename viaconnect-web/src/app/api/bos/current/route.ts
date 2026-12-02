@@ -20,6 +20,7 @@
 //      exists yet (the user has not completed the CAQ).
 
 import { createClient } from '@/lib/supabase/server';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import { sanitizeExplanation } from '@/lib/scoring/sanitize-explanation';
 import {
   collectNamedBosContributors,
@@ -67,6 +68,10 @@ const ENGAGEMENT_ORDER: EngagementPill['key'][] = [
   'plug_ins',
   'helix_challenges',
 ];
+
+const VISIBLE_ENGAGEMENT_ORDER = HELIX_REWARDS_ENABLED
+  ? ENGAGEMENT_ORDER
+  : ENGAGEMENT_ORDER.filter((key) => key !== 'helix_challenges');
 
 // ---------------------------------------------------------------------------
 // Route handler
@@ -117,7 +122,7 @@ function buildPreComputeResponse(): BOSCurrentResponse {
       { key: 'labs', label: 'Labs', state: 'incomplete', destination_key: 'labs_upload', confidence_unlocked_pct: 86 },
       { key: 'genetics', label: 'Genetics', state: 'incomplete', destination_key: 'genex360_purchase', confidence_unlocked_pct: 96 },
     ],
-    engagement_pills: ENGAGEMENT_ORDER.map((key) => ({
+    engagement_pills: VISIBLE_ENGAGEMENT_ORDER.map((key) => ({
       key,
       label: ENGAGEMENT_LABELS[key],
       state: 'unused' as const,
@@ -336,7 +341,7 @@ function buildEngagementPills(
   hannah: HannahOutputShape,
   engagementState: EngagementStateShape,
 ): EngagementPill[] {
-  return ENGAGEMENT_ORDER.map((key) => {
+  return VISIBLE_ENGAGEMENT_ORDER.map((key) => {
     const contribution = hannah.engagement?.[key] ?? {};
     const stateRow = engagementState[key] ?? {};
     return {

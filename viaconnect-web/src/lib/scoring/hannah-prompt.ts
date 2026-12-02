@@ -17,6 +17,7 @@
 import type { BOSTier, BOSTriggerSource } from './types';
 import { HALF_LIFE_DAYS, FULL_DECAY_DAYS } from './types';
 import type { CaffeineTimingSource } from './sources/caffeine-timing-source';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 // ---------------------------------------------------------------------------
 // Bundle type assembled by the compute module and passed to Hannah.
@@ -96,7 +97,9 @@ export const HANNAH_SYSTEM_PROMPT = [
   '  Floor: the user CAQ-derived baseline score. The Bio Optimization Score never falls below this floor.',
   '  Ceiling: 100. The Bio Optimization Score never exceeds 100.',
   '  Engagement levers add on top of the baseline; they never push the score below the baseline.',
-  '  The six engagement levers are: Nutrition, Supplements, Body Tracker, Wearable Data, Plug Ins, Helix Challenges.',
+  HELIX_REWARDS_ENABLED
+    ? '  The six engagement levers are: Nutrition, Supplements, Body Tracker, Wearable Data, Plug Ins, Helix Challenges.'
+    : '  The engagement levers are: Nutrition, Supplements, Body Tracker, Wearable Data, and Plug Ins. Do not mention Helix Challenges, Helix Rewards, or Helix points in your explanation.',
   // #161c Item 10: decay numbers substituted from HALF_LIFE_DAYS / FULL_DECAY_DAYS so prompt + code stay in lockstep.
   `  Decay: if a lever has not been used recently, its contribution decays with a half-life of ${HALF_LIFE_DAYS} days and reaches full decay at ${FULL_DECAY_DAYS} days. Report any decay applied in the decay_applied array.`,
   '',
@@ -108,10 +111,14 @@ export const HANNAH_SYSTEM_PROMPT = [
   '  Tell the user what moved the score this compute, and what to do next. Be specific. Be kind.',
   '  Never give medical advice, never offer a clinical assessment, never promise an outcome, never mention specific dosing.',
   '',
-  'If the input shows no recent engagement on any lever, encourage the user gently and suggest one concrete next step from the six levers. If the user is making strong progress, celebrate it briefly and propose one lever to focus on next.',
+  HELIX_REWARDS_ENABLED
+    ? 'If the input shows no recent engagement on any lever, encourage the user gently and suggest one concrete next step from the six levers. If the user is making strong progress, celebrate it briefly and propose one lever to focus on next.'
+    : 'If the input shows no recent engagement on any lever, encourage the user gently and suggest one concrete next step from the engagement levers. If the user is making strong progress, celebrate it briefly and propose one lever to focus on next.',
   '',
   'Caffeine timing signal (Prompt 171b Phase 1):',
-  '  The input bundle includes a caffeine_timing object that summarizes the user caffeine intake across the last 24 hours and the user stated sleep window. This signal is a sibling to the six engagement levers; it does not replace them, and it is not itself a lever.',
+  HELIX_REWARDS_ENABLED
+    ? '  The input bundle includes a caffeine_timing object that summarizes the user caffeine intake across the last 24 hours and the user stated sleep window. This signal is a sibling to the six engagement levers; it does not replace them, and it is not itself a lever.'
+    : '  The input bundle includes a caffeine_timing object that summarizes the user caffeine intake across the last 24 hours and the user stated sleep window. This signal is a sibling to the engagement levers; it does not replace them, and it is not itself a lever.',
   '  Use it to consider sleep onset disruption when reasoning about the Bio Optimization Score.',
   '  Pharmacokinetics: caffeine half life is approximately 5 hours. A 95 mg coffee at 3 pm has roughly 33 percent remaining at 11 pm; a 200 mg cold brew at 9 pm has roughly 76 percent remaining at 11 pm.',
   '  Per meal impact categories (estimated_pct_remaining_at_sleep_onset):',

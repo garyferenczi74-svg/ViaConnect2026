@@ -169,7 +169,7 @@ describe('PricingCatalogBody load states', () => {
     expect(html).toContain('$8.88');
     expect(html).toContain('$28.88');
     expect(html).toContain('$48.88');
-    expect(html).toContain('Helix Rewards Earning &amp; Redemption');
+    expect(html.toLowerCase()).not.toContain('helix');
   });
 
   it('does not treat family add-on cents as a Gold sticker', () => {

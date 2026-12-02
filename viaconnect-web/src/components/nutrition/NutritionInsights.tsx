@@ -1,6 +1,7 @@
 'use client';
 
 import { Brain, Sparkles } from 'lucide-react';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 interface NutritionInsightsProps {
   mealsLoggedToday: number;
@@ -57,7 +58,9 @@ function generateInsight(meals: number, score: number) {
       score >= 75
         ? "Strong nutritional balance today. Your supplement stack and diet are working well together."
         : "Try adding more leafy greens or lean protein to push your score above 75.",
-      "Log meals for 7 consecutive days to unlock your weekly nutrition trend report (+50 Helix pts).",
+      HELIX_REWARDS_ENABLED
+        ? "Log meals for 7 consecutive days to unlock your weekly nutrition trend report (+50 Helix pts)."
+        : "Log meals for 7 consecutive days to unlock your weekly nutrition trend report.",
     ],
   };
 }

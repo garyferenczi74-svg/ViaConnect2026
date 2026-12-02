@@ -7,6 +7,7 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, type LucideIcon } from 'lucide-react';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 interface HelixRewardToastProps {
   icon?: LucideIcon;
@@ -23,6 +24,7 @@ export function HelixRewardToast({
   tierMultiplier,
   onDismiss,
 }: HelixRewardToastProps) {
+  if (!HELIX_REWARDS_ENABLED) return null;
   const multipliedPoints = Math.round(basePoints * tierMultiplier);
 
   useEffect(() => {

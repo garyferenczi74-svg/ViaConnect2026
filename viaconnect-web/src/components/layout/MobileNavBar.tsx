@@ -11,6 +11,7 @@ import {
 import { useRef } from 'react';
 import type { IconType } from '@/types/icon';
 import { isNavHrefActive } from '@/components/layout/navActive';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 type NavItem = { href: string; label: string; icon: IconType };
 
@@ -23,7 +24,9 @@ const PORTAL_NAV: Record<string, NavItem[]> = {
     { href: '/supplements', label: 'My Supplements', icon: Pill },
     { href: '/body-tracker', label: 'My Biology', icon: Activity },
     { href: '/body-tracker/connections', label: 'Wearables Data', icon: Activity },
-    { href: '/helix', label: 'Helix Rewards', icon: Dna },
+    ...(HELIX_REWARDS_ENABLED
+      ? [{ href: '/helix', label: 'Helix Rewards', icon: Dna } satisfies NavItem]
+      : []),
     { href: '/peptide-protocol', label: 'Peptide Education', icon: FlaskConical },
     { href: '/plugins', label: 'Plugins', icon: Plug },
     { href: '/messages', label: 'Connect', icon: MessageSquare },

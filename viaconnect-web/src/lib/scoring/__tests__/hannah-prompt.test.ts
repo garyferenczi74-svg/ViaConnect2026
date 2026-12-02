@@ -100,13 +100,14 @@ describe('HANNAH_SYSTEM_PROMPT brand and tone', () => {
     expect(HANNAH_SYSTEM_PROMPT.toLowerCase()).not.toContain('semaglutide');
   });
 
-  it('mentions all six engagement levers by name', () => {
+  it('names the visible engagement levers and does not list Helix Challenges while shelved', () => {
     expect(HANNAH_SYSTEM_PROMPT).toContain('Nutrition');
     expect(HANNAH_SYSTEM_PROMPT).toContain('Supplements');
     expect(HANNAH_SYSTEM_PROMPT).toContain('Body Tracker');
     expect(HANNAH_SYSTEM_PROMPT).toContain('Wearable Data');
     expect(HANNAH_SYSTEM_PROMPT).toContain('Plug Ins');
-    expect(HANNAH_SYSTEM_PROMPT).toContain('Helix Challenges');
+    expect(HANNAH_SYSTEM_PROMPT).not.toContain('Plug Ins, Helix Challenges');
+    expect(HANNAH_SYSTEM_PROMPT).toContain('Do not mention Helix Challenges, Helix Rewards, or Helix points');
   });
 
   it('mentions floor / ceiling / decay rules', () => {
