@@ -41,47 +41,47 @@ describe('hub SURFACES (210j consolidation)', () => {
     for (const id of ids) {
       const card = SURFACES.find((s) => s.id === id);
       expect(card?.gridClass).toMatch(/md:col-span-1/);
-      expect(card?.gridClass).toMatch(/lg:col-span-3/);
+      expect(card?.gridClass).toMatch(/xl:col-span-3/);
     }
     const hormones = SURFACES.find((s) => s.id === 'hormones');
     expect(hormones?.media.kind).toBe('video');
     expect(hormones?.media.src).toBeTruthy();
   });
 
-  it('221C: featured stack uses 12-col spans (dashboard 8, side cards 4)', () => {
+  it('221C: featured stack uses xl 12-col spans (dashboard 8, side cards 4)', () => {
     expect(SURFACES.find((s) => s.id === 'dashboard')?.gridClass).toMatch(
-      /lg:col-span-8/,
+      /xl:col-span-8/,
     );
     expect(SURFACES.find((s) => s.id === 'composition')?.gridClass).toMatch(
-      /lg:col-span-4/,
+      /xl:col-span-4/,
     );
     expect(SURFACES.find((s) => s.id === 'progress')?.gridClass).toMatch(
-      /lg:col-span-4/,
+      /xl:col-span-4/,
     );
   });
 
-  it('locks explicit lg row and column starts so auto-placement cannot drift', () => {
+  it('locks explicit xl row and column starts so auto-placement cannot drift', () => {
     expect(SURFACES.find((s) => s.id === 'dashboard')?.gridClass).toMatch(
-      /lg:col-start-1/,
+      /xl:col-start-1/,
     );
     expect(SURFACES.find((s) => s.id === 'dashboard')?.gridClass).toMatch(
-      /lg:row-start-1/,
+      /xl:row-start-1/,
     );
     expect(SURFACES.find((s) => s.id === 'composition')?.gridClass).toMatch(
-      /lg:col-start-9/,
+      /xl:col-start-9/,
     );
     expect(SURFACES.find((s) => s.id === 'composition')?.gridClass).toMatch(
-      /lg:row-start-1/,
+      /xl:row-start-1/,
     );
     expect(SURFACES.find((s) => s.id === 'progress')?.gridClass).toMatch(
-      /lg:col-start-9/,
+      /xl:col-start-9/,
     );
     expect(SURFACES.find((s) => s.id === 'progress')?.gridClass).toMatch(
-      /lg:row-start-2/,
+      /xl:row-start-2/,
     );
     for (const id of ['weight', 'milestones', 'metabolic', 'hormones'] as const) {
       expect(SURFACES.find((s) => s.id === id)?.gridClass).toMatch(
-        /lg:row-start-3/,
+        /xl:row-start-3/,
       );
     }
   });

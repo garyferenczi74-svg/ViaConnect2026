@@ -13,9 +13,9 @@ describe('My Biology bento spacing', () => {
   const hub = readFileSync(HUB, 'utf-8');
   const card = readFileSync(CARD, 'utf-8');
 
-  it('BodyTrackerHub matches the outer stack gap and uses minmax row tracks at lg', () => {
+  it('BodyTrackerHub matches the outer stack gap and uses minmax row tracks at xl', () => {
     expect(hub).toContain(
-      'className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-12 lg:grid-rows-[minmax(260px,1fr)_minmax(260px,1fr)_minmax(240px,auto)] lg:gap-5"',
+      'className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-12 xl:grid-rows-[minmax(260px,1fr)_minmax(260px,1fr)_minmax(240px,auto)] xl:gap-5"',
     );
     expect(hub).toContain('flex flex-col gap-4 md:gap-5');
     expect(hub).not.toContain('lg:auto-rows-[180px]');
@@ -23,9 +23,9 @@ describe('My Biology bento spacing', () => {
     expect(hub).not.toContain('auto rows ~180px');
   });
 
-  it('BentoCard uses a stacked min-height and stretches to the lg track instead of overflowing it', () => {
+  it('BentoCard uses a stacked min-height and stretches to the xl track instead of overflowing it', () => {
     expect(card).toContain(
-      'className={`min-h-[240px] lg:min-h-0 lg:h-full ${surface.gridClass}`}',
+      'className={`min-h-[240px] xl:min-h-0 xl:h-full ${surface.gridClass}`}',
     );
     expect(card).not.toContain('min-h-[200px]');
   });

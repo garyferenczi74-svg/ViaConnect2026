@@ -38,7 +38,7 @@ export function BentoCard({ surface, metricValue }: BentoCardProps) {
       dataHubCard={surface.id}
       interactive
       media={surface.media}
-      className={`min-h-[240px] lg:min-h-0 lg:h-full ${surface.gridClass}`}
+      className={`min-h-[240px] xl:min-h-0 xl:h-full ${surface.gridClass}`}
       contentClassName="gap-3"
     >
       {metricValue ? (

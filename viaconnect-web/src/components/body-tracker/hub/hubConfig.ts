@@ -73,10 +73,10 @@ export interface SurfaceCard {
   media: SurfaceMedia;
 }
 
-// Source order is preserved in the DOM. Explicit lg row and column
+// Source order is preserved in the DOM. Explicit xl row and column
 // starts keep auto-placement from drifting: Dashboard, FormaVision Body
 // Composition, Progress, then Weight, Milestones, Metabolic, Hormones
-// as an equal four-card row (Prompt 221C; lg 12-col).
+// as an equal four-card row (Prompt 221C; xl 12-col).
 // Prompt 210j: no standalone FormaVision hub card; tabs inside composition
 // reach the 3D surface.
 export const SURFACES: SurfaceCard[] = [
@@ -89,11 +89,11 @@ export const SURFACES: SurfaceCard[] = [
     accent: "teal",
     metricKey: "bio_optimization_score",
     metricLabel: "trending this week",
-    // Desktop (12-col): col span 8, row span 2, col start 1 / row start 1
+    // Desktop (xl 12-col): col span 8, row span 2, col start 1 / row start 1
     // (top left, featured).
     // Tablet: col span 2, single row.
     // Mobile: full width, slightly taller via min-h on the card.
-    gridClass: "md:col-span-2 md:row-span-1 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:row-span-2",
+    gridClass: "md:col-span-2 md:row-span-1 xl:col-span-8 xl:col-start-1 xl:row-start-1 xl:row-span-2",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/Burn_belly_fat_lose_weight_m.mp4",
@@ -112,8 +112,8 @@ export const SURFACES: SurfaceCard[] = [
     accent: "teal",
     metricKey: "body_fat_pct",
     metricLabel: "body fat",
-    // Desktop (12-col): right column top (col span 4, col start 9 / row start 1).
-    gridClass: "md:col-span-1 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-1",
+    // Desktop (xl 12-col): right column top (col span 4, col start 9 / row start 1).
+    gridClass: "md:col-span-1 xl:col-span-4 xl:col-start-9 xl:row-start-1 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/body%20comp%202.mp4",
@@ -132,9 +132,9 @@ export const SURFACES: SurfaceCard[] = [
     accent: "teal",
     metricKey: "pct_to_goal",
     metricLabel: "to your goal",
-    // Desktop (12-col): right column under Body Composition
+    // Desktop (xl 12-col): right column under Body Composition
     // (col span 4, col start 9 / row start 2).
-    gridClass: "md:col-span-1 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:row-span-1",
+    gridClass: "md:col-span-1 xl:col-span-4 xl:col-start-9 xl:row-start-2 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/an_atractive_fit_woman_in_the.mp4",
@@ -153,8 +153,8 @@ export const SURFACES: SurfaceCard[] = [
     accent: "orange",
     metricKey: "latest_weight_lbs",
     metricLabel: "change this week",
-    // Desktop (12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
-    gridClass: "md:col-span-1 lg:col-span-3 lg:row-start-3 lg:row-span-1",
+    // Desktop (xl 12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
+    gridClass: "md:col-span-1 xl:col-span-3 xl:row-start-3 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/Body_Weight_scale_Senior_woma.mp4",
@@ -173,8 +173,8 @@ export const SURFACES: SurfaceCard[] = [
     accent: "orange",
     metricKey: "milestones_done_this_week",
     metricLabel: "done this week",
-    // Desktop (12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
-    gridClass: "md:col-span-1 lg:col-span-3 lg:row-start-3 lg:row-span-1",
+    // Desktop (xl 12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
+    gridClass: "md:col-span-1 xl:col-span-3 xl:row-start-3 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/Mountain%20top.mp4",
@@ -193,9 +193,9 @@ export const SURFACES: SurfaceCard[] = [
     accent: "teal",
     metricKey: "resting_hr_bpm",
     metricLabel: "resting heart rate",
-    // Desktop (12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
+    // Desktop (xl 12-col): four-card row, equal col span 3, row start 3 (Prompt 221C).
     // Tablet: one column of the 2x2 (was full-width span; that orphaned Hormones).
-    gridClass: "md:col-span-1 lg:col-span-3 lg:row-start-3 lg:row-span-1",
+    gridClass: "md:col-span-1 xl:col-span-3 xl:row-start-3 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/Metobolic.mp4",
@@ -215,9 +215,9 @@ export const SURFACES: SurfaceCard[] = [
     accent: "teal",
     metricKey: "hormones_report",
     metricLabel: "last hormone lab",
-    // Desktop (12-col): four-card row, equal col span 3, row start 3.
+    // Desktop (xl 12-col): four-card row, equal col span 3, row start 3.
     // Stat chip absent until real data.
-    gridClass: "md:col-span-1 lg:col-span-3 lg:row-start-3 lg:row-span-1",
+    gridClass: "md:col-span-1 xl:col-span-3 xl:row-start-3 xl:row-span-1",
     media: {
       kind: "video",
       src: "https://nnhkcufyqjojdbvdrpky.supabase.co/storage/v1/object/public/Hero%20Videos/an_attractive_older_fit_couple.mp4",
