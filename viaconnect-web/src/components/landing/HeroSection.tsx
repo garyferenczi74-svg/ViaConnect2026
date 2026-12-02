@@ -289,7 +289,11 @@ export function HeroSection({
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-eyebrow {
                       position: absolute;
-                      top: 0;
+                      /* Same origin as the numeral (3.1cqh from the card),
+                         minus the inner padding, so the two line boxes share
+                         a top. text-box-trim lines the cap edges; -1px
+                         lifts the eyebrow to the numeral's outline stroke. */
+                      top: calc(3.1cqh - 5.03cqh - 1px);
                       left: 0;
                       z-index: 3;
                       font-size: max(0.5625rem, min(4.19cqh, 3.52cqw)) !important;
@@ -298,6 +302,8 @@ export function HeroSection({
                       letter-spacing: 0.18em !important;
                       text-transform: uppercase !important;
                       margin-bottom: 0 !important;
+                      text-box-trim: trim-start;
+                      text-box-edge: cap alphabetic;
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-copy {
                       align-self: center;
@@ -320,6 +326,8 @@ export function HeroSection({
                       font-size: max(2.425rem, min(19.55cqh, 16.41cqw)) !important;
                       top: 3.1cqh !important;
                       right: 4.38cqw !important;
+                      text-box-trim: trim-start;
+                      text-box-edge: cap alphabetic;
                     }
                   }
                   /* Short phones: the readable type floor plus the desktop
