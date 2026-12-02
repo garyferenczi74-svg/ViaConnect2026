@@ -489,36 +489,14 @@ export function GenomicsPanelsMobileCarousel() {
                 })}
             </div>
 
-            <div
-                className="mt-4 flex shrink-0 items-center justify-center gap-2"
-                role="tablist"
-                aria-label="GeneX360 panels"
-                data-testid="genomics-mobile-dots"
+            <p
+                className="sr-only"
+                aria-live="polite"
+                aria-atomic="true"
+                data-testid="genomics-mobile-status"
             >
-                {GENOMICS_PANELS.map((panel, index) => {
-                    const isActive = index === active
-                    return (
-                        <button
-                            key={panel.slug}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActive}
-                            aria-label={`Go to ${panel.name}, ${index + 1} of ${PANEL_COUNT}`}
-                            data-testid={`genomics-mobile-dot-${index}`}
-                            data-active={isActive ? 'true' : 'false'}
-                            onClick={() => goToReal(index, { fromUser: true, smooth: !reducedMotion })}
-                            className="flex h-11 min-h-[44px] min-w-[44px] items-center justify-center"
-                        >
-                            <span
-                                className="block h-2 w-2 rounded-full transition-colors motion-reduce:transition-none"
-                                style={{
-                                    background: isActive ? '#2DA5A0' : 'rgba(255,255,255,0.28)',
-                                }}
-                            />
-                        </button>
-                    )
-                })}
-            </div>
+                {`${GENOMICS_PANELS[active]?.name ?? ''}, ${active + 1} of ${PANEL_COUNT}`}
+            </p>
         </div>
     )
 }

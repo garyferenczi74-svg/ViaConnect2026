@@ -20,16 +20,17 @@ describe('mobile GeneX360 science cards carousel', () => {
     'src/components/landing/scroll-sections/shared/GenomicsPanelCard.tsx',
   )
 
-  it('renders a scroll-snap carousel with all six panels and six dots', () => {
+  it('renders a scroll-snap carousel with all six panels and no pagination dots', () => {
     expect(GENOMICS_PANELS).toHaveLength(6)
     expect(carousel).toMatch(/scroll-snap-type:\s*x\s+mandatory/)
     expect(carousel).toMatch(/scroll-snap-align:\s*center/)
     expect(carousel).toMatch(/85vw/)
     expect(carousel).toContain('GENOMICS_PANELS.map')
-    expect(carousel).toContain('data-testid="genomics-mobile-dots"')
-    expect(carousel).toContain('data-testid={`genomics-mobile-dot-${index}`}')
-    expect(carousel).toContain('genomics-mobile-dot')
-    expect(carousel).toMatch(/\$\{index \+ 1\} of \$\{PANEL_COUNT\}/)
+    expect(carousel).not.toContain('data-testid="genomics-mobile-dots"')
+    expect(carousel).not.toContain('genomics-mobile-dot')
+    expect(carousel).toContain('data-testid="genomics-mobile-status"')
+    expect(carousel).toContain('aria-live="polite"')
+    expect(carousel).toMatch(/\$\{active \+ 1\} of \$\{PANEL_COUNT\}/)
     expect(carousel).toMatch(/\$\{slide\.realIndex \+ 1\} of \$\{PANEL_COUNT\}/)
   })
 
