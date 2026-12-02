@@ -354,7 +354,7 @@ function SnapPillarCard({
           {pillar.numeral}
         </span>
 
-        <div className="relative z-[2] flex h-full flex-col text-left">
+        <div className="pillar-stack relative z-[2] flex h-full min-h-0 flex-col text-left">
           <span
             aria-label={pillar.ariaChapter}
             className="pillar-eyebrow font-semibold uppercase tracking-[0.18em]"
@@ -364,17 +364,19 @@ function SnapPillarCard({
           >
             {pillar.eyebrow}
           </span>
-          <h3 className="pillar-title font-semibold tracking-[-0.02em] text-white">
-            {pillar.headline}
-          </h3>
-          <p
-            className="pillar-body flex-1"
-            style={{
-              color: 'rgba(255,255,255,0.72)',
-            }}
-          >
-            {pillar.body}
-          </p>
+          <div className="pillar-copy">
+            <h3 className="pillar-title font-semibold tracking-[-0.02em] text-white">
+              {pillar.headline}
+            </h3>
+            <p
+              className="pillar-body"
+              style={{
+                color: 'rgba(255,255,255,0.72)',
+              }}
+            >
+              {pillar.body}
+            </p>
+          </div>
         </div>
 
         <div
