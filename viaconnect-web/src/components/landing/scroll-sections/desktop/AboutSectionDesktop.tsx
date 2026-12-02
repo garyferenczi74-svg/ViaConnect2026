@@ -25,12 +25,9 @@ export function AboutSectionDesktop() {
                     <p className="about-eyebrow text-[#2DA5A0] uppercase tracking-[0.2em] text-xs md:text-sm mb-3 md:mb-4 font-medium">
                         Who Is Behind This
                     </p>
-                    <h2 className="about-heading text-white text-3xl md:text-5xl font-light leading-tight mb-6 md:mb-8 max-w-4xl">
+                    <h2 className="about-heading text-white text-3xl md:text-5xl font-light leading-tight mb-0 max-w-4xl">
                         Built by clinicians, engineers, and operators who refused to settle for generic
                     </h2>
-                    <p className="about-lead text-white/80 text-lg leading-relaxed max-w-4xl">
-                        FarmCeutica Wellness LLC was founded by Gary Ferenczi, an entrepreneur with 30+ years of experience in construction and GMP facility development. After seeing his own family struggle with generic supplement protocols that ignored individual biology, Gary built ViaConnect to put precision biology into everyday wellness.
-                    </p>
                 </motion.div>
 
                 <div className="about-team grid grid-cols-1 min-[1000px]:grid-cols-3 gap-6 mb-12 items-start">
@@ -52,7 +49,7 @@ export function AboutSectionDesktop() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.6 }}
-                    className="about-leadership bg-white/5 border border-white/10 rounded-2xl p-8 mb-16"
+                    className="about-leadership hidden md:block bg-white/5 border border-white/10 rounded-2xl p-8 mb-16"
                 >
                     <p className="text-white/70 text-sm leading-relaxed">
                         Beyond our named scientific leadership, ViaConnect is supported by a broader leadership group spanning compliance and regulatory oversight, financial stewardship, and day-to-day operations. Each function is led by senior practitioners with multi-decade track records in their respective fields, working alongside the science team to keep the platform private and secure, financially disciplined, and operationally accountable to the people we serve.

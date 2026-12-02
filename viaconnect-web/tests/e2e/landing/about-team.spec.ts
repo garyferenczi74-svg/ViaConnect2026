@@ -29,14 +29,15 @@ test.describe('about team', () => {
       await expect(toggle).toHaveAttribute('aria-expanded', 'false')
       await expect(bio).toBeHidden()
 
-      const leadership = page.locator('#about .about-leadership')
-      const before = await leadership.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+      // Below md the leadership card is hidden, so measure the quote instead.
+      const below = page.locator(width < 768 ? '#about .about-quote' : '#about .about-leadership')
+      const before = await below.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
       await toggle.click()
       await expect(toggle).toHaveAttribute('aria-expanded', 'true')
       await expect(bio).toBeVisible()
       await expect(bio).toContainText('Gary began his career in finance')
       await page.waitForTimeout(500)
-      const after = await leadership.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+      const after = await below.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
       expect(after, `${width} content below moves down`).toBeGreaterThan(before + 40)
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
