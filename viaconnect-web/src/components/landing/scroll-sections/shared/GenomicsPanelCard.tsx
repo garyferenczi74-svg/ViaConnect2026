@@ -26,12 +26,16 @@ function PanelPhoto({
     imageClassName,
     scrim,
     mobileScrim,
+    loading = 'lazy',
+    sizes = IMAGE_SIZES,
 }: {
     panel: GenomicsPanel
     frameClassName: string
     imageClassName: string
     scrim: string
     mobileScrim?: string
+    loading?: 'eager' | 'lazy'
+    sizes?: string
 }) {
     return (
         <div aria-hidden="true" className={frameClassName}>
@@ -39,8 +43,8 @@ function PanelPhoto({
                 src={panel.image}
                 alt=""
                 fill
-                sizes={IMAGE_SIZES}
-                loading="lazy"
+                sizes={sizes}
+                loading={loading}
                 className={imageClassName}
                 style={{ objectPosition: panel.objectPosition }}
             />
@@ -124,11 +128,15 @@ function RichGenomicsPanelCard({
     open,
     onOpen,
     onClose,
+    imageLoading,
+    imageSizes,
 }: {
     panel: GenomicsPanel
     open: boolean
     onOpen: () => void
     onClose: () => void
+    imageLoading?: 'eager' | 'lazy'
+    imageSizes?: string
 }) {
     const blockFocusOpen = useRef(false)
     const titleId = `genomics-panel-title-${panel.slug}`
@@ -181,6 +189,8 @@ function RichGenomicsPanelCard({
                     imageClassName="genomics-panel-image object-cover"
                     scrim={DESKTOP_SCRIM}
                     mobileScrim={MOBILE_SCRIM}
+                    loading={imageLoading}
+                    sizes={imageSizes}
                 />
                 <div
                     aria-hidden="true"
@@ -254,6 +264,8 @@ type RichProps = {
     open: boolean
     onOpen: () => void
     onClose: () => void
+    imageLoading?: 'eager' | 'lazy'
+    imageSizes?: string
 }
 
 export function GenomicsPanelCard(props: LegacyProps | RichProps) {
