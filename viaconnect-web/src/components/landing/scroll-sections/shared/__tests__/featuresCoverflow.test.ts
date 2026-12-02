@@ -396,15 +396,15 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(CAROUSEL).not.toContain('useReducedMotion');
     });
 
-    it('keeps the compact 390 plate and enlarges tablet plus desktop', () => {
-        expect(COVERFLOW_STAGE_HEIGHT_CLASS).toContain('h-[288px]');
+    it('keeps a portrait 390 plate and enlarges tablet plus desktop', () => {
+        expect(COVERFLOW_STAGE_HEIGHT_CLASS).toContain('h-[392px]');
         expect(COVERFLOW_STAGE_HEIGHT_CLASS).toContain('sm:h-[420px]');
         expect(COVERFLOW_STAGE_HEIGHT_CLASS).toContain('md:h-[540px]');
         expect(COVERFLOW_STAGE_HEIGHT_CLASS).toContain('lg:h-[620px]');
         expect(COVERFLOW_STAGE_HEIGHT_CLASS).not.toMatch(/(?:^|[\s"'])h-\[420px\]/);
         expect(COVERFLOW_STAGE_HEIGHT_CLASS).not.toContain('md:h-[340px]');
-        expect(COVERFLOW_CARD_SIZE_CLASS).toContain('w-[196px]');
-        expect(COVERFLOW_CARD_SIZE_CLASS).toContain('h-[220px]');
+        expect(COVERFLOW_CARD_SIZE_CLASS).toContain('w-[257px]');
+        expect(COVERFLOW_CARD_SIZE_CLASS).toContain('h-[343px]');
         expect(COVERFLOW_CARD_SIZE_CLASS).toContain('sm:w-[268px]');
         expect(COVERFLOW_CARD_SIZE_CLASS).toContain('sm:h-[340px]');
         expect(COVERFLOW_CARD_SIZE_CLASS).toContain('md:w-[360px]');
@@ -622,7 +622,9 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(CAROUSEL).toContain('features-coverflow-poster-${item.id}');
         expect(CAROUSEL).toContain('prefersReducedMotion === false');
         expect(CAROUSEL).toContain('features-phone-frame');
-        expect(CAROUSEL).toContain('height: 132% !important');
+        expect(CAROUSEL).toContain('object-fit: cover');
+        expect(CAROUSEL).toContain('object-position: center center');
+        expect(CAROUSEL).not.toContain('height: 132% !important');
         expect(CAROUSEL).not.toContain('blur(28px)');
         expect(CAROUSEL).toContain("item.videoObjectFit === 'contain' ? 'object-contain' : 'object-cover'");
         expect(DESKTOP).toContain('card.videoPhoneFrame');

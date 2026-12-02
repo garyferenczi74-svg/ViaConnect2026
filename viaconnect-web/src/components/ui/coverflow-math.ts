@@ -13,12 +13,12 @@ export const COVERFLOW_AUTOPLAY_MS_PER_CARD = 2800
 /** Short ease from one settled card to the next. Always runs to completion. */
 export const COVERFLOW_STEP_MS = 560
 
-/** Mobile 390 keeps the compact #150 plate. Tablet/desktop restore a coverflow hero. */
+/** Mobile 390 uses a 3:4 portrait plate (~66vw). Tablet/desktop steps stay as they are. */
 export const COVERFLOW_STAGE_HEIGHT_CLASS =
-    'h-[288px] sm:h-[420px] md:h-[540px] lg:h-[620px]'
+    'h-[392px] sm:h-[420px] md:h-[540px] lg:h-[620px]'
 
 export const COVERFLOW_CARD_SIZE_CLASS =
-    'w-[196px] h-[220px] sm:w-[268px] sm:h-[340px] md:w-[360px] md:h-[440px] lg:w-[420px] lg:h-[520px]'
+    'w-[257px] h-[343px] sm:w-[268px] sm:h-[340px] md:w-[360px] md:h-[440px] lg:w-[420px] lg:h-[520px]'
 
 export interface CoverflowTransform {
     rotateY: number
