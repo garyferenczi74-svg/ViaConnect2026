@@ -93,13 +93,15 @@ function BosExplainToggle({
         <aside
           id={panelId}
           data-bos-explain-panel="true"
-          className="flex w-full max-w-full min-w-0 basis-full flex-col items-start gap-1 rounded-xl border border-white/[0.08] bg-[rgba(255,255,255,0.06)] p-3 text-left text-sm text-white"
+          className="flex w-full min-w-0 basis-full justify-center"
         >
-          {lines.map((line) => (
-            <p key={line} className="min-w-0 break-words text-sm leading-relaxed text-white">
-              {line}
-            </p>
-          ))}
+          <div className="flex w-fit max-w-[min(100%,36rem)] flex-col items-center gap-1 rounded-2xl border border-white/[0.08] bg-[rgba(255,255,255,0.06)] px-4 py-2 text-center text-sm text-white">
+            {lines.map((line) => (
+              <p key={line} className="min-w-0 max-w-full break-words text-sm leading-relaxed text-white">
+                {line}
+              </p>
+            ))}
+          </div>
         </aside>
       ) : null}
     </div>

@@ -56,6 +56,16 @@ describe('BOS Explain toggle', () => {
     expect(open).toContain('rotate-180');
     expect(open).toContain(HANNAH_APP_INTENT_VOICE.explainDefault);
     expect(open).toContain('Right now the strongest real piece is from CAQ.');
+    expect(open).toContain('basis-full');
+    expect(open).toContain('justify-center');
+    expect(open).toContain('w-fit');
+    expect(open).toContain('max-w-[min(100%,36rem)]');
+    expect(open).toContain('rounded-2xl');
+    expect(open).toContain('px-4');
+    expect(open).toContain('py-2');
+    expect(open).toContain('text-center');
+    expect(open).not.toContain('text-left');
+    expect(open).not.toContain('max-w-full min-w-0 basis-full');
     expect(open).not.toContain('aria-expanded="false"');
     expect(open).not.toContain("You're in");
     expect(open).not.toContain('Vitality');
