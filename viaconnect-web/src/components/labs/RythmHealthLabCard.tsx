@@ -184,7 +184,7 @@ export function RythmHealthLabCard() {
     return (
       <section
         data-lab-card="rythm_health"
-        className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/25 backdrop-blur-md p-4"
+        className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/50 backdrop-blur-md p-4"
       >
         <div className="flex items-center gap-3">
           <div
@@ -195,7 +195,7 @@ export function RythmHealthLabCard() {
           </div>
           <div>
             <h3 className="text-lg font-medium text-white">{RYTHM_HEALTH_COPY.imported}</h3>
-            <p className="text-sm text-white/80">
+            <p className="text-sm text-white">
               {savedCount} {savedCount === 1 ? 'lab value' : 'lab values'} saved.
               {labChip ? ` ${labChip}.` : ''}
             </p>
@@ -206,7 +206,7 @@ export function RythmHealthLabCard() {
             Upload another CSV
           </VCButton>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-white/80">{RYTHM_HEALTH_COPY.disclaimer}</p>
+        <p className="mt-3 text-xs leading-relaxed text-white">{RYTHM_HEALTH_COPY.disclaimer}</p>
       </section>
     );
   }
@@ -215,7 +215,7 @@ export function RythmHealthLabCard() {
     return (
       <section
         data-lab-card="rythm_health"
-        className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/25 backdrop-blur-md p-4"
+        className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/50 backdrop-blur-md p-4"
       >
         <div className="flex items-start gap-3">
           <div
@@ -226,7 +226,7 @@ export function RythmHealthLabCard() {
           </div>
           <div>
             <h3 className="text-lg font-medium text-white">Verify your Rythm Health results</h3>
-            <p className="mt-1 text-sm leading-relaxed text-white/80">
+            <p className="mt-1 text-sm leading-relaxed text-white">
               {RYTHM_HEALTH_COPY.verifyLead} Read from {preview.sourceFilename}
               {preview.collectionDate ? ` · collected ${preview.collectionDate}` : ''}.
             </p>
@@ -234,7 +234,7 @@ export function RythmHealthLabCard() {
         </div>
 
         {preview.skippedDerived.length > 0 ? (
-          <p className="mt-3 text-xs text-white/80">
+          <p className="mt-3 text-xs text-white">
             Product scores in this file were not imported (Rythm Score and Biological Age stay
             off this lab record).
           </p>
@@ -271,7 +271,7 @@ export function RythmHealthLabCard() {
                       {b.value} {b.unit}
                     </span>
                     {hasRef ? (
-                      <span className="text-xs text-white/80">
+                      <span className="text-xs text-white">
                         Ref: {b.referenceLow} to {b.referenceHigh}
                       </span>
                     ) : null}
@@ -285,7 +285,7 @@ export function RythmHealthLabCard() {
                     ) : null}
                   </div>
                   {b.context ? (
-                    <p className="mt-1 font-mono text-[11px] leading-relaxed text-white/80">
+                    <p className="mt-1 font-mono text-[11px] leading-relaxed text-white">
                       Read from: {b.context}
                     </p>
                   ) : null}
@@ -295,7 +295,7 @@ export function RythmHealthLabCard() {
           </ul>
         )}
 
-        <p className="mt-3 text-xs leading-relaxed text-white/80">{RYTHM_HEALTH_COPY.disclaimer}</p>
+        <p className="mt-3 text-xs leading-relaxed text-white">{RYTHM_HEALTH_COPY.disclaimer}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <VCButton
             variant="primary"
@@ -343,7 +343,7 @@ export function RythmHealthLabCard() {
         const dropped = e.dataTransfer.files?.[0];
         if (dropped) void onFile(dropped);
       }}
-      className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/25 backdrop-blur-md p-4"
+      className="rounded-2xl border border-white/[0.08] bg-[#1E3054]/50 backdrop-blur-md p-4"
       style={{ backgroundColor: dragOver ? 'rgba(45, 165, 160, 0.08)' : undefined }}
     >
       <input
@@ -366,11 +366,11 @@ export function RythmHealthLabCard() {
         </div>
         <div>
           <h3 className="text-lg font-medium text-white">{RYTHM_HEALTH_COPY.title}</h3>
-          <p className="mt-1 text-sm text-white/80">{RYTHM_HEALTH_COPY.category}</p>
+          <p className="mt-1 text-sm text-white">{RYTHM_HEALTH_COPY.category}</p>
         </div>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-white/80">{RYTHM_HEALTH_COPY.lead}</p>
-      <p className="mt-2 text-sm leading-relaxed text-white/80">
+      <p className="mt-3 text-sm leading-relaxed text-white">{RYTHM_HEALTH_COPY.lead}</p>
+      <p className="mt-2 text-sm leading-relaxed text-white">
         {RYTHM_HEALTH_COPY.exportHelp}{' '}
         <a
           href={RYTHM_HEALTH_ORDERS_URL}
@@ -381,8 +381,8 @@ export function RythmHealthLabCard() {
           Open orders page
         </a>
       </p>
-      <p className="mt-2 text-xs text-white/80">{statusLine}</p>
-      <p className="mt-2 text-xs text-white/80">{RYTHM_HEALTH_COPY.partnerComingSoon}</p>
+      <p className="mt-2 text-xs text-white">{statusLine}</p>
+      <p className="mt-2 text-xs text-white">{RYTHM_HEALTH_COPY.partnerComingSoon}</p>
       <div className="mt-4">
         <VCButton
           variant="primary"
@@ -400,7 +400,7 @@ export function RythmHealthLabCard() {
           )}
         </VCButton>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-white/80">{RYTHM_HEALTH_COPY.disclaimer}</p>
+      <p className="mt-3 text-xs leading-relaxed text-white">{RYTHM_HEALTH_COPY.disclaimer}</p>
     </section>
   );
 }

@@ -36,6 +36,11 @@ export default function BodyTrackerLayout({
   // is a section page that keeps the hero. Trailing slashes are
   // tolerated for the rare router configurations that emit them.
   const isHub = pathname === '/body-tracker' || pathname === '/body-tracker/';
+  // Hormones keeps the still hero but drops the dark gradient overlay so the
+  // photo reads clearly behind the glass cards. Other section pages keep 0.55.
+  const isHormones =
+    pathname === '/body-tracker/hormones' ||
+    pathname.startsWith('/body-tracker/hormones/');
 
   return (
     <>
@@ -43,6 +48,7 @@ export default function BodyTrackerLayout({
         <MobileHeroBackground
           src={HERO_IMAGE}
           overlayOpacity={0.55}
+          overlayGradient={!isHormones}
           objectPosition="center center"
           flipX
         />
