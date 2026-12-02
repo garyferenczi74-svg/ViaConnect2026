@@ -3,6 +3,7 @@
 import { FlaskConical, ShieldAlert, ArrowRight, Hexagon, Stethoscope, Leaf } from "lucide-react";
 import { DashboardPeptideCard } from "./DashboardPeptideCard";
 import { matchPeptidesToPatterns } from "@/lib/ai/peptide-matching";
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 import type { PeptideRecommendation } from "@/lib/ai/peptide-matching";
 
 interface MasterPattern {
@@ -88,7 +89,7 @@ export function DashboardPeptideSection({ masterPatterns, helixBalance, caqCompl
         )}
 
         {/* Helix tie-in */}
-        {hasPeptideRecs && (
+        {hasPeptideRecs && HELIX_REWARDS_ENABLED && (
           <div className="px-5 pb-4">
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-400/5 border border-amber-400/10">
               <Hexagon className="w-3.5 h-3.5 text-amber-400/50" strokeWidth={1.5} />

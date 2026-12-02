@@ -11,6 +11,7 @@ import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import {
   Mail,
   ShieldCheck,
@@ -234,8 +235,10 @@ function ConsentForm({
           <h2 className="text-sm font-semibold text-white">What you choose to share</h2>
         </div>
         <p className="mb-4 text-xs leading-relaxed text-white/60">
-          You decide which parts of your record your practitioner can see. Helix Rewards balances and
-          transactions are never shared, regardless of these settings.
+          You decide which parts of your record your practitioner can see.
+          {HELIX_REWARDS_ENABLED
+            ? ' Helix Rewards balances and transactions are never shared, regardless of these settings.'
+            : ''}
         </p>
         <ConsentRow
           label="My CAQ assessment"

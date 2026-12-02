@@ -16,6 +16,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import {
   User as UserIcon,
   Wind, Leaf, Pill, Heart, Activity, ClipboardList, FileText,
@@ -239,7 +240,8 @@ export function NaturopathicPatientView({ patientId, relationship }: Props) {
           <Section icon={Activity} title="Engagement Score">
             {relationship.consent_share_engagement_score ? (
               <p className="text-sm text-white/55">
-                Aggregate score (0 to 100) loads here. Helix internals stay consumer-only.
+                Aggregate score (0 to 100) loads here.
+                {HELIX_REWARDS_ENABLED ? ' Helix internals stay consumer-only.' : ''}
               </p>
             ) : (
               <ConsentNotice flag="engagement_score" />

@@ -9,6 +9,7 @@
 // the tier set; this module holds only the per-tier feature copy the table
 // does not store.
 import type { TierId } from '@/types/pricing';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 export const TIER_FEATURES: Record<TierId, string[]> = {
   free: [
@@ -58,3 +59,15 @@ export const TIER_FEATURES: Record<TierId, string[]> = {
     'Dedicated family account manager',
   ],
 };
+
+export function isHelixRewardsFeatureBullet(text: string): boolean {
+  return /helix/i.test(text);
+}
+
+/** Feature bullets for public plan cards. Omits Helix copy while the program is shelved. */
+export function visibleTierFeatures(tierId: string): string[] {
+  const all = TIER_FEATURES[tierId as TierId];
+  if (!all) return [];
+  if (HELIX_REWARDS_ENABLED) return all;
+  return all.filter((bullet) => !isHelixRewardsFeatureBullet(bullet));
+}

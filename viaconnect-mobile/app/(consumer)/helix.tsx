@@ -1,4 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
+import { Redirect } from 'expo-router';
+import { HELIX_REWARDS_ENABLED } from '../../src/lib/feature-flags';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { Swords, Trophy, Dna, Gift, Megaphone, Microscope } from 'lucide-react';
@@ -31,6 +33,13 @@ const TAB_CONTENT: Record<TabKey, React.ComponentType> = {
 };
 
 export default function HelixRewardsScreen() {
+  if (!HELIX_REWARDS_ENABLED) {
+    return <Redirect href="/(consumer)" />;
+  }
+  return <HelixRewardsScreenInner />;
+}
+
+function HelixRewardsScreenInner() {
   const [activeTab, setActiveTab] = useState<TabKey>('arena');
   const ActiveContent = TAB_CONTENT[activeTab];
   const scrollRef = useRef<ScrollView>(null);

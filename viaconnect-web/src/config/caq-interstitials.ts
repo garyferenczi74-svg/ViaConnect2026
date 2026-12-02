@@ -1,4 +1,5 @@
 import type { InterstitialConfig } from "./onboarding";
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 
 // Prompt 173 + 173b reorder (2026-06-03): CAQ interstitials are now bound to
 // their semantic phase id, not to a numeric position (173b §1). The render
@@ -120,7 +121,9 @@ export const CAQ_INTERSTITIALS: InterstitialConfig[] = [
     id: "packages-intro",
     quote: "Every journey needs the right foundation. Choose the plan that matches your ambition.",
     background: { type: "video", src: VIDEO_URL, fallbackGradient: "linear-gradient(135deg, #1A2744 0%, #0F1B2E 100%)", overlayOpacity: 0.40 },
-    featureCard: { category: "UNLOCK MORE", title: "Gold & Platinum Benefits", description: "Deeper AI analysis, priority practitioner access, and Helix Rewards™ at up to 5x earn rate. Your protocol. Your pace. Your plan." },
+    featureCard: { category: "UNLOCK MORE", title: "Gold & Platinum Benefits", description: HELIX_REWARDS_ENABLED
+      ? "Deeper AI analysis, priority practitioner access, and Helix Rewards™ at up to 5x earn rate. Your protocol. Your pace. Your plan."
+      : "Deeper AI analysis and priority practitioner access. Your protocol. Your pace. Your plan." },
     dotPosition: 0,
     totalDots: 0,
   },

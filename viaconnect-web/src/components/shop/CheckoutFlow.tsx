@@ -29,6 +29,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState, useTransition } from 'react'
 import { AlertTriangle, ChevronLeft, Lock } from 'lucide-react'
 import { useCart } from '@/lib/shop/cart-store'
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags'
 import {
     type CheckoutCartLine,
     type CheckoutFormData,
@@ -358,7 +359,7 @@ export function CheckoutFlow({ consumerSession = true, userId = null }: Checkout
                                             {formatPrice(cart.subtotal)}
                                         </span>
                                     </div>
-                                    {cart.appliedHelix > 0 && (
+                                    {HELIX_REWARDS_ENABLED && cart.appliedHelix > 0 && (
                                         <div className="flex items-center justify-between text-[#2DA5A0]">
                                             <span>{cart.appliedHelix} Helix tokens</span>
                                             <span className="tabular-nums">{formatPrice(-cart.helixDiscount)}</span>
@@ -383,7 +384,7 @@ export function CheckoutFlow({ consumerSession = true, userId = null }: Checkout
                                         <span className="tabular-nums text-white">{formatPrice(cart.total)}</span>
                                     </div>
                                 </div>
-                                {consumerSession && (
+                                {HELIX_REWARDS_ENABLED && consumerSession && (
                                     <p className="mt-3 text-xs text-[#2DA5A0]">
                                         Earn {cart.helixEarnPreview} Helix on this order
                                     </p>

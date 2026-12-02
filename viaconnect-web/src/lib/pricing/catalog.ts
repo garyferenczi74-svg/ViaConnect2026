@@ -4,6 +4,7 @@
 
 import { withTimeout, isTimeoutError } from '@/lib/utils/with-timeout';
 import { safeLog } from '@/lib/utils/safe-log';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import type { PricingSupabaseClient } from './supabase-types';
 
 export const PRICING_CATALOG_TIMEOUT_MS = 8000;
@@ -226,6 +227,7 @@ export function featuresForTier(
     .filter((feature) => {
       if (feature.minimum_tier_level !== tier.tier_level) return false;
       if (feature.requires_family_tier && !tier.is_family_tier) return false;
+      if (!HELIX_REWARDS_ENABLED && isHelixConsumerPerk(feature)) return false;
       return true;
     })
     .slice()

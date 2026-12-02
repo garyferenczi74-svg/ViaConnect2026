@@ -177,9 +177,11 @@ describe('Helix consumer perk only if the API already says so', () => {
     expect(names).toContain('Unlimited Hannah Interactions');
   });
 
-  it('includes Helix on Gold only when the live features row is present', () => {
+  it('omits Helix on Gold while Helix Rewards is shelved, even if the live row is present', () => {
     const names = featuresForTier(goldTier(), [hannah, helix]);
-    expect(names).toContain('Helix Rewards Earning & Redemption');
+    expect(names).not.toContain('Helix Rewards Earning & Redemption');
+    expect(names).toContain('Unlimited Hannah Interactions');
+    expect(names.join(' ')).not.toMatch(/helix/i);
   });
 
   it('does not copy Gold Helix onto a family card', () => {

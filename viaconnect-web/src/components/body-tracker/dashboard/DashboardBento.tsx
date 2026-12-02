@@ -18,6 +18,7 @@ import { BiologicalAgeHeroTile } from './BiologicalAgeHeroTile';
 import { ConnectionsStrip } from './ConnectionsStrip';
 import { QuickLogCompactTile } from './QuickLogCompactTile';
 import { BentoTile } from '@/components/ui/BentoTile';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import { useUserCrossReferenceData } from '@/hooks/body-tracker/useUserCrossReferenceData';
 import { useArnoldRecommendation } from '@/hooks/body-tracker/useArnoldRecommendation';
 import { useUserJourney } from '@/hooks/body-tracker/useUserJourney';
@@ -503,7 +504,7 @@ export function DashboardBento({ userId }: DashboardBentoProps) {
                   / {snap.milestonesTotal}
                 </span>
               </p>
-              <p className="text-xs text-white/55">Complete this week · Helix rewards</p>
+              <p className="text-xs text-white/55">{HELIX_REWARDS_ENABLED ? 'Complete this week · Helix rewards' : 'Complete this week'}</p>
             </>
           ) : (
             <p className="text-sm text-white/60">Set weekly goals</p>

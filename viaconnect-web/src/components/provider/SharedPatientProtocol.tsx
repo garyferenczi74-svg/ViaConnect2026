@@ -14,6 +14,7 @@
 // available" so the permission gating itself is still visible.
 
 import { useEffect, useMemo, useState } from "react";
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -467,8 +468,9 @@ function BioScoreTab({ patientId }: { patientId: string }) {
       )}
 
       <p className="text-[10px] text-white/30 mt-6 text-center max-w-sm mx-auto">
-        Aggregate score only. Individual gamification, streaks, and Helix
-        Rewards data are never shared with providers.
+        {HELIX_REWARDS_ENABLED
+          ? "Aggregate score only. Individual gamification, streaks, and Helix Rewards data are never shared with providers."
+          : "Aggregate score only."}
       </p>
     </div>
   );

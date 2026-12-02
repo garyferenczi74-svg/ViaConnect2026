@@ -31,6 +31,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
 import { CartLineUnavailableBadge } from '@/components/shop/CartLineUnavailableBadge'
 import { useUnavailableCartSkus } from '@/components/shop/useUnavailableCartSkus'
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags'
 import {
     CART_OPEN_EVENT_NAME,
     applyHelix,
@@ -256,7 +257,7 @@ export function CartChrome({ consumerSession = true, userId = null }: CartChrome
                                         <span className="text-white/65">Subtotal</span>
                                         <span className="tabular-nums text-white">{formatPrice(subtotal)}</span>
                                     </div>
-                                    {cart.appliedHelix > 0 && (
+                                    {HELIX_REWARDS_ENABLED && cart.appliedHelix > 0 && (
                                         <div className="flex items-center justify-between text-[#2DA5A0]">
                                             <span className="flex items-center gap-2">
                                                 <span>{cart.appliedHelix} Helix tokens</span>
@@ -308,7 +309,7 @@ export function CartChrome({ consumerSession = true, userId = null }: CartChrome
                                     )}
                                 </div>
 
-                                {consumerSession && (
+                                {HELIX_REWARDS_ENABLED && consumerSession && (
                                     <div className="mt-4 rounded-xl border border-[#2DA5A0]/30 bg-[#2DA5A0]/5 px-3 py-2">
                                         <p className="text-xs text-[#2DA5A0]">
                                             Earn {cart.helixEarnPreview} Helix on this order
@@ -317,6 +318,7 @@ export function CartChrome({ consumerSession = true, userId = null }: CartChrome
                                 )}
 
                                 <div className="mt-4 grid grid-cols-1 gap-2">
+                                    {HELIX_REWARDS_ENABLED && (
                                     <div className="flex gap-2">
                                         <input
                                             type="number"
@@ -337,6 +339,7 @@ export function CartChrome({ consumerSession = true, userId = null }: CartChrome
                                             Apply
                                         </button>
                                     </div>
+                                    )}
                                     <div>
                                         <div className="flex gap-2">
                                             <input

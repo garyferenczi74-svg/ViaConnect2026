@@ -10,6 +10,7 @@ import { MilestoneCreatorForm } from '@/components/body-tracker/manual-input/for
 import { ActivityPerformanceCard } from '@/components/body-tracker/ActivityPerformanceCard';
 import { useCurrentUser } from '@/components/body-tracker/manual-input';
 import { useUserActivityData } from '@/hooks/body-tracker/useUserActivityData';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 const SAMPLE_MILESTONES = [
   {
@@ -59,10 +60,12 @@ function PerformanceCard({ m }: { m: Milestone }) {
         {getMilestoneMessage(m.grade, m.actual_days, m.expected_days)}
       </p>
 
-      <div className="mt-3 flex items-center gap-2 border-t border-white/5 pt-3">
-        <Hexagon className="h-4 w-4" strokeWidth={1.5} style={{ color: m.colors.mid }} />
-        <span className="text-xs font-semibold text-white">+{m.helix_tokens} tokens earned</span>
-      </div>
+      {HELIX_REWARDS_ENABLED && (
+        <div className="mt-3 flex items-center gap-2 border-t border-white/5 pt-3">
+          <Hexagon className="h-4 w-4" strokeWidth={1.5} style={{ color: m.colors.mid }} />
+          <span className="text-xs font-semibold text-white">+{m.helix_tokens} tokens earned</span>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -131,16 +134,18 @@ export default function MilestonesPage() {
       {/* Mobile: single performance card + helix rewards for the selected milestone */}
       <div className="md:hidden space-y-6">
         <PerformanceCard m={m} />
-        <div className="rounded-xl border border-white/[0.08] bg-gradient-to-r from-[#2DA5A0]/10 to-[#B75E18]/10 p-4">
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-white/50">
-            <Star className="h-3.5 w-3.5 text-[#FBBF24]" strokeWidth={1.5} />
-            Helix Rewards
+        {HELIX_REWARDS_ENABLED && (
+          <div className="rounded-xl border border-white/[0.08] bg-gradient-to-r from-[#2DA5A0]/10 to-[#B75E18]/10 p-4">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-white/50">
+              <Star className="h-3.5 w-3.5 text-[#FBBF24]" strokeWidth={1.5} />
+              Helix Rewards
+            </div>
+            <div className="flex items-center gap-2">
+              <Hexagon className="h-4 w-4 text-[#2DA5A0]" strokeWidth={1.5} />
+              <span className="text-sm font-bold text-white">+{m.helix_tokens} tokens earned</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Hexagon className="h-4 w-4 text-[#2DA5A0]" strokeWidth={1.5} />
-            <span className="text-sm font-bold text-white">+{m.helix_tokens} tokens earned</span>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Desktop: all performance cards stacked */}

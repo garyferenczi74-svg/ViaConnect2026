@@ -15,6 +15,7 @@ import {
   Copy,
   Loader2,
 } from 'lucide-react';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 
 interface ConsentPresets {
   consent_share_caq: boolean;
@@ -200,10 +201,12 @@ export default function InvitePatientPage() {
                 checked={presets.consent_share_engagement_score}
                 onChange={(v) => setPresets((p) => ({ ...p, consent_share_engagement_score: v }))}
               />
-              <p className="mt-3 text-[10px] text-white/40">
-                Helix Rewards balances and transactions are never shared with practitioners,
-                regardless of any consent flag.
-              </p>
+              {HELIX_REWARDS_ENABLED && (
+                <p className="mt-3 text-[10px] text-white/40">
+                  Helix Rewards balances and transactions are never shared with practitioners,
+                  regardless of any consent flag.
+                </p>
+              )}
             </section>
           </aside>
         </form>

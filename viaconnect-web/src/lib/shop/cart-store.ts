@@ -29,6 +29,7 @@ import {
     type SyncCartLine,
 } from '@/lib/shop/cart-actions'
 import { serverValidatePromoCode } from '@/lib/shop/promo-actions'
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags'
 
 const CART_STORAGE_KEY = 'viaconnect-shop-cart'
 const HELIX_STORAGE_KEY = 'viaconnect-shop-applied-helix'
@@ -180,6 +181,7 @@ export function clearCart(): void {
 }
 
 export function applyHelix(tokens: number, subtotal: number): boolean {
+    if (!HELIX_REWARDS_ENABLED) return false
     const cap = Math.floor(subtotal * 0.2)
     const safe = Math.max(0, Math.min(cap, Math.floor(tokens)))
     if (safe <= 0) return false
@@ -291,7 +293,7 @@ function summarize(
     const subtotal = lines.reduce((s, l) => s + l.price * l.quantity, 0)
     const itemCount = lines.reduce((s, l) => s + l.quantity, 0)
     const helixCap = Math.floor(subtotal * 0.2)
-    const helixCapped = Math.min(appliedHelix, helixCap)
+    const helixCapped = HELIX_REWARDS_ENABLED ? Math.min(appliedHelix, helixCap) : 0
     const helixDiscount = helixCapped * HELIX_TO_DOLLAR
     let promoDiscount = 0
     if (appliedPromo) {
@@ -305,7 +307,7 @@ function summarize(
     const total = Math.max(0, subtotal - discountTotal)
     // Earn preview: 1 Helix per $1 spent (post-discount). Stub formula;
     // real formula and ledger writes land in Phase F5.
-    const helixEarnPreview = Math.floor(total)
+    const helixEarnPreview = HELIX_REWARDS_ENABLED ? Math.floor(total) : 0
     return {
         lines,
         subtotal,

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Gift } from "lucide-react";
 import { shouldSuggestHelixRewards } from "@/lib/not-found/helix-alias-hint";
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 
 export function HelixAliasHint() {
   const pathname = usePathname() ?? "";
-  if (!shouldSuggestHelixRewards(pathname)) {
+  if (!HELIX_REWARDS_ENABLED || !shouldSuggestHelixRewards(pathname)) {
     return null;
   }
 

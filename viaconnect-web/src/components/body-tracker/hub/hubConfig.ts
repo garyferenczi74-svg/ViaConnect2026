@@ -33,6 +33,7 @@ import {
   FlaskConical,
   type LucideIcon,
 } from "lucide-react";
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 
 export type Accent = "teal" | "orange";
 export type MediaKind = "gradient" | "image" | "video";
@@ -167,7 +168,9 @@ export const SURFACES: SurfaceCard[] = [
   {
     id: "milestones",
     title: "Milestones",
-    description: "Weekly goals you set for yourself, tracked and rewarded through Helix.",
+    description: HELIX_REWARDS_ENABLED
+      ? "Weekly goals you set for yourself, tracked and rewarded through Helix."
+      : "Weekly goals you set for yourself.",
     href: "/body-tracker/milestones",
     icon: Target,
     accent: "orange",

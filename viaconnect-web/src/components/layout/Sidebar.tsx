@@ -1,6 +1,7 @@
 "use client";
 
 import type { IconType } from '@/types/icon';
+import { HELIX_REWARDS_ENABLED } from "@/lib/feature-flags";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -88,7 +89,9 @@ const CONSUMER: PortalConfig = {
     { href: "/supplements", label: "My Supplements", icon: Pill },
     { href: "/body-tracker", label: "My Biology", icon: Activity },
     { href: "/body-tracker/connections", label: "Wearables Data", icon: Activity },
-    { href: "/helix", label: "Helix Rewards", icon: Dna },
+    ...(HELIX_REWARDS_ENABLED
+      ? [{ href: "/helix", label: "Helix Rewards", icon: Dna } satisfies NavItem]
+      : []),
     { href: "/peptide-protocol", label: "Peptide Education", icon: FlaskConical },
     { href: "/plugins", label: "Plugins", icon: Plug },
     { href: "/messages", label: "Connect", icon: MessageSquare },

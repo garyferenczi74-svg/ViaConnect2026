@@ -15,6 +15,7 @@
  *   - CAQ / labs / other real sources must be named when they produced the score
  */
 
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import type {
   AccuracyPill,
   BosNamedContributor,
@@ -235,6 +236,7 @@ export function collectNamedBosContributors(
     'helix_challenges',
   ];
   for (const key of engagementOrder) {
+    if (key === 'helix_challenges' && !HELIX_REWARDS_ENABLED) continue;
     if (key === 'wearable') continue;
     const row = evidence.engagement?.[key];
     if (row && hasRealTimestamp(row.last_engaged_at)) {

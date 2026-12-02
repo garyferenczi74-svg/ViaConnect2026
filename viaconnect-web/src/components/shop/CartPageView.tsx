@@ -25,6 +25,7 @@ import { useMemo, useState } from 'react'
 import { ChevronLeft, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { CartLineUnavailableBadge } from '@/components/shop/CartLineUnavailableBadge'
 import { useUnavailableCartSkus } from '@/components/shop/useUnavailableCartSkus'
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags'
 import {
     applyHelix,
     applyPromo,
@@ -234,7 +235,7 @@ export function CartPageView({
                                         <span className="text-white/65">Subtotal</span>
                                         <span className="tabular-nums text-white">{formatPrice(subtotal)}</span>
                                     </div>
-                                    {cart.appliedHelix > 0 && (
+                                    {HELIX_REWARDS_ENABLED && cart.appliedHelix > 0 && (
                                         <div className="flex items-center justify-between text-[#2DA5A0]">
                                             <span className="flex items-center gap-2">
                                                 <span>{cart.appliedHelix} Helix tokens</span>
@@ -316,7 +317,7 @@ export function CartPageView({
                                     </div>
                                 </div>
 
-                                {consumerSession && (
+                                {HELIX_REWARDS_ENABLED && consumerSession && (
                                     <div className="mt-4 rounded-xl border border-[#2DA5A0]/30 bg-[#2DA5A0]/5 px-3 py-2">
                                         <p className="text-xs text-[#2DA5A0]">
                                             Earn {cart.helixEarnPreview} Helix on this order
@@ -325,6 +326,7 @@ export function CartPageView({
                                 )}
 
                                 <div className="mt-4 grid grid-cols-1 gap-2">
+                                    {HELIX_REWARDS_ENABLED && (
                                     <div className="flex gap-2">
                                         <input
                                             type="number"
@@ -345,6 +347,7 @@ export function CartPageView({
                                             Apply
                                         </button>
                                     </div>
+                                    )}
                                     <div>
                                         <div className="flex gap-2">
                                             <input

@@ -32,3 +32,11 @@ export function isFeatureEnabled(flag: FeatureFlag): boolean {
 }
 
 export { DEFAULTS as FEATURE_FLAG_DEFAULTS };
+
+/**
+ * Temporary shelf for Helix Rewards surfaces and copy.
+ * Flip to `true` and ship a PR to restore nav, routes, pricing bullets, and related UI.
+ * Not env-overridable — change this constant only.
+ */
+export const HELIX_REWARDS_ENABLED = false as const;
+

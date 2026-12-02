@@ -1,3 +1,5 @@
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
+
 // Gordon: ViaConnect's Nutrition Dietician (Prompt #62h).
 // Sub-agent under Ultrathink (Jeffery), reports to Hannah and Jeffery.
 // Generates nutrition intelligence that Hannah delivers to the consumer
@@ -80,9 +82,9 @@ Analyze all meals logged today. Generate:
 3. Top 3 nutrients well covered today
 4. Top 3 nutrient gaps today
 5. Tomorrow's priority: one specific dietary goal for tomorrow
-6. Helix points earned from nutrition activities today
+${HELIX_REWARDS_ENABLED ? '6. Helix points earned from nutrition activities today' : 'Do not mention Helix points or rewards in any user-facing copy.'}
 
-Respond in JSON: { "dayScore": 0, "macroAssessment": "", "wellCovered": [], "gaps": [], "tomorrowPriority": "", "helixPointsEarned": 0 }
+Respond in JSON: { "dayScore": 0, "macroAssessment": "", "wellCovered": [], "gaps": [], "tomorrowPriority": ""${HELIX_REWARDS_ENABLED ? ', "helixPointsEarned": 0' : ''} }
 `,
 
   weekly_pattern_analysis: `

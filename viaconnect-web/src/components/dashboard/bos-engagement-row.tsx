@@ -17,6 +17,7 @@
 // velocity micro line at very narrow widths.
 
 import type { EngagementPill as EngagementPillData } from '@/lib/scoring/types';
+import { HELIX_REWARDS_ENABLED } from '@/lib/feature-flags';
 import { EngagementPill } from './engagement-pill';
 import {
   ENGAGEMENT_ROW_HEADER,
@@ -32,6 +33,10 @@ export interface BOSEngagementRowProps {
 export { ENGAGEMENT_ROW_HEADER, ENGAGEMENT_ROW_DESCRIPTION };
 
 export function BOSEngagementRow({ pills, preCompute = false }: BOSEngagementRowProps) {
+  const visiblePills = HELIX_REWARDS_ENABLED
+    ? pills
+    : pills.filter((pill) => pill.key !== 'helix_challenges');
+
   return (
     <div>
       <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50 sm:text-xs">
@@ -45,7 +50,7 @@ export function BOSEngagementRow({ pills, preCompute = false }: BOSEngagementRow
         aria-label="Daily engagement levers"
         className="mt-3 grid grid-cols-3 gap-2"
       >
-        {pills.map((pill) => (
+        {visiblePills.map((pill) => (
           <li key={pill.key} className="min-w-0">
             <EngagementPill pill={pill} preCompute={preCompute} />
           </li>
