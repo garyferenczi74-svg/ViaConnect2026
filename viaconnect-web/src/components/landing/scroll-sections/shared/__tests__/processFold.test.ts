@@ -134,4 +134,42 @@ describe('process fold', () => {
         expect([3, 4].map(tierIndexForStep)).toEqual([1, 1])
         expect([5, 6].map(tierIndexForStep)).toEqual([2, 2])
     })
+
+    it('shows every assessment step on the mobile timeline and keeps the carousel from 768px', () => {
+        const TIMELINE = src('src/components/landing/scroll-sections/shared/ProcessAssessmentTimelineMobile.tsx')
+        const labels = [
+            'Demographics',
+            'Health History',
+            'Symptoms',
+            'Medications and Supplements',
+            'Lifestyle',
+            'Genetics Upload',
+            'Lab Upload',
+        ]
+        expect(TIMELINE).toContain('data-testid="process-timeline"')
+        expect(TIMELINE).toContain('process-timeline-step-${index}')
+        expect(TIMELINE).toContain('phases.map')
+        expect(labels).toHaveLength(7)
+        for (const label of labels) {
+            expect(STEPS).toContain(label)
+        }
+        expect(TIMELINE).toContain('strokeWidth={1.5}')
+        expect(TIMELINE).toContain('useReducedMotion')
+        expect(TIMELINE).toContain("md:hidden")
+        expect(TIMELINE).not.toMatch(/\bany\b/)
+        expect(STEPS).toContain('ProcessAssessmentTimelineMobile')
+        expect(STEPS).toContain('PROCESS_ASSESSMENT_PHASES')
+        expect(STEPS).toContain('hidden md:block')
+        expect(STEPS).toContain("(min-width: 768px) and (max-width: 999px)")
+        expect(FOLD).toContain('@media (max-width: 767px)')
+        expect(FOLD).toContain('grid-template-rows: 3fr 2fr 2fr')
+        expect(FOLD).toContain('#process .process-tier:nth-child(1)')
+        expect(FOLD).toContain('align-self: center')
+        expect(FOLD).toContain('#process .process-tier:nth-child(1) .pillar-inner')
+        expect(FOLD).toContain('grid-template-areas')
+        expect(FOLD).not.toContain('@media (max-width: 767px) {\n            #features')
+        expect(DESKTOP).toContain('ProcessAssessmentSteps')
+        expect(DESKTOP).toContain('process-tiers')
+        expect(DESKTOP).toContain('process-note')
+    })
 })
