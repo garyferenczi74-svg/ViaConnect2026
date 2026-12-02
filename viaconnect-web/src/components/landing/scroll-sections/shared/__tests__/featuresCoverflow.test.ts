@@ -460,11 +460,11 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html).not.toContain('PLACEHOLDER');
         expect(html).not.toContain('features-coverflow-fill-wellness-analytics');
         expect(html).toContain('features-coverflow-underlay-wellness-analytics');
-        expect(html).toContain('features-coverflow-orbs-wellness-analytics');
+        expect(html).not.toContain('features-coverflow-orbs-wellness-analytics');
         expect(html).toContain('features-coverflow-underlay-genomic-testing');
-        expect(html).toContain('features-coverflow-orbs-genomic-testing');
+        expect(html).not.toContain('features-coverflow-orbs-genomic-testing');
         expect(html).not.toContain('features-coverflow-underlay-daily-logging');
-        expect(html).toContain('features-coverflow-orbs-daily-logging');
+        expect(html).not.toContain('features-coverflow-orbs-daily-logging');
         expect(html).toContain('features-coverflow-video-daily-logging');
         expect(html).toContain('wellness-analytics-bio-score.webp');
         expect(html).toContain('genex360-kit.webp');
@@ -472,7 +472,9 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(html).not.toContain('alt="Precision Genomic Testing"');
         expect(html).not.toContain('alt="Daily Logging"');
         expect(html).not.toContain('alt="Wellness Analytics and Bio Optimization Score"');
-        expect(html).toContain('rgba(26,39,68,0.34)');
+        expect(html).not.toContain('rgba(26,39,68,0.34)');
+        expect(html).not.toContain('rgba(26,39,68,0.22)');
+        expect(html).not.toContain('features-coverflow-orbs-');
         expect(html).toContain('background-size:cover');
         const photo = readFileSync(path.join(root, 'public/images/features/wellness-analytics-bio-score.webp'));
         expect(photo.subarray(0, 4).toString('ascii')).toBe('RIFF');
@@ -497,14 +499,17 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(photoBranch).not.toContain('blur(');
         expect(CAROUSEL).toContain("backgroundSize: 'cover'");
         expect(CAROUSEL).toContain('from-[#1A2744] via-[#224852] to-[#111827]');
-        expect(CAROUSEL).toContain('rgba(26,39,68,0.34)');
-        expect(CAROUSEL).toContain('rgba(34,72,82,0.28)');
-        expect(CAROUSEL).toContain('rgba(17,24,39,0.42)');
-        expect(CAROUSEL).toContain('features-coverflow-orbs-');
-        expect(CAROUSEL).toContain('fill="#2DA5A0"');
-        expect(CAROUSEL).toContain('fill="#76866F"');
-        expect(CAROUSEL).toContain('fill="#06B6D4"');
-        expect(CAROUSEL).toContain('feGaussianBlur');
+        expect(CAROUSEL).not.toContain('rgba(26,39,68,0.34)');
+        expect(CAROUSEL).not.toContain('rgba(34,72,82,0.28)');
+        expect(CAROUSEL).not.toContain('rgba(17,24,39,0.42)');
+        expect(CAROUSEL).not.toContain('rgba(26,39,68,0.22)');
+        expect(CAROUSEL).not.toContain('rgba(22,52,58,0.16)');
+        expect(CAROUSEL).not.toContain('rgba(17,24,39,0.30)');
+        expect(CAROUSEL).not.toContain('features-coverflow-orbs-');
+        expect(CAROUSEL).not.toContain('fill="#2DA5A0"');
+        expect(CAROUSEL).not.toContain('fill="#76866F"');
+        expect(CAROUSEL).not.toContain('fill="#06B6D4"');
+        expect(CAROUSEL).not.toContain('feGaussianBlur');
         expect(DESKTOP).toContain('card.underlayImageSrc');
         expect(DESKTOP).toContain('imageUnderGradient');
         expect(MOBILE).toContain('feature.underlayImageSrc');
@@ -558,8 +563,8 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(CAROUSEL).toContain('node.load()');
         expect(CAROUSEL).toContain('pending.catch');
         expect(CAROUSEL).toContain("objectPosition: item.videoObjectPosition ?? 'center 45%'");
-        expect(CAROUSEL).toContain('features-coverflow-orbs-${item.id}');
-        expect(CAROUSEL).toContain('z-10 h-full w-full');
+        expect(CAROUSEL).not.toContain('features-coverflow-orbs-${item.id}');
+        expect(CAROUSEL).not.toContain('z-10 h-full w-full');
         expect(CAROUSEL).toContain('features-coverflow-poster-');
         expect(DESKTOP).toContain('card.videoMp4Src');
         expect(MOBILE).toContain('feature.videoMp4Src');
@@ -570,10 +575,7 @@ describe('CoverFlowCarousel Features integration', () => {
             }),
         );
         expect(html).toContain('features-coverflow-video-peptide-protocols');
-        expect(html).toContain('features-coverflow-orbs-peptide-protocols');
-        expect(html.indexOf('features-coverflow-orbs-peptide-protocols')).toBeGreaterThan(
-            html.indexOf('features-coverflow-video-peptide-protocols'),
-        );
+        expect(html).not.toContain('features-coverflow-orbs-peptide-protocols');
         expect(html).not.toContain('peptide-education.mp4');
         expect(html).not.toContain('peptide-education.webm');
         expect(CAROUSEL.indexOf('type="video/webm"')).toBeLessThan(CAROUSEL.indexOf('type="video/mp4"'));
@@ -586,10 +588,7 @@ describe('CoverFlowCarousel Features integration', () => {
             expect(videoTag).not.toMatch(/\scontrols[\s=]/);
         }
         expect(html).toContain('features-coverflow-video-daily-logging');
-        expect(html).toContain('features-coverflow-orbs-daily-logging');
-        expect(html.indexOf('features-coverflow-orbs-daily-logging')).toBeGreaterThan(
-            html.indexOf('features-coverflow-video-daily-logging'),
-        );
+        expect(html).not.toContain('features-coverflow-orbs-daily-logging');
         expect(html).toContain('daily-logging-poster.webp');
         expect(html).toContain('features-coverflow-video-three-portal');
         expect(html).toContain('biology-tracking-poster.webp');
@@ -680,9 +679,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(video).not.toContain('object-contain');
         expect(video).toContain('object-position:center center');
         expect(video).not.toContain('features-phone-frame');
-        expect(html.indexOf('features-coverflow-orbs-three-portal')).toBeGreaterThan(
-            html.indexOf('features-coverflow-video-three-portal'),
-        );
+        expect(html).not.toContain('features-coverflow-orbs-three-portal');
         expect(DESKTOP).toContain('card.videoObjectFit');
         expect(MOBILE).toContain('feature.videoObjectFit');
     });
@@ -721,9 +718,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(video).not.toContain('features-phone-frame');
         expect(html).not.toContain('interactions.mp4');
         expect(html).toContain('interactions-poster.webp');
-        expect(html.indexOf('features-coverflow-orbs-interaction-engine')).toBeGreaterThan(
-            html.indexOf('features-coverflow-video-interaction-engine'),
-        );
+        expect(html).not.toContain('features-coverflow-orbs-interaction-engine');
     });
 
     it('loops a muted AI protocols clip with the bottle and face in cover', () => {
@@ -760,9 +755,7 @@ describe('CoverFlowCarousel Features integration', () => {
         expect(video).not.toContain('features-phone-frame');
         expect(html).not.toContain('protocols.mp4');
         expect(html).toContain('protocols-poster.webp');
-        expect(html.indexOf('features-coverflow-orbs-ai-protocols')).toBeGreaterThan(
-            html.indexOf('features-coverflow-video-ai-protocols'),
-        );
+        expect(html).not.toContain('features-coverflow-orbs-ai-protocols');
     });
 
     it('replaces Helix Rewards with a centered Wearables Data clip', () => {

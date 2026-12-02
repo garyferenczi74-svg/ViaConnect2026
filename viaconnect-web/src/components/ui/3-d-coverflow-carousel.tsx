@@ -916,32 +916,6 @@ function CoverFlowCard({
                                         ) : null}
                                     </video>
                                 )}
-                                <span
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 z-[1]"
-                                    style={{
-                                        backgroundImage:
-                                            'linear-gradient(to bottom right, rgba(26,39,68,0.22) 0%, rgba(22,52,58,0.16) 48%, rgba(17,24,39,0.30) 100%)',
-                                    }}
-                                />
-                                <svg
-                                    aria-hidden="true"
-                                    data-testid={`features-coverflow-orbs-${item.id}`}
-                                    className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-                                    viewBox="0 0 640 800"
-                                    preserveAspectRatio="xMidYMid slice"
-                                >
-                                    <defs>
-                                        <filter id={`${item.id}-video-orb-blur`} x="-45%" y="-45%" width="190%" height="190%">
-                                            <feGaussianBlur stdDeviation="26" />
-                                        </filter>
-                                    </defs>
-                                    <g filter={`url(#${item.id}-video-orb-blur)`}>
-                                        <circle cx="150" cy="150" r="150" fill="#2DA5A0" fillOpacity="0.72" />
-                                        <circle cx="520" cy="170" r="120" fill="#06B6D4" fillOpacity="0.68" />
-                                        <circle cx="100" cy="690" r="145" fill="#76866F" fillOpacity="0.7" />
-                                    </g>
-                                </svg>
                             </>
                         ) : item.imageUnderGradient ? (
                             <>
@@ -960,32 +934,6 @@ function CoverFlowCard({
                                         backgroundRepeat: 'no-repeat',
                                     }}
                                 />
-                                <span
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0"
-                                    style={{
-                                        backgroundImage:
-                                            'linear-gradient(to bottom right, rgba(26,39,68,0.34) 0%, rgba(34,72,82,0.28) 48%, rgba(17,24,39,0.42) 100%)',
-                                    }}
-                                />
-                                <svg
-                                    aria-hidden="true"
-                                    data-testid={`features-coverflow-orbs-${item.id}`}
-                                    className="pointer-events-none absolute inset-0 h-full w-full"
-                                    viewBox="0 0 640 800"
-                                    preserveAspectRatio="xMidYMid slice"
-                                >
-                                    <defs>
-                                        <filter id={`${item.id}-orb-blur`} x="-45%" y="-45%" width="190%" height="190%">
-                                            <feGaussianBlur stdDeviation="26" />
-                                        </filter>
-                                    </defs>
-                                    <g filter={`url(#${item.id}-orb-blur)`}>
-                                        <circle cx="150" cy="150" r="150" fill="#2DA5A0" fillOpacity="0.72" />
-                                        <circle cx="520" cy="170" r="120" fill="#06B6D4" fillOpacity="0.68" />
-                                        <circle cx="100" cy="690" r="145" fill="#76866F" fillOpacity="0.7" />
-                                    </g>
-                                </svg>
                             </>
                         ) : (
                             <>
