@@ -9,6 +9,14 @@ export function StickyHeroWrapper({ children }: StickyHeroWrapperProps) {
     return (
         <div className="hero-slot sticky top-0 left-0 z-0 h-screen w-full overflow-hidden">
             <style>{`
+              @media (max-width: 639px) {
+                .hero-slot {
+                  height: 100svh;
+                  height: 100dvh;
+                  max-height: 100dvh;
+                  min-height: 0;
+                }
+              }
               @media (min-width: 1000px) {
                 .hero-slot {
                   position: relative !important;

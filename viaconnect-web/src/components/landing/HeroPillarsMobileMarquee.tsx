@@ -235,7 +235,7 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
   return (
     <div
       ref={rootRef}
-      className="hero-pillar-snap mt-6 w-full sm:hidden"
+      className="hero-pillar-snap mt-6 flex min-h-0 w-full flex-1 flex-col sm:hidden"
       role="region"
       aria-roledescription="carousel"
       aria-label="ViaConnect three step process"
@@ -243,12 +243,15 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
       data-auto-rotate={rotationPaused ? 'paused' : 'on'}
       data-dwell-ms={HERO_PILLAR_DWELL_MS}
     >
-      <style jsx>{`
+      <style>{`
         .hero-pillar-snap-track {
           display: flex;
+          flex: 1 1 auto;
+          align-items: stretch;
           gap: 12px;
           width: 100%;
           max-width: 100vw;
+          min-height: 0;
           overflow-x: auto;
           overflow-y: hidden;
           scroll-snap-type: x mandatory;
@@ -266,6 +269,7 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
         .hero-pillar-snap-slide {
           flex: 0 0 85vw;
           max-width: 85vw;
+          height: 100%;
           scroll-snap-align: center;
           scroll-snap-stop: always;
         }
@@ -291,7 +295,7 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
       </div>
 
       <div
-        className="mt-4 flex items-center justify-center gap-2"
+        className="mt-4 flex shrink-0 items-center justify-center gap-2"
         role="tablist"
         aria-label="Journey steps"
         data-testid="hero-pillars-mobile-dots"
@@ -341,9 +345,10 @@ function SnapPillarCard({
       aria-label={`${pillar.eyebrow}: ${pillar.headline}`}
       tabIndex={0}
       data-testid={`hero-pillar-slide-${realIndex}`}
+      className="flex h-full flex-col"
     >
       <div
-        className="pillar-inner relative flex h-full flex-col justify-center overflow-hidden rounded-[18px] border border-white/[0.06]"
+        className="pillar-inner relative flex h-full flex-col overflow-hidden rounded-[18px] border border-white/[0.06]"
         style={{
           background: `${override.surfaceOverlay}, rgba(30, 48, 84, 0.45)`,
           backdropFilter: 'blur(32px)',
@@ -370,30 +375,21 @@ function SnapPillarCard({
           {pillar.numeral}
         </span>
 
-        <div className="relative z-[2] flex flex-col text-left">
+        <div className="relative z-[2] flex h-full flex-col text-left">
           <span
             aria-label={pillar.ariaChapter}
-            className="font-semibold uppercase"
+            className="pillar-eyebrow font-semibold uppercase tracking-[0.18em]"
             style={{
-              fontSize: 9,
-              marginBottom: 9,
-              letterSpacing: '0.18em',
               color: `rgba(${pillar.accent.rgb}, 0.95)`,
             }}
           >
             {pillar.eyebrow}
           </span>
-          <h3
-            className="pillar-title font-semibold text-white"
-            style={{
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-            }}
-          >
+          <h3 className="pillar-title font-semibold tracking-[-0.02em] text-white">
             {pillar.headline}
           </h3>
           <p
-            className="pillar-body"
+            className="pillar-body flex-1"
             style={{
               color: 'rgba(255,255,255,0.72)',
             }}

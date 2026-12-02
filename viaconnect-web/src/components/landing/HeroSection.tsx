@@ -227,6 +227,98 @@ export function HeroSection({
                       height: 20px !important;
                     }
                   }
+                  /* Mobile only. Grow the numbered journey cards so the CTA
+                     stack sits at the bottom of the viewport. Tablet (sm+)
+                     and desktop are unchanged. */
+                  @media (max-width: 639px) {
+                    .hero-screen,
+                    .hero-fold {
+                      box-sizing: border-box !important;
+                      height: 100svh;
+                      height: 100dvh;
+                      min-height: 100svh;
+                      min-height: 100dvh;
+                      max-height: 100svh;
+                      max-height: 100dvh;
+                    }
+                    .hero-bottom-block {
+                      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] {
+                      flex: 1 1 auto;
+                      min-height: 0;
+                      display: flex;
+                      flex-direction: column;
+                    }
+                    [data-testid="hero-pillars-mobile-track"] {
+                      flex: 1 1 auto;
+                      min-height: 0;
+                      display: flex;
+                      align-items: stretch;
+                    }
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide],
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide] > article,
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
+                      height: 100%;
+                    }
+                    /* Scale the desktop card's typography design (hierarchy,
+                       1.2 title/body, ~89% text fill, top-aligned number in
+                       the top-right, spacing rhythm) to the mobile card
+                       height. Values are card-relative (cqh/cqw) from the
+                       1440 desktop ratios — not desktop pixel sizes. Floors
+                       keep type readable on short phones (375). */
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide] {
+                      container-type: size;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
+                      justify-content: flex-start;
+                      padding: 5.03cqh max(1.125rem, 4.88cqw) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-eyebrow {
+                      font-size: max(0.5625rem, min(4.19cqh, 3.52cqw)) !important;
+                      font-weight: 600 !important;
+                      line-height: 1.5 !important;
+                      letter-spacing: 0.18em !important;
+                      text-transform: uppercase !important;
+                      margin-bottom: max(0.415rem, min(3.35cqh, 2.81cqw)) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-title {
+                      font-size: max(0.9rem, min(7.26cqh, 6.09cqw)) !important;
+                      font-weight: 600 !important;
+                      line-height: 1.2 !important;
+                      letter-spacing: -0.02em !important;
+                      margin-bottom: max(0.415rem, min(3.35cqh, 2.81cqw)) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-body {
+                      font-size: max(0.75rem, min(6.05cqh, 5.08cqw)) !important;
+                      font-weight: 400 !important;
+                      line-height: 1.45 !important;
+                      letter-spacing: normal !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-numeral {
+                      font-size: max(2.425rem, min(19.55cqh, 16.41cqw)) !important;
+                      top: 3.1cqh !important;
+                      right: 4.38cqw !important;
+                    }
+                  }
+                  /* Short phones: the readable type floor plus the desktop
+                     1.45 body line does not fit in the leftover card height.
+                     Tighten vertical gaps so the card can grow; CTAs stay
+                     on screen. Taller phones keep the default gaps. */
+                  @media (max-width: 639px) and (max-height: 700px) {
+                    [data-testid="hero-pillars-mobile-carousel"] {
+                      margin-top: 0.75rem;
+                    }
+                    [data-testid="hero-pillars-mobile-dots"] {
+                      margin-top: 0.5rem;
+                    }
+                    [data-testid="hero-ctas"] {
+                      margin-top: 1.25rem !important;
+                    }
+                    .hero-bottom-block {
+                      padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+                    }
+                  }
                 `}</style>
                 <div className="fixed inset-0 bg-gradient-to-b from-[#0d1225] to-[#141c35] -z-10" />
                 <div className="fixed top-0 right-0 w-[55vw] h-[55vh] bg-[radial-gradient(ellipse_at_top_right,rgba(120,60,180,0.12),transparent_65%)] pointer-events-none -z-10" />
@@ -238,8 +330,8 @@ export function HeroSection({
                         style={{ paddingTop: 'calc(var(--landing-nav-h, 4.75rem) + clamp(8px, calc(1.8vh - 2px), 1.25rem))' }}
                     >
                         <HeroOverlayScrollWrapper>
-                            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 min-[1000px]:h-full min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:items-stretch min-[1000px]:gap-0 min-[1000px]:px-12">
-                                <div className="w-full mx-auto max-w-lg text-center md:max-w-none min-[1000px]:contents min-[1000px]:ml-0 min-[1000px]:text-left">
+                            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 max-sm:h-full max-sm:min-h-0 max-sm:flex-1 min-[1000px]:h-full min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:items-stretch min-[1000px]:gap-0 min-[1000px]:px-12">
+                                <div className="w-full mx-auto max-w-lg text-center md:max-w-none max-sm:flex max-sm:h-full max-sm:min-h-0 max-sm:flex-1 max-sm:flex-col min-[1000px]:contents min-[1000px]:ml-0 min-[1000px]:text-left">
                                     <div aria-hidden="true" className="hero-flex-spacer hidden min-[1000px]:block" />
                                     <h1
                                         data-testid="hero-headline"
