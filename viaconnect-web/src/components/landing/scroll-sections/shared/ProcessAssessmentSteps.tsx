@@ -14,6 +14,7 @@ import {
     nextProcessStep,
     shouldRunProcessAutoplay,
 } from '@/components/landing/scroll-sections/shared/process-step-cycle'
+import { ProcessAssessmentTimelineMobile } from '@/components/landing/scroll-sections/shared/ProcessAssessmentTimelineMobile'
 import { tierIndexForStep } from '@/components/landing/scroll-sections/shared/processTierCards'
 
 interface AutoplayGate {
@@ -159,7 +160,7 @@ export function ProcessAssessmentSteps() {
         const container = containerRef.current
         if (!container || hover.activeIndex === null) return
         if (userScrollRef.current) return
-        if (window.matchMedia('(min-width: 1000px)').matches) return
+        if (!window.matchMedia('(min-width: 768px) and (max-width: 999px)').matches) return
         const slide = container.querySelector<HTMLElement>(`[data-fluid-index="${hover.activeIndex}"]`)
         if (!slide) return
         if (Math.abs(container.scrollLeft - slide.offsetLeft) < 2) return
@@ -176,7 +177,7 @@ export function ProcessAssessmentSteps() {
         if (!container) return
         const onScroll = () => {
             if (programmaticScroll.current) return
-            if (window.matchMedia('(min-width: 1000px)').matches) return
+            if (!window.matchMedia('(min-width: 768px) and (max-width: 999px)').matches) return
             if (!userScrollRef.current) {
                 userScrollRef.current = true
                 setUserScrolling(true)
@@ -211,7 +212,13 @@ export function ProcessAssessmentSteps() {
     const activeDot = hover.activeIndex ?? 0
 
     return (
-        <div data-testid="process-carousel" className="min-w-0">
+        <>
+        <ProcessAssessmentTimelineMobile
+            phases={PROCESS_ASSESSMENT_PHASES}
+            activeIndex={hover.activeIndex}
+            onSelect={(index: number) => selectSlide(index, false)}
+        />
+        <div data-testid="process-carousel" className="min-w-0 hidden md:block">
         <ul
             ref={containerRef}
             data-testid="process-steps"
@@ -317,6 +324,7 @@ export function ProcessAssessmentSteps() {
             </button>
         </div>
         </div>
+        </>
     )
 }
 

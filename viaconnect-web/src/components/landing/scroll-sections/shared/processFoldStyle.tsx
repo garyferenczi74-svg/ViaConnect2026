@@ -243,6 +243,131 @@ export function ProcessFoldStyle() {
               gap: calc(var(--process-circle-label-gap) + var(--process-icon-glow) + 48px * 0.04) !important;
             }
           }
+          /* Phone-only process compose: all 7 steps as a vertical timeline
+             on the left, Tier 1–3 cards on the right, aligned 3+2+2 to the
+             CAQ / labs-prep / genetics+labs step groups. Tablet (768+) and
+             the 1000px desktop fold stay on the existing layout. */
+          @media (max-width: 767px) {
+            #process .process-stack {
+              display: grid;
+              grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+              grid-template-areas:
+                "intro intro"
+                "steps tiers"
+                "note  note";
+              column-gap: 10px;
+              row-gap: 1.25rem;
+              align-items: stretch;
+            }
+            #process .process-intro {
+              grid-area: intro;
+              margin-bottom: 0 !important;
+            }
+            #process .process-steps {
+              grid-area: steps;
+              margin-bottom: 0 !important;
+              min-width: 0;
+              min-height: 32rem;
+            }
+            #process .process-tiers {
+              grid-area: tiers;
+              display: grid !important;
+              grid-template-columns: minmax(0, 1fr) !important;
+              grid-template-rows: 3fr 2fr 2fr;
+              gap: 8px !important;
+              height: 100%;
+              min-width: 0;
+              min-height: 32rem;
+              align-items: stretch;
+            }
+            #process .process-tier {
+              position: relative;
+              display: flex;
+              height: 100%;
+              min-height: 0;
+            }
+            #process .process-tier::before {
+              content: "";
+              position: absolute;
+              left: -10px;
+              top: 50%;
+              width: 8px;
+              height: 1px;
+              transform: translateY(-50%);
+              opacity: 0.55;
+              pointer-events: none;
+              box-shadow: 0 0 6px currentColor;
+            }
+            #process .process-tier:nth-child(1)::before {
+              background: #5ca300;
+              color: #5ca300;
+            }
+            #process .process-tier:nth-child(2)::before {
+              background: #2DA5A0;
+              color: #2DA5A0;
+            }
+            #process .process-tier:nth-child(3)::before {
+              background: #E27A2C;
+              color: #E27A2C;
+            }
+            #process .process-note {
+              grid-area: note;
+              margin-bottom: 0 !important;
+            }
+            #process .process-mobile-timeline {
+              display: grid;
+              grid-template-rows: repeat(7, minmax(0, 1fr));
+              height: 100%;
+              min-height: 0;
+              padding-left: 2px;
+            }
+            #process .process-mobile-timeline-line {
+              top: 1.15rem;
+              bottom: 1.15rem;
+              left: 17px;
+              width: 2px;
+              border-radius: 999px;
+              background: linear-gradient(
+                to bottom,
+                #5ca300 0%,
+                #5ca300 42.8%,
+                #2DA5A0 43%,
+                #2DA5A0 71.2%,
+                #E27A2C 71.4%,
+                #E27A2C 100%
+              );
+              box-shadow:
+                0 0 10px rgba(45, 165, 160, 0.4),
+                0 0 6px rgba(92, 163, 0, 0.28);
+              opacity: 0.9;
+            }
+            #process .process-tiers .pillar-inner {
+              min-height: 0 !important;
+              padding: 8px 10px !important;
+            }
+            #process .process-tiers .pillar-numeral {
+              font-size: 1.75rem !important;
+              right: 0 !important;
+              top: 0 !important;
+            }
+            #process .process-tiers .pillar-eyebrow {
+              font-size: 10px !important;
+              margin-bottom: 2px !important;
+            }
+            #process .process-tiers .pillar-detail {
+              font-size: 11px !important;
+              margin-bottom: 2px !important;
+            }
+            #process .process-tiers .pillar-title {
+              font-size: 13px !important;
+              line-height: 1.2 !important;
+              margin-bottom: 4px !important;
+            }
+            #process .process-tiers .pillar-body {
+              font-size: 12px !important;
+              line-height: 1.35 !important;
+            }
+          }
           #process .process-icon {
             transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease, transform 300ms ease;
           }
@@ -261,6 +386,8 @@ export function ProcessFoldStyle() {
             #process .process-icon,
             #process .process-label,
             #process .process-step-row,
+            #process .process-mobile-timeline,
+            #process .process-mobile-timeline-step,
             #process .pillar-inner,
             #process .pillar-numeral {
               transition: none !important;
