@@ -8,6 +8,7 @@ import { SECTION_IDS, TAGLINES } from '../shared/sectionConstants'
 import { GenomicsFoldStyle } from '../shared/genomicsFoldStyle'
 import { GenomicsPanelCard, pointerIsFine } from '../shared/GenomicsPanelCard'
 import { GENOMICS_PANELS } from '../shared/genomicsPanels'
+import { GenomicsPanelsMobileCarousel } from '../shared/GenomicsPanelsMobileCarousel'
 
 export function GenomicsSectionDesktop() {
     const [openName, setOpenName] = useState<string | null>(null)
@@ -44,9 +45,11 @@ export function GenomicsSectionDesktop() {
                     </p>
                 </motion.div>
 
+                <GenomicsPanelsMobileCarousel />
+
                 <div
                     data-testid="genomics-panels"
-                    className="genomics-panels grid grid-cols-1 sm:grid-cols-2 min-[1000px]:grid-cols-3 gap-4 md:gap-6 mb-8"
+                    className="genomics-panels hidden sm:grid grid-cols-1 sm:grid-cols-2 min-[1000px]:grid-cols-3 gap-4 md:gap-6 mb-8"
                 >
                     {GENOMICS_PANELS.map((panel, i) => (
                         <motion.div
