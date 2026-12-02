@@ -274,13 +274,34 @@ export function HeroSection({
                       justify-content: flex-start;
                       padding: 5.03cqh max(1.125rem, 4.88cqw) !important;
                     }
+                    /* Eyebrow stays top-left. Title + body are optically
+                       centered on the card. Symmetric padding equal to the
+                       eyebrow block plus a 12px gap keeps the center from
+                       shifting and prevents a collision. */
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-stack {
+                      --pillar-eyebrow-block: calc(max(0.5625rem, min(4.19cqh, 3.52cqw)) * 1.5);
+                      display: grid;
+                      height: 100%;
+                      min-height: 0;
+                      box-sizing: border-box;
+                      padding-top: calc(var(--pillar-eyebrow-block) + 12px);
+                      padding-bottom: calc(var(--pillar-eyebrow-block) + 12px);
+                    }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-eyebrow {
+                      position: absolute;
+                      top: 0;
+                      left: 0;
+                      z-index: 3;
                       font-size: max(0.5625rem, min(4.19cqh, 3.52cqw)) !important;
                       font-weight: 600 !important;
                       line-height: 1.5 !important;
                       letter-spacing: 0.18em !important;
                       text-transform: uppercase !important;
-                      margin-bottom: max(0.415rem, min(3.35cqh, 2.81cqw)) !important;
+                      margin-bottom: 0 !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-copy {
+                      align-self: center;
+                      width: 100%;
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-title {
                       font-size: max(0.9rem, min(7.26cqh, 6.09cqw)) !important;
