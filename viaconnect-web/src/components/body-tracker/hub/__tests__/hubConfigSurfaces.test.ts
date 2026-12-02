@@ -59,4 +59,30 @@ describe('hub SURFACES (210j consolidation)', () => {
       /lg:col-span-4/,
     );
   });
+
+  it('locks explicit lg row and column starts so auto-placement cannot drift', () => {
+    expect(SURFACES.find((s) => s.id === 'dashboard')?.gridClass).toMatch(
+      /lg:col-start-1/,
+    );
+    expect(SURFACES.find((s) => s.id === 'dashboard')?.gridClass).toMatch(
+      /lg:row-start-1/,
+    );
+    expect(SURFACES.find((s) => s.id === 'composition')?.gridClass).toMatch(
+      /lg:col-start-9/,
+    );
+    expect(SURFACES.find((s) => s.id === 'composition')?.gridClass).toMatch(
+      /lg:row-start-1/,
+    );
+    expect(SURFACES.find((s) => s.id === 'progress')?.gridClass).toMatch(
+      /lg:col-start-9/,
+    );
+    expect(SURFACES.find((s) => s.id === 'progress')?.gridClass).toMatch(
+      /lg:row-start-2/,
+    );
+    for (const id of ['weight', 'milestones', 'metabolic', 'hormones'] as const) {
+      expect(SURFACES.find((s) => s.id === id)?.gridClass).toMatch(
+        /lg:row-start-3/,
+      );
+    }
+  });
 });

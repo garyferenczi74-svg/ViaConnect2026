@@ -12,10 +12,12 @@
 //   Mobile: single column, source order.
 //   Tablet (md): two columns; Dashboard spans both; remaining cards
 //     take one (Weight / Milestones / Metabolic / Hormones = 2x2).
-//   Desktop (lg): twelve columns, auto rows ~180px. Dashboard featured
-//     at col span 8 / row span 2; Body Composition + Progress stack on
-//     the right at col span 4; Weight + Milestones + Metabolic + Hormones
-//     form an equal four-card row at col span 3 each.
+//   Desktop (lg): twelve columns, three explicit rows
+//     minmax(260px, 1fr) / minmax(260px, 1fr) / minmax(240px, auto),
+//     with the same gap token as the outer stack (gap-4 md:gap-5).
+//     Dashboard featured at col span 8 / row span 2; Body Composition
+//     + Progress stack on the right at col span 4; Weight + Milestones
+//     + Metabolic + Hormones form an equal four-card row at col span 3 each.
 
 import Link from 'next/link';
 import { FlaskConical, ArrowRight } from 'lucide-react';
@@ -62,7 +64,7 @@ export function BodyTrackerHub() {
 
       {/* Surface bento grid (221C: four-card bottom row on 12-col desktop). */}
       <div
-        className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-3.5 lg:grid-cols-12 lg:auto-rows-[180px] lg:gap-[14px]"
+        className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-12 lg:grid-rows-[minmax(260px,1fr)_minmax(260px,1fr)_minmax(240px,auto)] lg:gap-5"
         aria-label="Body Tracker surfaces"
       >
         {SURFACES.map((surface) => (
