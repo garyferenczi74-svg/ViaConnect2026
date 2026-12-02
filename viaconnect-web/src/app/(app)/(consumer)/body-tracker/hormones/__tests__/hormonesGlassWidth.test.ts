@@ -75,4 +75,11 @@ describe('Hormones glass and width', () => {
     expect(cardCopy(page)).not.toMatch(/text-white\/(40|45|50|55|60|65|70)\b/);
     expect(card).not.toMatch(/text-white\/(40|45|50|55|60|65|70)\b/);
   });
+
+  it('uses consumer-safe empty copy on the Education track card', () => {
+    expect(page).toContain('Hormone education articles are on the way. Check back soon.');
+    expect(page).not.toContain('Marshall consumer_safe review');
+    expect(page).not.toContain('flagship drafts remain blocked on consumer surfaces');
+  });
+
 });

@@ -369,8 +369,7 @@ function ReportView({
         <h3 className="font-medium">Education track</h3>
         {report.education_track.length === 0 ? (
           <p className="mt-2 text-sm text-white/80">
-            Hormone education entries are awaiting Marshall consumer_safe review
-            (flagship drafts remain blocked on consumer surfaces).
+            Hormone education articles are on the way. Check back soon.
           </p>
         ) : (
           <ul className="mt-2 space-y-3 text-sm">
