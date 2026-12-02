@@ -334,27 +334,7 @@ function SnapPillarCard({
           WebkitBackdropFilter: 'blur(32px)',
         }}
       >
-        <span
-          aria-hidden="true"
-          className="pillar-numeral pointer-events-none absolute z-[1] select-none font-bold leading-none"
-          style={
-            {
-              letterSpacing: '-0.06em',
-              color: 'transparent',
-              WebkitTextStroke: `1px ${override.numeralStroke}`,
-              paintOrder: 'stroke fill',
-              textRendering: 'geometricPrecision',
-              WebkitFontSmoothing: 'antialiased',
-              MozOsxFontSmoothing: 'grayscale',
-              isolation: 'isolate',
-              transform: 'translateZ(0)',
-            } as CSSProperties
-          }
-        >
-          {pillar.numeral}
-        </span>
-
-        <div className="pillar-stack relative z-[2] flex h-full min-h-0 flex-col text-left">
+        <div className="pillar-heading-row">
           <span
             aria-label={pillar.ariaChapter}
             className="pillar-eyebrow font-semibold uppercase tracking-[0.18em]"
@@ -364,6 +344,28 @@ function SnapPillarCard({
           >
             {pillar.eyebrow}
           </span>
+          <span
+            aria-hidden="true"
+            className="pillar-numeral pointer-events-none z-[1] select-none font-bold leading-none"
+            style={
+              {
+                letterSpacing: '-0.06em',
+                color: 'transparent',
+                WebkitTextStroke: `1px ${override.numeralStroke}`,
+                paintOrder: 'stroke fill',
+                textRendering: 'geometricPrecision',
+                WebkitFontSmoothing: 'antialiased',
+                MozOsxFontSmoothing: 'grayscale',
+                isolation: 'isolate',
+                transform: 'translateZ(0)',
+              } as CSSProperties
+            }
+          >
+            {pillar.numeral}
+          </span>
+        </div>
+
+        <div className="pillar-stack relative z-[2] flex h-full min-h-0 flex-col text-left">
           <div className="pillar-copy">
             <h3 className="pillar-title font-semibold tracking-[-0.02em] text-white">
               {pillar.headline}
