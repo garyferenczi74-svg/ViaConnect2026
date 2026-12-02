@@ -50,9 +50,9 @@ describe('390 + 1280 waitlist honesty surfaces', () => {
     expect(desktop).toContain('md:pb-8');
     expect(mobile).toContain('CoverFlowCarousel');
     expect(desktop).toContain('CoverFlowCarousel');
-    expect(math).toContain('h-[288px]');
+    expect(math).toContain('h-[392px]');
     expect(math).toContain('md:h-[540px]');
-    expect(math).toContain('w-[196px]');
+    expect(math).toContain('w-[257px]');
     expect(math).toContain('md:w-[360px]');
     expect(math).toContain('lg:w-[420px]');
     expect(math).toContain('lg:h-[620px]');

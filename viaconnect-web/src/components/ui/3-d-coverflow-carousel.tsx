@@ -68,9 +68,9 @@ export interface CoverFlowCarouselItem {
     /** cover crops the frame. contain keeps every pixel on the dark card fill. */
     videoObjectFit?: 'cover' | 'contain'
     /**
-     * Below 640px the card is wider than this portrait clip, so cover would
-     * crop the phone. The frame is 132% of the media height and centered,
-     * which keeps the phone and trims only the kitchen.
+     * Marks the daily-logging portrait clip. Below 640px the card is already
+     * 3:4, so the frame fills with object-cover. The 640px+ card is wider,
+     * and the CSS frame scales the phone so the kitchen is cropped instead.
      */
     videoPhoneFrame?: boolean
 }
@@ -565,13 +565,49 @@ export function CoverFlowCarousel({
                 height: 1em !important;
               }
               @media (max-width: 639px) {
-                [data-testid^="features-coverflow-card-"][data-active="true"] {
-                  width: min(82vw, 320px) !important;
+                #features {
+                  overflow-x: clip;
                 }
-                .features-detail-panel { padding-top: 14px !important; }
+                [data-testid="features-coverflow"] [aria-roledescription="carousel"] {
+                  height: calc(min(66vw, 272px) * 4 / 3 + 48px) !important;
+                }
+                [data-testid^="features-coverflow-card-"] {
+                  width: min(66vw, 272px) !important;
+                  height: calc(min(66vw, 272px) * 4 / 3) !important;
+                }
+                .features-card-title {
+                  font-size: 13px !important;
+                  line-height: 1.25 !important;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 2;
+                  -webkit-box-orient: vertical;
+                  overflow: hidden;
+                }
+                .features-card-title-bar {
+                  padding: 0.4rem 0.7rem !important;
+                }
+                [data-testid^="features-coverflow-card-"][data-active="false"] .features-card-title,
+                [data-testid^="features-coverflow-card-"][data-active="false"] .features-card-title-bar button {
+                  opacity: 0;
+                }
+                .features-detail-panel {
+                  padding: 10px 12px 16px !important;
+                }
+                .features-detail-hook {
+                  font-size: clamp(16px, 7.2cqi, 20px) !important;
+                  margin: 0 0 10px !important;
+                  padding-top: 2px !important;
+                }
                 .features-detail-body,
                 .features-detail-highlights li {
-                  font-size: clamp(14px, 4.5vw, 17px) !important;
+                  font-size: 13px !important;
+                  line-height: 1.4 !important;
+                }
+                .features-detail-highlights {
+                  margin-top: 12px !important;
+                }
+                [data-testid="features-coverflow-underlay-genomic-testing"] {
+                  background-position: center 38% !important;
                 }
               }
               [data-open="true"] .features-card-shell {
@@ -601,15 +637,14 @@ export function CoverFlowCarousel({
               }
               @media (max-width: 639px) {
                 .features-phone-frame {
-                  inset: auto !important;
-                  top: 50% !important;
-                  left: 50% !important;
-                  width: auto !important;
-                  height: 132% !important;
+                  inset: 0 !important;
+                  width: 100% !important;
+                  height: 100% !important;
                   max-width: none !important;
-                  aspect-ratio: 784 / 1168;
-                  transform: translate(-50%, -50%);
+                  aspect-ratio: auto;
+                  transform: none;
                   object-fit: cover;
+                  object-position: center center;
                 }
               }
             `}</style>
