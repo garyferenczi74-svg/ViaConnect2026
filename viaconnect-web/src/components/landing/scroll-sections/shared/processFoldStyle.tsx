@@ -286,6 +286,22 @@ export function ProcessFoldStyle() {
               height: 100%;
               min-height: 0;
             }
+            /* Tier 1: shrink to the card text and centre it in the
+               steps 1–3 span. Tiers 2 and 3 keep stretching with their
+               step groups. The tick stays at 50% of the card, so it
+               moves with this centred height. */
+            #process .process-tier:nth-child(1) {
+              height: auto;
+              align-self: center;
+              /* The 8px tier gaps shorten the 3fr cell vs steps 1–3.
+                 1.5/7 * 16px recentres the card on the node 1–3 midpoint. */
+              transform: translateY(calc(16px * 1.5 / 7));
+            }
+            #process .process-tier:nth-child(1) .pillar-card,
+            #process .process-tier:nth-child(1) .pillar-inner {
+              height: auto !important;
+              min-height: 0 !important;
+            }
             #process .process-tier::before {
               content: "";
               position: absolute;
