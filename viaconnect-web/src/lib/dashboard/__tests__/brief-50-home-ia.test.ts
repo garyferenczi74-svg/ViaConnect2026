@@ -157,9 +157,7 @@ describe('Brief 50 desktop Home uses the same IA as mobile', () => {
     expect(CARD_SRC.indexOf('<MorningChipGrid')).toBeLessThan(
       CARD_SRC.indexOf('hannahBos.result.chips'),
     );
-    expect(CARD_SRC.indexOf('hannahBos.result.chips')).toBeLessThan(
-      CARD_SRC.indexOf('<HabitSleepPair'),
-    );
+    expect(CARD_SRC).not.toContain('HabitSleepPair');
     expect((CARD_SRC.match(/<MorningChipGrid/g) ?? []).length).toBe(1);
     expect(CTA_SRC).toContain('data-cta-kind="action"');
     expect(CTA_SRC).toContain('data-cta-kind="empty"');
