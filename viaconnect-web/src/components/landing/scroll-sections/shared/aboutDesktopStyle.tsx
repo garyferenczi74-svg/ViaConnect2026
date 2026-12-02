@@ -22,12 +22,7 @@ export function AboutDesktopStyle() {
               font-size: clamp(3.25rem, 4.2vw, 4.5rem) !important;
               line-height: 1.06 !important;
               max-width: none !important;
-              margin-bottom: clamp(20px, 2.4vh, 36px) !important;
-            }
-            #about .about-lead {
-              font-size: clamp(1.2rem, 1.35vw, 1.5rem) !important;
-              line-height: 1.55 !important;
-              max-width: 64rem !important;
+              margin-bottom: 0 !important;
             }
             #about .about-team {
               max-width: none !important;

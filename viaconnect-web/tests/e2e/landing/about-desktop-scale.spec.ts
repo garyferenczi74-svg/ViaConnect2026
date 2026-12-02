@@ -3,9 +3,9 @@
 import { expect, test } from '@playwright/test'
 
 const LOCKED = [
-  { width: 1007, height: 520, heading: 48, lead: 18 },
-  { width: 768, height: 1024, heading: 48, lead: 18 },
-  { width: 390, height: 844, heading: 30, lead: 18 },
+  { width: 1007, height: 520, heading: 48 },
+  { width: 768, height: 1024, heading: 48 },
+  { width: 390, height: 844, heading: 30 },
 ] as const
 
 async function openAbout(page: import('@playwright/test').Page) {
@@ -31,17 +31,17 @@ test.describe('about desktop scale', () => {
       await openAbout(page)
       const measured = await page.evaluate(() => {
         const heading = getComputedStyle(document.querySelector('#about h2') as Element).fontSize
-        const lead = getComputedStyle(document.querySelector('#about .about-lead') as Element).fontSize
         const bio = getComputedStyle(document.querySelector('#about .about-bio') as Element).fontSize
+        const lead = document.querySelector('#about .about-lead')
         return {
           heading: parseFloat(heading),
-          lead: parseFloat(lead),
           bio: parseFloat(bio),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
+          hasLead: !!lead,
         }
       })
       expect(measured.heading).toBe(viewport.heading)
-      expect(measured.lead).toBe(viewport.lead)
+      expect(measured.hasLead).toBe(false)
       expect(measured.bio).toBe(14)
       expect(measured.overflow).toBeLessThanOrEqual(1)
     })
@@ -57,14 +57,14 @@ test.describe('about desktop scale', () => {
       await openAbout(page)
       const measured = await page.evaluate(() => {
         const heading = document.querySelector('#about h2') as HTMLElement
-        const lead = document.querySelector('#about .about-lead') as HTMLElement
+        const lead = document.querySelector('#about .about-lead')
         const card = document.querySelector('#about .about-card') as HTMLElement
         const bio = document.querySelector('#about .about-bio') as HTMLElement
         const quote = document.querySelector('#about .about-quote-text') as HTMLElement
         return {
           heading: parseFloat(getComputedStyle(heading).fontSize),
           headingW: heading.getBoundingClientRect().width,
-          lead: parseFloat(getComputedStyle(lead).fontSize),
+          hasLead: !!lead,
           cardW: card.getBoundingClientRect().width,
           bio: parseFloat(getComputedStyle(bio).fontSize),
           quote: parseFloat(getComputedStyle(quote).fontSize),
@@ -73,7 +73,7 @@ test.describe('about desktop scale', () => {
         }
       })
       expect(measured.heading, `${viewport.width} heading`).toBeGreaterThan(48)
-      expect(measured.lead, `${viewport.width} lead`).toBeGreaterThan(18)
+      expect(measured.hasLead, `${viewport.width} lead removed`).toBe(false)
       expect(measured.bio, `${viewport.width} bio`).toBeGreaterThanOrEqual(16)
       const name = await page.locator('#about .about-name').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
       const nameLine = await page.locator('#about .about-name').first().evaluate((el) => parseFloat(getComputedStyle(el).lineHeight))
