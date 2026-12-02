@@ -252,7 +252,7 @@ export function HeroPillars() {
       `}</style>
 
       {/* Mobile: Prompt 220 revised auto-rotating scroll-snap carousel
-          (dwell HERO_PILLAR_DWELL_MS; swipe/dots reset timer). Desktop: static grid. */}
+          (dwell HERO_PILLAR_DWELL_MS; swipe resets timer). Desktop: static grid. */}
       <HeroPillarsMobileMarquee pillars={PILLARS} />
 
       {/* Tablet stays two columns. Three columns from 1000px, same switch as the nav. */}

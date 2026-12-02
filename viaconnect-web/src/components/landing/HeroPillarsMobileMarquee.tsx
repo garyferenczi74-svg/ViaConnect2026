@@ -6,7 +6,8 @@
  * Root cause (pre-220): continuous CSS marquee with overflow:hidden; touch only
  * paused animation; cards 02/03 unreachable by swipe or rotation.
  * 220 first pass: snap + swipe + dots, no auto-advance.
- * 220 revised: auto-rotate (primary), swipe/dots as supplements that reset the timer.
+ * 220 revised: auto-rotate (primary), swipe as a supplement that resets the timer.
+ * Pagination dots are hidden; position is announced with aria-live.
  *
  * Desktop: HeroPillars grid (sm+) is static; no rotation there.
  * No carousel library. No package.json changes.
@@ -150,7 +151,7 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
     [n, reducedMotion, syncActiveFromScroll],
   )
 
-  // Scroll listener: sync dots; user pan resets timer.
+  // Scroll listener: sync active index; user pan resets timer.
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
@@ -228,9 +229,7 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
     setTimerEpoch((e) => e + 1)
   }
 
-  const onDotClick = (i: number) => {
-    goTo(i, { fromUser: true, smooth: !reducedMotion })
-  }
+  const activePillar = pillars[active]
 
   return (
     <div
@@ -289,43 +288,21 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
             className="hero-pillar-snap-slide"
             data-pillar-slide={cardIdx}
           >
-            <SnapPillarCard pillar={pillar} realIndex={cardIdx} />
+            <SnapPillarCard pillar={pillar} realIndex={cardIdx} total={n} />
           </div>
         ))}
       </div>
 
-      <div
-        className="mt-4 flex shrink-0 items-center justify-center gap-2"
-        role="tablist"
-        aria-label="Journey steps"
-        data-testid="hero-pillars-mobile-dots"
-      >
-        {pillars.map((pillar, i) => {
-          const isActive = i === active
-          return (
-            <button
-              key={pillar.numeral}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-label={`Go to step ${i + 1}`}
-              data-testid={`hero-pillars-dot-${i}`}
-              data-active={isActive ? 'true' : 'false'}
-              onClick={() => onDotClick(i)}
-              className="flex h-11 min-h-[44px] min-w-[44px] items-center justify-center"
-            >
-              <span
-                className="block h-2 w-2 rounded-full transition-colors"
-                style={{
-                  background: isActive
-                    ? '#2DA5A0'
-                    : 'rgba(255,255,255,0.28)',
-                }}
-              />
-            </button>
-          )
-        })}
-      </div>
+      {activePillar ? (
+        <p
+          className="sr-only"
+          aria-live="polite"
+          aria-atomic="true"
+          data-testid="hero-pillars-mobile-status"
+        >
+          {`${activePillar.eyebrow}: ${activePillar.headline}, ${active + 1} of ${n}`}
+        </p>
+      ) : null}
     </div>
   )
 }
@@ -333,16 +310,18 @@ export function HeroPillarsMobileMarquee({ pillars }: Props) {
 function SnapPillarCard({
   pillar,
   realIndex,
+  total,
 }: {
   pillar: PillarData
   realIndex: number
+  total: number
 }) {
   const override = getMobileOverride(realIndex)
   return (
     <article
       role="group"
       aria-roledescription="slide"
-      aria-label={`${pillar.eyebrow}: ${pillar.headline}`}
+      aria-label={`${pillar.eyebrow}: ${pillar.headline}, ${realIndex + 1} of ${total}`}
       tabIndex={0}
       data-testid={`hero-pillar-slide-${realIndex}`}
       className="flex h-full flex-col"

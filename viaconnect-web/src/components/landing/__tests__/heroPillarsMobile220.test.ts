@@ -33,14 +33,18 @@ describe('Prompt 220 HeroPillars mobile carousel', () => {
     expect(src).not.toMatch(/animation:\s*hero-pillar-marquee/);
   });
 
-  it('has pagination dots with aria-labels and teal active', () => {
+  it('hides pagination dots and announces slide position', () => {
     const src = readFileSync(
       join(root, 'src/components/landing/HeroPillarsMobileMarquee.tsx'),
       'utf8',
     );
-    expect(src).toMatch(/Go to step/);
-    expect(src).toMatch(/#2DA5A0/);
-    expect(src).toMatch(/hero-pillars-mobile-dots/);
+    expect(src).not.toMatch(/hero-pillars-mobile-dots/);
+    expect(src).not.toMatch(/hero-pillars-dot-/);
+    expect(src).not.toMatch(/Go to step/);
+    expect(src).toMatch(/aria-live="polite"/);
+    expect(src).toMatch(/hero-pillars-mobile-status/);
+    expect(src).toMatch(/\$\{active \+ 1\} of \$\{n\}/);
+    expect(src).toMatch(/\$\{realIndex \+ 1\} of \$\{total\}/);
   });
 
   it('desktop grid remains sm:grid and mobile carousel sm:hidden (no desktop rotation)', () => {

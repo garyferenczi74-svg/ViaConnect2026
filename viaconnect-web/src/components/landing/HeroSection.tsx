@@ -309,9 +309,6 @@ export function HeroSection({
                     [data-testid="hero-pillars-mobile-carousel"] {
                       margin-top: 0.75rem;
                     }
-                    [data-testid="hero-pillars-mobile-dots"] {
-                      margin-top: 0.5rem;
-                    }
                     [data-testid="hero-ctas"] {
                       margin-top: 1.25rem !important;
                     }
