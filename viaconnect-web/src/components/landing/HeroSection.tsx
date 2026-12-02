@@ -261,8 +261,62 @@ export function HeroSection({
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
                       height: 100%;
                     }
+                    /* Scale the desktop card's typography design (hierarchy,
+                       1.2 title/body, ~89% text fill, top-aligned number in
+                       the top-right, spacing rhythm) to the mobile card
+                       height. Values are card-relative (cqh/cqw) from the
+                       1440 desktop ratios — not desktop pixel sizes. Floors
+                       keep type readable on short phones (375). */
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide] {
+                      container-type: size;
+                    }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
-                      padding: clamp(16px, 3vh, 32px) clamp(14px, 4vw, 22px) !important;
+                      justify-content: flex-start;
+                      padding: 5.03cqh max(1.125rem, 4.88cqw) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-eyebrow {
+                      font-size: max(0.5625rem, min(4.19cqh, 3.52cqw)) !important;
+                      font-weight: 600 !important;
+                      line-height: 1.5 !important;
+                      letter-spacing: 0.18em !important;
+                      text-transform: uppercase !important;
+                      margin-bottom: max(0.415rem, min(3.35cqh, 2.81cqw)) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-title {
+                      font-size: max(0.9rem, min(7.26cqh, 6.09cqw)) !important;
+                      font-weight: 600 !important;
+                      line-height: 1.2 !important;
+                      letter-spacing: -0.02em !important;
+                      margin-bottom: max(0.415rem, min(3.35cqh, 2.81cqw)) !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-body {
+                      font-size: max(0.75rem, min(6.05cqh, 5.08cqw)) !important;
+                      font-weight: 400 !important;
+                      line-height: 1.45 !important;
+                      letter-spacing: normal !important;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-numeral {
+                      font-size: max(2.425rem, min(19.55cqh, 16.41cqw)) !important;
+                      top: 3.1cqh !important;
+                      right: 4.38cqw !important;
+                    }
+                  }
+                  /* Short phones: the readable type floor plus the desktop
+                     1.45 body line does not fit in the leftover card height.
+                     Tighten vertical gaps so the card can grow; CTAs stay
+                     on screen. Taller phones keep the default gaps. */
+                  @media (max-width: 639px) and (max-height: 700px) {
+                    [data-testid="hero-pillars-mobile-carousel"] {
+                      margin-top: 0.75rem;
+                    }
+                    [data-testid="hero-pillars-mobile-dots"] {
+                      margin-top: 0.5rem;
+                    }
+                    [data-testid="hero-ctas"] {
+                      margin-top: 1.25rem !important;
+                    }
+                    .hero-bottom-block {
+                      padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
                     }
                   }
                 `}</style>

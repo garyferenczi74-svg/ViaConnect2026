@@ -348,7 +348,7 @@ function SnapPillarCard({
       className="flex h-full flex-col"
     >
       <div
-        className="pillar-inner relative flex h-full flex-col justify-center overflow-hidden rounded-[18px] border border-white/[0.06]"
+        className="pillar-inner relative flex h-full flex-col overflow-hidden rounded-[18px] border border-white/[0.06]"
         style={{
           background: `${override.surfaceOverlay}, rgba(30, 48, 84, 0.45)`,
           backdropFilter: 'blur(32px)',
@@ -375,30 +375,21 @@ function SnapPillarCard({
           {pillar.numeral}
         </span>
 
-        <div className="relative z-[2] flex flex-col text-left">
+        <div className="relative z-[2] flex h-full flex-col text-left">
           <span
             aria-label={pillar.ariaChapter}
-            className="font-semibold uppercase"
+            className="pillar-eyebrow font-semibold uppercase tracking-[0.18em]"
             style={{
-              fontSize: 9,
-              marginBottom: 9,
-              letterSpacing: '0.18em',
               color: `rgba(${pillar.accent.rgb}, 0.95)`,
             }}
           >
             {pillar.eyebrow}
           </span>
-          <h3
-            className="pillar-title font-semibold text-white"
-            style={{
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-            }}
-          >
+          <h3 className="pillar-title font-semibold tracking-[-0.02em] text-white">
             {pillar.headline}
           </h3>
           <p
-            className="pillar-body"
+            className="pillar-body flex-1"
             style={{
               color: 'rgba(255,255,255,0.72)',
             }}
