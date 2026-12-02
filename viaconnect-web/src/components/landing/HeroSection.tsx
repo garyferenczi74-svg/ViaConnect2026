@@ -227,6 +227,44 @@ export function HeroSection({
                       height: 20px !important;
                     }
                   }
+                  /* Mobile only. Grow the numbered journey cards so the CTA
+                     stack sits at the bottom of the viewport. Tablet (sm+)
+                     and desktop are unchanged. */
+                  @media (max-width: 639px) {
+                    .hero-screen,
+                    .hero-fold {
+                      box-sizing: border-box !important;
+                      height: 100svh;
+                      height: 100dvh;
+                      min-height: 100svh;
+                      min-height: 100dvh;
+                      max-height: 100svh;
+                      max-height: 100dvh;
+                    }
+                    .hero-bottom-block {
+                      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] {
+                      flex: 1 1 auto;
+                      min-height: 0;
+                      display: flex;
+                      flex-direction: column;
+                    }
+                    [data-testid="hero-pillars-mobile-track"] {
+                      flex: 1 1 auto;
+                      min-height: 0;
+                      display: flex;
+                      align-items: stretch;
+                    }
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide],
+                    [data-testid="hero-pillars-mobile-track"] [data-pillar-slide] > article,
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
+                      height: 100%;
+                    }
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
+                      padding: clamp(16px, 3vh, 32px) clamp(14px, 4vw, 22px) !important;
+                    }
+                  }
                 `}</style>
                 <div className="fixed inset-0 bg-gradient-to-b from-[#0d1225] to-[#141c35] -z-10" />
                 <div className="fixed top-0 right-0 w-[55vw] h-[55vh] bg-[radial-gradient(ellipse_at_top_right,rgba(120,60,180,0.12),transparent_65%)] pointer-events-none -z-10" />
@@ -238,8 +276,8 @@ export function HeroSection({
                         style={{ paddingTop: 'calc(var(--landing-nav-h, 4.75rem) + clamp(8px, calc(1.8vh - 2px), 1.25rem))' }}
                     >
                         <HeroOverlayScrollWrapper>
-                            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 min-[1000px]:h-full min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:items-stretch min-[1000px]:gap-0 min-[1000px]:px-12">
-                                <div className="w-full mx-auto max-w-lg text-center md:max-w-none min-[1000px]:contents min-[1000px]:ml-0 min-[1000px]:text-left">
+                            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 max-sm:h-full max-sm:min-h-0 max-sm:flex-1 min-[1000px]:h-full min-[1000px]:min-h-0 min-[1000px]:flex-1 min-[1000px]:items-stretch min-[1000px]:gap-0 min-[1000px]:px-12">
+                                <div className="w-full mx-auto max-w-lg text-center md:max-w-none max-sm:flex max-sm:h-full max-sm:min-h-0 max-sm:flex-1 max-sm:flex-col min-[1000px]:contents min-[1000px]:ml-0 min-[1000px]:text-left">
                                     <div aria-hidden="true" className="hero-flex-spacer hidden min-[1000px]:block" />
                                     <h1
                                         data-testid="hero-headline"
