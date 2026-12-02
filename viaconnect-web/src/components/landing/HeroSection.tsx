@@ -273,13 +273,39 @@ export function HeroSection({
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-inner {
                       justify-content: flex-start;
                       padding: 5.03cqh max(1.125rem, 4.88cqw) !important;
+                      --pillar-eyebrow-size: max(0.8125rem, min(6.05cqh, 5.08cqw));
+                      --pillar-numeral-size: max(2.425rem, min(19.55cqh, 16.41cqw));
                     }
-                    /* Eyebrow stays top-left. Title + body are optically
-                       centered on the card. Symmetric padding equal to the
-                       eyebrow block plus a 12px gap keeps the center from
-                       shifting and prevents a collision. */
+                    /* Eyebrow + numeral share one flex row so the label is
+                       mid-aligned with the number without magic top offsets.
+                       text-box-trim hugs the glyph box where supported;
+                       line-height: 1 is the WebKit fallback (same em box
+                       ratio, so cap midlines still match). Title + body stay
+                       optically centered via symmetric reserved padding. */
+                    [data-testid="hero-pillars-mobile-carousel"] .pillar-heading-row {
+                      position: absolute;
+                      top: 3.1cqh;
+                      left: max(1.125rem, 4.88cqw);
+                      right: 4.38cqw;
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      gap: 0.75rem;
+                      z-index: 3;
+                      pointer-events: none;
+                      box-sizing: border-box;
+                    }
+                    /* Reserve space to the bottom of the mid-aligned eyebrow
+                       plus a 12px title gap, mirrored below so the copy
+                       center does not shift. */
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-stack {
-                      --pillar-eyebrow-block: calc(max(0.5625rem, min(4.19cqh, 3.52cqw)) * 1.5);
+                      --pillar-eyebrow-block: max(
+                        0px,
+                        calc(
+                          3.1cqh - 5.03cqh +
+                            (var(--pillar-numeral-size) + var(--pillar-eyebrow-size)) / 2
+                        )
+                      );
                       display: grid;
                       height: 100%;
                       min-height: 0;
@@ -288,21 +314,17 @@ export function HeroSection({
                       padding-bottom: calc(var(--pillar-eyebrow-block) + 12px);
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-eyebrow {
-                      position: absolute;
-                      /* Same origin as the numeral (3.1cqh from the card),
-                         minus the inner padding, so the two line boxes share
-                         a top. text-box-trim lines the cap edges; -1px
-                         lifts the eyebrow to the numeral's outline stroke. */
-                      top: calc(3.1cqh - 5.03cqh - 1px);
-                      left: 0;
-                      z-index: 3;
-                      font-size: max(0.5625rem, min(4.19cqh, 3.52cqw)) !important;
+                      position: static;
+                      flex: 0 1 auto;
+                      min-width: 0;
+                      white-space: nowrap;
+                      font-size: var(--pillar-eyebrow-size) !important;
                       font-weight: 600 !important;
-                      line-height: 1.5 !important;
+                      line-height: 1 !important;
                       letter-spacing: 0.18em !important;
                       text-transform: uppercase !important;
-                      margin-bottom: 0 !important;
-                      text-box-trim: trim-start;
+                      margin: 0 !important;
+                      text-box-trim: trim-both;
                       text-box-edge: cap alphabetic;
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-copy {
@@ -323,10 +345,13 @@ export function HeroSection({
                       letter-spacing: normal !important;
                     }
                     [data-testid="hero-pillars-mobile-carousel"] .pillar-numeral {
-                      font-size: max(2.425rem, min(19.55cqh, 16.41cqw)) !important;
-                      top: 3.1cqh !important;
-                      right: 4.38cqw !important;
-                      text-box-trim: trim-start;
+                      position: static !important;
+                      top: auto !important;
+                      right: auto !important;
+                      flex: 0 0 auto;
+                      font-size: var(--pillar-numeral-size) !important;
+                      line-height: 1 !important;
+                      text-box-trim: trim-both;
                       text-box-edge: cap alphabetic;
                     }
                   }

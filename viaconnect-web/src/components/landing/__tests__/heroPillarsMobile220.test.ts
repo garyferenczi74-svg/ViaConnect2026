@@ -81,26 +81,38 @@ describe('Prompt 220 HeroPillars mobile carousel', () => {
     expect(src).toMatch(/% n/);
   });
 
-  it('aligns the mobile eyebrow cap-height with the numeral glyph top', () => {
+  it('enlarges the mobile eyebrow and mid-aligns it with the numeral in a flex row', () => {
     const hero = readFileSync(
       join(root, 'src/components/landing/HeroSection.tsx'),
       'utf8',
     );
+    const mobileSrc = readFileSync(
+      join(root, 'src/components/landing/HeroPillarsMobileMarquee.tsx'),
+      'utf8',
+    );
+    expect(mobileSrc).toMatch(/className="pillar-heading-row"/);
+    expect(mobileSrc).toMatch(/pillar-heading-row[\s\S]*pillar-eyebrow[\s\S]*pillar-numeral/);
+
     const mobileStart = hero.indexOf('@media (max-width: 639px)');
-    const mobileEnd = hero.indexOf('@media (min-width: 1000px)', mobileStart);
+    const shortPhone = hero.indexOf('@media (max-width: 639px) and (max-height: 700px)', mobileStart);
     expect(mobileStart).toBeGreaterThan(-1);
-    const mobile = hero.slice(mobileStart, mobileEnd === -1 ? undefined : mobileEnd);
-    expect(mobile).toMatch(/\.pillar-eyebrow[\s\S]*top:\s*calc\(3\.1cqh - 5\.03cqh - 1px\)/);
-    expect(mobile).toMatch(/\.pillar-eyebrow[\s\S]*text-box-trim:\s*trim-start/);
-    expect(mobile).toMatch(/\.pillar-eyebrow[\s\S]*text-box-edge:\s*cap alphabetic/);
-    expect(mobile).toMatch(/\.pillar-numeral[\s\S]*text-box-trim:\s*trim-start/);
-    expect(mobile).toMatch(/\.pillar-numeral[\s\S]*text-box-edge:\s*cap alphabetic/);
-    expect(mobile).toMatch(/--pillar-eyebrow-block:\s*calc\(max\(0\.5625rem, min\(4\.19cqh, 3\.52cqw\)\) \* 1\.5\)/);
+    const mobile = hero.slice(mobileStart, shortPhone === -1 ? undefined : shortPhone);
+    expect(mobile).toMatch(/\.pillar-heading-row[\s\S]*display:\s*flex/);
+    expect(mobile).toMatch(/\.pillar-heading-row[\s\S]*align-items:\s*center/);
+    expect(mobile).toMatch(/--pillar-eyebrow-size:\s*max\(0\.8125rem, min\(6\.05cqh, 5\.08cqw\)\)/);
+    expect(mobile).toMatch(/\.pillar-eyebrow[\s\S]*line-height:\s*1/);
+    expect(mobile).toMatch(/\.pillar-eyebrow[\s\S]*text-box-trim:\s*trim-both/);
+    expect(mobile).toMatch(/\.pillar-numeral[\s\S]*text-box-trim:\s*trim-both/);
+    expect(mobile).toMatch(/\.pillar-numeral[\s\S]*position:\s*static/);
+    expect(mobile).toMatch(/letter-spacing:\s*0\.18em/);
     expect(mobile).toMatch(/padding-top:\s*calc\(var\(--pillar-eyebrow-block\) \+ 12px\)/);
     expect(mobile).toMatch(/\.pillar-copy[\s\S]*align-self:\s*center/);
-    // Desktop / tablet rules keep the pre-align numeral top and do not trim.
-    const desktop = hero.slice(0, mobileStart) + hero.slice(mobileEnd === -1 ? hero.length : mobileEnd);
+    expect(mobile).not.toMatch(/3\.1cqh - 5\.03cqh - 1px/);
+
+    const desktop = hero.slice(0, mobileStart) + hero.slice(shortPhone === -1 ? hero.length : shortPhone);
     expect(desktop).not.toMatch(/text-box-trim/);
-    expect(desktop).not.toMatch(/3\.1cqh - 5\.03cqh/);
+    expect(desktop).not.toMatch(/pillar-heading-row/);
+    expect(desktop).not.toMatch(/--pillar-eyebrow-size/);
   });
+
 });
