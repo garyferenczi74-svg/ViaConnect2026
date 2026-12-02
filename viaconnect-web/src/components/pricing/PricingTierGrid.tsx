@@ -19,7 +19,7 @@ interface PricingTierGridProps {
 }
 
 export function PricingTierGrid({ className = '' }: PricingTierGridProps) {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   // Brief 45: SSR / first paint must not ship an infinite spinner.
   // Empty copy is "Plans load from the catalog" until the live catalog arrives
   // or the existing timeout bound expires.
